@@ -1,0 +1,15 @@
+> watch-list@1.0.0 test:e2e
+> playwright test tests/e2e/argon-views.spec.ts --reporter=list
+
+
+Running 5 tests using 1 worker
+
+(node:1875073) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 tests/e2e/argon-views.spec.ts:14:5 › Argon alternate views retain stage grouping, feature, filters and requests (1.6s)
+  ✓  2 tests/e2e/argon-views.spec.ts:71:5 › Argon alternate moves and ratings retain failed operations for retry (661ms)
+  ✓  3 tests/e2e/argon-views.spec.ts:112:5 › Argon alternate views fit phone, tablet and desktop in both appearances (3.4s)
+  ✓  4 tests/e2e/argon-views.spec.ts:139:5 › Argon alternate views respect hidden stages and artwork preferences (524ms)
+  ✓  5 tests/e2e/argon-views.spec.ts:173:5 › Argon phone filters wrap and all four view choices remain in one group (529ms)
+
+  5 passed (7.0s)

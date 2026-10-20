@@ -1,0 +1,99 @@
+{
+  "date": "2026-10-19",
+  "baseline": "039a0e9a9cd17f398a94389a58d7958cf68c1be3",
+  "method": "CUA paired source and integrated Argon fixtures with 18 identical titles, loaded fonts and matching viewport sizes.",
+  "defects": [
+    "Phone quick filters were horizontally scrolling rather than wrapping.",
+    "View choices wrapped into two rows instead of keeping the original four-button group.",
+    "View button typography/padding and search size differed from source.",
+    "Control bar lacked the source 1024px row breakpoint."
+  ],
+  "sourceAndIntegrated": {
+    "desktop1600ViewSelector": [
+      1084.9375,
+      389.90625,
+      484.0625,
+      38
+    ],
+    "tablet900ViewSelector": [
+      24,
+      650.4375,
+      484.0625,
+      38
+    ],
+    "tabletCompactRows": {
+      "count": 18,
+      "allRectDeltas": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "phone390ViewSelector": {
+      "width": 351.78125,
+      "height": 70,
+      "buttonWidths": [
+        77.890625,
+        80.328125,
+        86.484375,
+        97.078125
+      ],
+      "buttonHeights": [
+        60,
+        44,
+        44,
+        44
+      ],
+      "fontSize": 12,
+      "padding": "6px 12px",
+      "gap": 6
+    },
+    "phoneQuickFilters": {
+      "width": 351,
+      "height": 66,
+      "buttonWidthsByLabel": {
+        "All (18)": 64.609375,
+        "Out Now (2)": 109.03125,
+        "Missing Metadata": 126.390625,
+        "+Vincent": 70.875,
+        "+Elena": 59.5625,
+        "+Marcus": 70.140625,
+        "+Maya": 59.34375
+      }
+    },
+    "phoneCompactRowsBeforeReadabilityFix": {
+      "count": 18,
+      "allRectDeltas": [
+        0,
+        -73.5,
+        0,
+        0
+      ]
+    }
+  },
+  "offsetExplanation": "Phone guide starts at y208 in source and y134.5 in integrated app: the same -73.5px offset as every compact row, caused by the agreed real mobile navigation.",
+  "limitations": [
+    "Real member order follows account data.",
+    "Phone bottom navigation remains an intentional agreed difference.",
+    "This verifies the control arrangement and measured rows, not every visual state of all three layouts.",
+    "Phone Compact List row heights intentionally differ to correct the reproduced reference readability bug."
+  ],
+  "phoneReadabilityCorrection": "The reference itself compresses titles to a near-zero-width column at 390px. The integrated view intentionally gives the title/art summary a full row below 640px and wraps actions below it; desktop/tablet source geometry is preserved.",
+  "finalPhoneSummary": {
+    "width": 317,
+    "height": 59.3125,
+    "actionsBelowGap": 12,
+    "viewport": [
+      390,
+      844
+    ]
+  },
+  "verification": {
+    "build": "pass",
+    "typecheck": "pass",
+    "browserTests": 47,
+    "finalReadabilityFocusedTests": 5,
+    "visual": "CUA phone screenshot confirms readable titles and actions below"
+  }
+}

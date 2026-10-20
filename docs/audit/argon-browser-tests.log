@@ -1,0 +1,36 @@
+
+> watch-list@1.0.0 test:e2e
+> playwright test
+
+
+Running 25 tests using 1 worker
+
+(node:1164112) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 tests/e2e/layouts.spec.ts:15:5 › switch all four without re-fetching titles; filter and assistant draft survive (1.1s)
+  ✓   2 tests/e2e/layouts.spec.ts:41:5 › selector cancel, failed save retry, keyboard focus and independent color (926ms)
+  ✓   3 tests/e2e/layouts.spec.ts:101:7 › Classic: real add, edit, notes, move, rate, reorder, delete and trailer (1.2s)
+  ✓   4 tests/e2e/layouts.spec.ts:101:7 › Spotlight: real add, edit, notes, move, rate, reorder, delete and trailer (1.3s)
+  ✓   5 tests/e2e/layouts.spec.ts:101:7 › Shelves: real add, edit, notes, move, rate, reorder, delete and trailer (1.2s)
+  ✓   6 tests/e2e/layouts.spec.ts:101:7 › Board: real add, edit, notes, move, rate, reorder, delete and trailer (1.1s)
+  ✓   7 tests/e2e/layouts.spec.ts:196:9 › 390px Light: all layouts fit and remain usable (1.3s)
+  ✓   8 tests/e2e/layouts.spec.ts:196:9 › 390px Dark: all layouts fit and remain usable (1.2s)
+  ✓   9 tests/e2e/layouts.spec.ts:196:9 › 768px Light: all layouts fit and remain usable (1.4s)
+  ✓  10 tests/e2e/layouts.spec.ts:196:9 › 768px Dark: all layouts fit and remain usable (1.3s)
+  ✓  11 tests/e2e/layouts.spec.ts:196:9 › 1440px Light: all layouts fit and remain usable (1.7s)
+  ✓  12 tests/e2e/layouts.spec.ts:196:9 › 1440px Dark: all layouts fit and remain usable (1.6s)
+  ✓  13 tests/e2e/layouts.spec.ts:222:5 › switch while a real mutation is pending; no aborted save or duplicate metadata request (835ms)
+  ✓  14 tests/e2e/layouts.spec.ts:273:7 › Classic: failed deletion stays visible; season controls and readiness use the shared server rules (805ms)
+  ✓  15 tests/e2e/layouts.spec.ts:273:7 › Spotlight: failed deletion stays visible; season controls and readiness use the shared server rules (1.0s)
+  ✓  16 tests/e2e/layouts.spec.ts:273:7 › Shelves: failed deletion stays visible; season controls and readiness use the shared server rules (958ms)
+  ✓  17 tests/e2e/layouts.spec.ts:273:7 › Board: failed deletion stays visible; season controls and readiness use the shared server rules (812ms)
+  ✓  18 tests/e2e/layouts.spec.ts:342:5 › household customization, widget snapshot and empty collection work across layouts (1.7s)
+  ✓  19 tests/e2e/layouts.spec.ts:431:5 › broken poster repair is deduplicated across layout switches; disabled Go fetch explains the limitation and a fixture sweep completes (1.1s)
+  ✓  20 tests/e2e/layouts.spec.ts:481:5 › assistant action refresh reaches every renderer even when a later streamed step fails (1.4s)
+  ✓  21 tests/e2e/layouts.spec.ts:500:5 › selector contains all eight loaded screenshots and Settings opens the same personal display chooser (1.5s)
+  ✓  22 tests/e2e/layouts.spec.ts:515:5 › Argon Board exposes notes and direct controls, and column add presets its stage (870ms)
+  ✓  23 tests/e2e/touch-and-drag.spec.ts:5:7 › Classic: desktop dragging resolves filtered anchors against the full column (727ms)
+  ✓  24 tests/e2e/touch-and-drag.spec.ts:5:7 › Board: desktop dragging resolves filtered anchors against the full column (867ms)
+  ✓  25 tests/e2e/touch-and-drag.spec.ts:80:5 › touch controls, selector keyboard loop, and Board stage arrows (1.0s)
+
+  25 passed (29.6s)

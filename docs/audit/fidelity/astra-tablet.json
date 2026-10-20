@@ -1,0 +1,90 @@
+{
+  "date": "2026-10-19",
+  "viewport": {
+    "width": 900,
+    "height": 1000
+  },
+  "contentWidth": 885,
+  "method": "CUA DOM measurements of original Astra at port3201 and integrated Spotlight with the reference-astra household. Source and app use the same artwork and titles.",
+  "matchingMeasurements": {
+    "sidebar": {
+      "x": 0,
+      "y": 0,
+      "width": 196,
+      "height": 1000
+    },
+    "hero": {
+      "x": 221,
+      "y": 231.3125,
+      "width": 639,
+      "height": 275
+    },
+    "guide": {
+      "x": 221,
+      "y": 529.3125,
+      "width": 639,
+      "height": 76
+    },
+    "shelves": [
+      {
+        "y": 827.109375,
+        "height": 755.8125,
+        "x": 221,
+        "width": 639
+      },
+      {
+        "y": 1612.921875,
+        "height": 389.40625,
+        "x": 221,
+        "width": 639
+      },
+      {
+        "y": 2032.328125,
+        "height": 421.40625,
+        "x": 221,
+        "width": 639
+      },
+      {
+        "y": 2483.734375,
+        "height": 389.40625,
+        "x": 221,
+        "width": 639
+      },
+      {
+        "y": 2903.140625,
+        "height": 389.40625,
+        "x": 221,
+        "width": 639
+      }
+    ],
+    "sidebarNote": {
+      "x": 13,
+      "y": 643.53125,
+      "width": 169,
+      "height": 186.46875
+    },
+    "guideLink": {
+      "x": 23,
+      "y": 852,
+      "width": 142.21875,
+      "height": 19
+    },
+    "profile": {
+      "x": 13,
+      "y": 893,
+      "width": 169,
+      "height": 68
+    },
+    "sidebarFooter": {
+      "x": 13,
+      "y": 961,
+      "width": 169,
+      "height": 21
+    }
+  },
+  "limitations": [
+    "Matching geometry is not proof of every pixel or interaction state.",
+    "The real app shows Layout instead of the prototype indicator, and respects actual billing entitlement.",
+    "The real shared guide derives completion from actual metadata rather than the prototype simulated completion."
+  ]
+}

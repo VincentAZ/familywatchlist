@@ -1,0 +1,174 @@
+{
+  "date": "2026-10-19",
+  "baseline": "2285b1e4624d995a405413a12958db034a7c8136",
+  "method": "CUA full-viewport screenshot review of the original prototypes and integrated reference fixture households, followed by measurements of every rendered card and the specific discrepant controls. Source and app use the same title data, artwork, fonts and viewport dimensions. No production mutations.",
+  "shelves": {
+    "darkDesktop": {
+      "viewport": [
+        1600,
+        1000
+      ],
+      "visibleCards": 17,
+      "allRectDeltas": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "scope": "All five initial shelves, including below the fold."
+    },
+    "readyCollection": {
+      "cards": 7,
+      "sourceAndAppFirstCard": [
+        260,
+        300.375,
+        168,
+        298.984375
+      ],
+      "allRectDeltas": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "appearanceReview": [
+        "Dark",
+        "Light"
+      ]
+    },
+    "corrections": [
+      "Remove permanent hover-surface background from Assistant button.",
+      "Restore original Add button hover colors: Light #2740b8, Dark #8597f3.",
+      "Restore scoped two-pixel accent focus outline, with original search border and offset; avoid a duplicate outline on the inner input."
+    ],
+    "finalComputedStyles": {
+      "assistantLight": "rgb(255, 255, 255)",
+      "assistantDark": "rgb(30, 31, 37)",
+      "lightSearchOutline": "rgb(47, 75, 217) solid 2px",
+      "lightSearchOutlineOffset": "1px",
+      "lightSearchBorder": "rgb(47, 75, 217)",
+      "inputDuplicateOutline": "none",
+      "result": "Source and final integrated values match"
+    }
+  },
+  "spotlight": {
+    "completeCollection": {
+      "cards": 12,
+      "viewports": [
+        [
+          1600,
+          1000
+        ],
+        [
+          900,
+          1000
+        ],
+        [
+          390,
+          844
+        ]
+      ],
+      "allRectDeltas": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "initialPhoneDefects": [
+      "Metadata used 10px instead of 11px and genres 9px instead of 10px below 420px.",
+      "Metadata margin/gap differed and shelf gap was 30px instead of 26px; final shelf drifted by 10px.",
+      "Grid/list selector and type select had incorrect sizes and selected colors.",
+      "Phone captions were top-aligned rather than centered; search font, artwork radius, overlay offsets and glyph sizes differed."
+    ],
+    "desktopGridSelector": {
+      "button": [
+        1479,
+        832.5,
+        28,
+        25
+      ],
+      "group": [
+        1475,
+        828.5,
+        66,
+        33
+      ],
+      "selectedBackground": "rgb(233, 238, 224)",
+      "selectedColor": "rgb(117, 135, 100)"
+    },
+    "phoneTypeSelect": {
+      "rect": [
+        19,
+        901.34375,
+        83,
+        24
+      ],
+      "fontSize": 11,
+      "toggleWidth": 66
+    },
+    "phoneFirstCardParts": {
+      "art": [
+        19,
+        995.34375,
+        161,
+        227
+      ],
+      "title": [
+        19,
+        1232.25,
+        92.546875,
+        18.1875
+      ],
+      "moreGlyph": [
+        165,
+        1232.34375,
+        15,
+        18
+      ],
+      "metadata": [
+        19,
+        1259.34375,
+        161,
+        14
+      ],
+      "genres": [
+        19,
+        1278.34375,
+        161,
+        13
+      ],
+      "trailer": [
+        143,
+        1185.34375,
+        30,
+        30
+      ],
+      "trailerGlyph": [
+        153.5,
+        1193.84375,
+        10,
+        13
+      ],
+      "imdb": [
+        26,
+        1201.34375,
+        30.28125,
+        14
+      ]
+    },
+    "finalStarCorrection": "Source IMDb star is 12px high; integrated star was 13px. Restored the original size."
+  },
+  "limits": [
+    "Real account/member order, entitlements, guide completion and Layout navigation differ from simulated prototype data.",
+    "Shared dialogs/settings/assistant remain existing app interfaces under the agreed scope.",
+    "These whole-collection measurements and viewport reviews are stronger than selected landmarks but do not prove image identity in every interaction state."
+  ],
+  "verification": {
+    "productionBuild": "pass",
+    "typecheck": "pass",
+    "browserTests": 47,
+    "finalStarFocusedTests": 10,
+    "finalResponsiveCaptureCases": 6
+  }
+}

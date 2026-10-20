@@ -1,0 +1,13 @@
+
+> watch-list@1.0.0 test:e2e
+> playwright test --grep Spotlight.*phone|Astra and Fable switch --reporter=list
+
+
+Running 2 tests using 1 worker
+
+(node:1767175) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 tests/e2e/reference-controls.spec.ts:36:5 › Spotlight phone navigation traps focus and Escape returns to its opener (747ms)
+  ✓  2 tests/e2e/reference-controls.spec.ts:410:5 › Astra and Fable switch at 760px while Board keeps its 768px phone boundary (1.1s)
+
+  2 passed (2.1s)

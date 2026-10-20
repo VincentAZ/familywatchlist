@@ -1,0 +1,91 @@
+{
+  "date": "2026-10-19",
+  "reference": "wl-fable/prototype/index.html",
+  "method": "CUA rendered comparison of original Fable and integrated Shelves with matching 18-title fixtures",
+  "viewport": [
+    1600,
+    1000
+  ],
+  "filter": "Finished",
+  "sourceAndIntegrated": {
+    "documentWidth": 1600,
+    "documentHeight": 1000,
+    "ratingBadges": [
+      {
+        "title": "Oppenheimer",
+        "text": "Loved!!",
+        "rect": [
+          362.5625,
+          335.375,
+          57.4375,
+          22
+        ]
+      },
+      {
+        "title": "Fallout",
+        "text": "Liked",
+        "rect": [
+          558.890625,
+          335.375,
+          45.109375,
+          22
+        ]
+      },
+      {
+        "title": "Free Solo",
+        "text": "Loved!!",
+        "rect": [
+          914.5625,
+          335.375,
+          57.4375,
+          22
+        ]
+      }
+    ],
+    "trailerBackground": "rgba(0, 0, 0, 0.55)",
+    "posterShadow": "rgba(0, 0, 0, 0.08) 0px 1px 2px 0px",
+    "searchGlyph": "circle cx=11 cy=11 r=7; path m20 20-3.5-3.5; stroke width 2"
+  },
+  "footerBefore": {
+    "documentHeight": 1049,
+    "extraGlobalFooterHeight": 49
+  },
+  "footerAfter": {
+    "rect": [
+      260,
+      650.15625,
+      1324,
+      48.796875
+    ],
+    "links": [
+      "Guides",
+      "Terms",
+      "Privacy"
+    ]
+  },
+  "phoneReview": {
+    "viewport": [
+      390,
+      844
+    ],
+    "verified": [
+      "text rating labels",
+      "text star metadata",
+      "filled trailer glyph",
+      "vertical action dots",
+      "source navigation glyphs"
+    ]
+  },
+  "validation": {
+    "productionBuild": "passed",
+    "typecheck": "passed",
+    "unitTests": 79,
+    "browserTests": 41
+  },
+  "limits": [
+    "Real legal text and Guides link retained.",
+    "Original prototype plan controls, mock advertisements and invitations are not production content.",
+    "Phone Layout navigation entry remains as required.",
+    "Matching these measurements does not prove full-image identity across every layout and interaction."
+  ]
+}

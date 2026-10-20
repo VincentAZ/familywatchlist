@@ -1,0 +1,69 @@
+{
+  "date": "2026-10-19",
+  "viewport": {
+    "width": 1600,
+    "height": 1000
+  },
+  "contentWidth": 1585,
+  "method": "CUA read-only DOM bounding boxes; dedicated reference-astra fixture household with matching artwork and synthetic season availability",
+  "reference": "wl-astra",
+  "integrated": "Spotlight",
+  "groups": [
+    {
+      "status": "ready",
+      "reference": {
+        "y": 889,
+        "height": 435.65625
+      },
+      "integrated": {
+        "y": 889,
+        "height": 435.65625
+      }
+    },
+    {
+      "status": "watching",
+      "reference": {
+        "y": 1354.65625,
+        "height": 435.65625
+      },
+      "integrated": {
+        "y": 1354.65625,
+        "height": 435.65625
+      }
+    },
+    {
+      "status": "staging",
+      "reference": {
+        "y": 1820.3125,
+        "height": 467.65625
+      },
+      "integrated": {
+        "y": 1820.3125,
+        "height": 467.65625
+      }
+    },
+    {
+      "status": "finished",
+      "reference": {
+        "y": 2317.96875,
+        "height": 435.65625
+      },
+      "integrated": {
+        "y": 2317.96875,
+        "height": 435.65625
+      }
+    },
+    {
+      "status": "dropped",
+      "reference": {
+        "y": 2783.625,
+        "height": 435.65625
+      },
+      "integrated": {
+        "y": 2783.625,
+        "height": 435.65625
+      }
+    }
+  ],
+  "limits": "Measures all five shelf sections, not every pixel. Excludes footer and prototype-only controls. Fixture metadata completeness and available seasons are modeled test data."
+}

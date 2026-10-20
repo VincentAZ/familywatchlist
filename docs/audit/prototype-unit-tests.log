@@ -1,0 +1,12 @@
+> watch-list@1.0.0 test
+> vitest run --reporter=dot
+
+
+ RUN  v5.0.5 /tmp/watch-list-implementation
+
+···············································································
+
+ Test Files  17 passed (17)
+      Tests  79 passed (79)
+   Start at  17:38:08
+   Duration  1.73s (environment 35%, tests 30%, setup 23%, transform 6%, import 5%, worker 1%)

@@ -1,0 +1,8 @@
+.env*
+.git
+node_modules
+.next
+docs/audit/screenshots
+test-results
+playwright-report
+jar.txt

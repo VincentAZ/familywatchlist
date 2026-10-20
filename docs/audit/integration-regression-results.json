@@ -1,0 +1,85 @@
+{
+  "kind": "integrated application HTTP + dedicated Postgres regression",
+  "base": "http://127.0.0.1:3199",
+  "database": "loopback:55439/watch_list_audit",
+  "productionAccess": false,
+  "externalProviderCalls": false,
+  "results": [
+    {
+      "name": "Dedicated database and all external integrations disabled",
+      "result": "passed"
+    },
+    {
+      "name": "Unauthenticated protected routes return 401",
+      "result": "passed"
+    },
+    {
+      "name": "Fixture registration, credentials sessions, two households",
+      "result": "passed"
+    },
+    {
+      "name": "Preferences default to Classic + household, are per account and survive a second session",
+      "result": "passed"
+    },
+    {
+      "name": "Unverified email cannot see or accept invitations; single-use verification is session-scoped",
+      "result": "passed"
+    },
+    {
+      "name": "Create and share titles with household member",
+      "result": "passed"
+    },
+    {
+      "name": "Other household cannot list, update or delete the title",
+      "result": "passed"
+    },
+    {
+      "name": "Input validation and rating eligibility",
+      "result": "passed"
+    },
+    {
+      "name": "Edit notes, explicit order, move and rate persist for both members",
+      "result": "passed"
+    },
+    {
+      "name": "Series fixture: finish frontier advances show to next season",
+      "result": "passed"
+    },
+    {
+      "name": "Per-season ratings enforce eligibility and persist",
+      "result": "passed"
+    },
+    {
+      "name": "Readiness overrides drive authoritative GET placement",
+      "result": "passed"
+    },
+    {
+      "name": "Explicit season placement is preserved by reconciliation",
+      "result": "passed"
+    },
+    {
+      "name": "Household customization is shared, isolated and versioned",
+      "result": "passed"
+    },
+    {
+      "name": "Household rename permission and admin boundary",
+      "result": "passed"
+    },
+    {
+      "name": "Export remains household-scoped",
+      "result": "passed"
+    },
+    {
+      "name": "Fixture deletion removes only the requested title",
+      "result": "passed"
+    },
+    {
+      "name": "Verified acceptance changes household while preserving personal layout",
+      "result": "passed"
+    },
+    {
+      "name": "Billing disabled state makes no paid subscription claim",
+      "result": "passed"
+    }
+  ]
+}

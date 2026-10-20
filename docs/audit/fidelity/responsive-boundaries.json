@@ -1,0 +1,65 @@
+{
+  "date": "2026-10-19",
+  "method": "Original Astra/Fable stylesheet inspection, CUA original Fable and integrated Shelves at 760px and 761px, plus browser regression for menu focus cleanup across resize.",
+  "breakpoints": {
+    "spotlight": {
+      "phoneMax": 760,
+      "desktopMin": 761
+    },
+    "shelves": {
+      "phoneMax": 760,
+      "desktopMin": 761
+    },
+    "board": {
+      "phoneMax": 767,
+      "desktopMin": 768
+    }
+  },
+  "boardPhoneDifference": "Board retains the agreed mobile navigation and one active stage tab; the original prototype stacks every stage.",
+  "argonGuideColumns": {
+    "upTo639": 1,
+    "640Through1023": 2,
+    "1024AndAbove": 4
+  },
+  "argonTabletGuide": {
+    "viewport": {
+      "width": 900,
+      "height": 1000
+    },
+    "matchingBox": {
+      "x": 24,
+      "y": 187.5,
+      "width": 845,
+      "height": 350.9375
+    },
+    "matchingGrid": {
+      "x": 45,
+      "y": 262.5,
+      "width": 803,
+      "height": 254.9375
+    },
+    "matchingHeaderHeight": 40
+  },
+  "limitations": [
+    "Real-app navigation, permissions, and account entitlements remain authoritative.",
+    "Guide completion reflects actual data.",
+    "This records responsive and geometry checks, not full image equivalence."
+  ],
+  "argonPhoneGuide": {
+    "viewport": {
+      "width": 390,
+      "height": 1000
+    },
+    "matchingWidth": 351,
+    "matchingHeight": 694.125,
+    "matchingHeaderHeight": 90.5,
+    "matchingGridHeight": 555.625,
+    "matchingStepHeights": [
+      130.40625,
+      128.40625,
+      130.40625,
+      130.40625
+    ],
+    "positionDifference": "Source top208px; app top130.5px because the agreed app phone navigation differs. Guide inner geometry matches."
+  }
+}

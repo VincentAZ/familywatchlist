@@ -1,0 +1,193 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 1.35kB done
+#1 DONE 0.0s
+
+#2 resolve image config for docker-image://docker.io/docker/dockerfile:1
+#2 DONE 0.8s
+
+#3 docker-image://docker.io/docker/dockerfile:1@sha256:4edf897a3ffa55b89f906fc8cc78afdb3f1834cc9c7083565e611a8a7d5fe99e
+#3 resolve docker.io/docker/dockerfile:1@sha256:4edf897a3ffa55b89f906fc8cc78afdb3f1834cc9c7083565e611a8a7d5fe99e done
+#3 sha256:9d2b4f57f9e20f33279375ce25c6ff14f30f64270ed5c7b613b2b30256754f62 6.29MB / 14.28MB 0.2s
+#3 sha256:9d2b4f57f9e20f33279375ce25c6ff14f30f64270ed5c7b613b2b30256754f62 14.28MB / 14.28MB 0.2s done
+#3 extracting sha256:9d2b4f57f9e20f33279375ce25c6ff14f30f64270ed5c7b613b2b30256754f62 0.1s done
+#3 DONE 0.3s
+
+#4 [internal] load metadata for docker.io/library/node:22-bookworm-slim
+#4 DONE 0.8s
+
+#5 [internal] load .dockerignore
+#5 transferring context: 176B done
+#5 DONE 0.0s
+
+#6 [internal] load build context
+#6 transferring context: 1.35MB 0.0s done
+#6 DONE 0.1s
+
+#7 [deps 1/4] FROM docker.io/library/node:22-bookworm-slim@sha256:c3de60bf2f9dd0ac6370e6117950ff62d6e339527e7472301c9c78a017978392
+#7 resolve docker.io/library/node:22-bookworm-slim@sha256:c3de60bf2f9dd0ac6370e6117950ff62d6e339527e7472301c9c78a017978392 done
+#7 DONE 0.1s
+
+#7 [deps 1/4] FROM docker.io/library/node:22-bookworm-slim@sha256:c3de60bf2f9dd0ac6370e6117950ff62d6e339527e7472301c9c78a017978392
+#7 sha256:a8de9fa052209313d8e45435a8486e29b20eebaa820e2e7f63a7c3c94b4fa567 448B / 448B 0.1s done
+#7 sha256:2cfab517365cfc6b4bd1f8c4cb01754884ef75bc38758b3c41e291c696f019f5 0B / 1.71MB 0.2s
+#7 sha256:2cfab517365cfc6b4bd1f8c4cb01754884ef75bc38758b3c41e291c696f019f5 1.71MB / 1.71MB 0.2s done
+#7 sha256:d22c69a95cf463f4cb74462bd2899597ce505d82bd4c01ceddf7845e12f13856 11.53MB / 49.84MB 0.3s
+#7 sha256:f0400f4b55b0ad346bf6167a1b64a258e4d73db608c457798ce35e4ffeebfaaf 3.31kB / 3.31kB 0.2s done
+#7 sha256:7fd1ebe418b5079d4aa36f416af9b143d127bc75b0155d71cb5fd559b5e04d39 0B / 28.25MB 0.2s
+#7 sha256:d22c69a95cf463f4cb74462bd2899597ce505d82bd4c01ceddf7845e12f13856 18.87MB / 49.84MB 0.5s
+#7 sha256:7fd1ebe418b5079d4aa36f416af9b143d127bc75b0155d71cb5fd559b5e04d39 4.19MB / 28.25MB 0.3s
+#7 sha256:d22c69a95cf463f4cb74462bd2899597ce505d82bd4c01ceddf7845e12f13856 26.21MB / 49.84MB 0.6s
+#7 sha256:7fd1ebe418b5079d4aa36f416af9b143d127bc75b0155d71cb5fd559b5e04d39 13.63MB / 28.25MB 0.5s
+#7 sha256:7fd1ebe418b5079d4aa36f416af9b143d127bc75b0155d71cb5fd559b5e04d39 28.25MB / 28.25MB 0.6s done
+#7 sha256:d22c69a95cf463f4cb74462bd2899597ce505d82bd4c01ceddf7845e12f13856 32.51MB / 49.84MB 0.8s
+#7 extracting sha256:7fd1ebe418b5079d4aa36f416af9b143d127bc75b0155d71cb5fd559b5e04d39
+#7 sha256:d22c69a95cf463f4cb74462bd2899597ce505d82bd4c01ceddf7845e12f13856 49.28MB / 49.84MB 0.9s
+#7 sha256:d22c69a95cf463f4cb74462bd2899597ce505d82bd4c01ceddf7845e12f13856 49.84MB / 49.84MB 0.9s done
+#7 extracting sha256:7fd1ebe418b5079d4aa36f416af9b143d127bc75b0155d71cb5fd559b5e04d39 0.3s done
+#7 extracting sha256:f0400f4b55b0ad346bf6167a1b64a258e4d73db608c457798ce35e4ffeebfaaf done
+#7 extracting sha256:d22c69a95cf463f4cb74462bd2899597ce505d82bd4c01ceddf7845e12f13856
+#7 extracting sha256:d22c69a95cf463f4cb74462bd2899597ce505d82bd4c01ceddf7845e12f13856 0.4s done
+#7 DONE 1.5s
+
+#7 [deps 1/4] FROM docker.io/library/node:22-bookworm-slim@sha256:c3de60bf2f9dd0ac6370e6117950ff62d6e339527e7472301c9c78a017978392
+#7 extracting sha256:2cfab517365cfc6b4bd1f8c4cb01754884ef75bc38758b3c41e291c696f019f5 0.0s done
+#7 extracting sha256:a8de9fa052209313d8e45435a8486e29b20eebaa820e2e7f63a7c3c94b4fa567 done
+#7 DONE 1.5s
+
+#8 [deps 2/4] WORKDIR /app
+#8 DONE 0.1s
+
+#9 [deps 3/4] COPY package.json package-lock.json ./
+#9 DONE 0.0s
+
+#10 [deps 4/4] RUN npm ci
+#10 3.311
+#10 3.311 added 181 packages, and audited 182 packages in 3s
+#10 3.311
+#10 3.311 38 packages are looking for funding
+#10 3.311   run `npm fund` for details
+#10 3.311
+#10 3.311 found 0 vulnerabilities
+#10 3.312 npm notice
+#10 3.312 npm notice New major version of npm available! 10.9.9 -> 12.2.0
+#10 3.312 npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.0
+#10 3.312 npm notice To update run: npm install -g npm@12.2.0
+#10 3.312 npm notice
+#10 DONE 3.7s
+
+#11 [build 3/5] COPY --from=deps /app/node_modules ./node_modules
+#11 DONE 1.7s
+
+#12 [build 4/5] COPY . .
+#12 DONE 0.1s
+
+#13 [build 5/5] RUN DATABASE_URL=postgresql://build:build@127.0.0.1:1/build AUTH_SECRET=build-placeholder-only npm run build
+#13 0.251
+#13 0.251 > watch-list@1.0.0 build
+#13 0.251 > next build
+#13 0.251
+#13 0.655    ▲ Next.js 15.5.28
+#13 0.655
+#13 0.672    Creating an optimized production build ...
+#13 6.107  ✓ Compiled successfully in 4.3s
+#13 6.108    Linting and checking validity of types ...
+#13 8.715    Collecting page data ...
+#13 9.903    Generating static pages (0/26) ...
+#13 10.14    Generating static pages (6/26)
+#13 10.18    Generating static pages (12/26)
+#13 10.19    Generating static pages (19/26)
+#13 10.25  ✓ Generating static pages (26/26)
+#13 10.75    Finalizing page optimization ...
+#13 10.75    Collecting build traces ...
+#13 17.01
+#13 17.01 Route (app)                                     Size  First Load JS
+#13 17.01 ┌ ƒ /                                          178 B         106 kB
+#13 17.01 ├ ○ /_not-found                                219 B         103 kB
+#13 17.01 ├ ○ /ads.txt                                   219 B         103 kB
+#13 17.01 ├ ƒ /api/admin/settings                        219 B         103 kB
+#13 17.01 ├ ƒ /api/auth/[...nextauth]                    219 B         103 kB
+#13 17.01 ├ ƒ /api/billing                               219 B         103 kB
+#13 17.01 ├ ƒ /api/billing/checkout                      219 B         103 kB
+#13 17.01 ├ ƒ /api/billing/confirm                       219 B         103 kB
+#13 17.01 ├ ƒ /api/billing/portal                        219 B         103 kB
+#13 17.01 ├ ƒ /api/billing/webhook                       219 B         103 kB
+#13 17.01 ├ ƒ /api/chat                                  219 B         103 kB
+#13 17.01 ├ ƒ /api/customization                         219 B         103 kB
+#13 17.01 ├ ƒ /api/customization/versions                219 B         103 kB
+#13 17.01 ├ ƒ /api/customization/versions/[id]           219 B         103 kB
+#13 17.01 ├ ƒ /api/customization/widgets/[id]            219 B         103 kB
+#13 17.01 ├ ƒ /api/export                                219 B         103 kB
+#13 17.01 ├ ƒ /api/health                                219 B         103 kB
+#13 17.01 ├ ƒ /api/household                             219 B         103 kB
+#13 17.01 ├ ƒ /api/household/members                     219 B         103 kB
+#13 17.01 ├ ƒ /api/invites                               219 B         103 kB
+#13 17.01 ├ ƒ /api/lookup                                219 B         103 kB
+#13 17.01 ├ ƒ /api/me/appearance                         219 B         103 kB
+#13 17.01 ├ ƒ /api/me/verify-email                       219 B         103 kB
+#13 17.01 ├ ƒ /api/me/verify-email/confirm               219 B         103 kB
+#13 17.01 ├ ƒ /api/register                              219 B         103 kB
+#13 17.01 ├ ƒ /api/titles                                219 B         103 kB
+#13 17.01 ├ ƒ /api/titles/[id]                           219 B         103 kB
+#13 17.01 ├ ƒ /api/titles/[id]/enrich                    219 B         103 kB
+#13 17.01 ├ ƒ /api/titles/[id]/seasons/[seasonNumber]    219 B         103 kB
+#13 17.01 ├ ƒ /api/titles/enrich                         219 B         103 kB
+#13 17.01 ├ ○ /apple-icon                                219 B         103 kB
+#13 17.01 ├ ƒ /board                                   18.2 kB         143 kB
+#13 17.01 ├ ƒ /guides                                    178 B         106 kB
+#13 17.01 ├ ƒ /guides/escape-the-spreadsheet             612 B         107 kB
+#13 17.01 ├ ƒ /guides/family-watch-list                  612 B         107 kB
+#13 17.01 ├ ƒ /guides/five-stage-method                  612 B         107 kB
+#13 17.01 ├ ƒ /guides/never-miss-a-premiere              612 B         107 kB
+#13 17.01 ├ ƒ /guides/rate-what-you-watch                612 B         107 kB
+#13 17.01 ├ ƒ /guides/stop-losing-track-of-shows         612 B         107 kB
+#13 17.01 ├ ƒ /guides/watching-with-kids                 612 B         107 kB
+#13 17.01 ├ ƒ /guides/what-to-watch-tonight              612 B         107 kB
+#13 17.01 ├ ○ /icon.svg                                    0 B            0 B
+#13 17.01 ├ ƒ /login                                   2.21 kB         111 kB
+#13 17.01 ├ ○ /manifest.webmanifest                      219 B         103 kB
+#13 17.01 ├ ○ /privacy                                   178 B         106 kB
+#13 17.01 ├ ○ /robots.txt                                219 B         103 kB
+#13 17.01 ├ ƒ /settings                                5.88 kB         131 kB
+#13 17.01 ├ ƒ /signup                                  2.21 kB         111 kB
+#13 17.01 ├ ○ /sitemap.xml                               219 B         103 kB
+#13 17.01 ├ ○ /terms                                     178 B         106 kB
+#13 17.01 ├ ƒ /upgrade                                 3.96 kB         107 kB
+#13 17.01 └ ƒ /verify-email                              886 B         104 kB
+#13 17.01 + First Load JS shared by all                 103 kB
+#13 17.01   ├ chunks/1255-dc3ddf72a1dc71a7.js          46.6 kB
+#13 17.01   ├ chunks/4bd1b696-f785427dddbba9fb.js      54.2 kB
+#13 17.01   └ other shared chunks (total)              1.92 kB
+#13 17.01
+#13 17.01
+#13 17.01 ○  (Static)   prerendered as static content
+#13 17.01 ƒ  (Dynamic)  server-rendered on demand
+#13 17.01
+#13 17.05 npm notice
+#13 17.05 npm notice New major version of npm available! 10.9.9 -> 12.2.0
+#13 17.05 npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.0
+#13 17.05 npm notice To update run: npm install -g npm@12.2.0
+#13 17.05 npm notice
+#13 DONE 17.1s
+
+#14 [runtime 3/5] COPY --from=build --chown=node:node /app/.next/standalone ./
+#14 DONE 0.2s
+
+#15 [runtime 4/5] COPY --from=build --chown=node:node /app/.next/static ./.next/static
+#15 DONE 0.0s
+
+#16 [runtime 5/5] COPY --from=build --chown=node:node /app/public ./public
+#16 DONE 0.0s
+
+#17 exporting to image
+#17 exporting layers
+#17 exporting layers 1.4s done
+#17 exporting manifest sha256:df71aa63456af94357b583b53360eff9baf33156fa76a5aaa8ee5672b81643cb done
+#17 exporting config sha256:1128d359494f87bf4abc18fc84409ffd273b024ae152552ba26f5ce9d40a22c3 done
+#17 exporting attestation manifest sha256:ad463e5faf9148b5ec837e64b249aa23eea1291fb7d8493958d82af9d4bf8778 0.0s done
+#17 exporting manifest list sha256:b0f3b4213a731fa1dbf2d2e45dff870a6e44a218d327600a69fbc5cd808f70ec done
+#17 naming to docker.io/library/watch-list-four-layouts:fixture done
+#17 unpacking to docker.io/library/watch-list-four-layouts:fixture
+#17 unpacking to docker.io/library/watch-list-four-layouts:fixture 0.3s done
+#17 DONE 1.7s

@@ -1,0 +1,14 @@
+
+> watch-list@1.0.0 test:e2e
+> playwright test --grep 390px Dark|broken poster --reporter=line
+
+
+Running 2 tests using 1 worker
+
+(node:1550514) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1/2] tests/e2e/layouts.spec.ts:211:9 › 390px Dark: all layouts fit and remain usable
+[2/2] tests/e2e/layouts.spec.ts:508:5 › broken poster repair is deduplicated across layout switches; disabled Go fetch explains the limitation and a fixture sweep completes
+  2 passed (3.0s)

@@ -1,0 +1,23 @@
+{
+  "result": "passed",
+  "fakeStripeConfiguration": true,
+  "externalProviderCalls": false,
+  "productionAccess": false,
+  "results": [
+    {
+      "plan": "free",
+      "layoutAvailable": true,
+      "assistantLocked": true
+    },
+    {
+      "plan": "plus",
+      "layoutAvailable": true,
+      "assistantLocked": true
+    },
+    {
+      "plan": "premium",
+      "layoutAvailable": true,
+      "assistantLocked": false
+    }
+  ]
+}

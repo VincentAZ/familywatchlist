@@ -1,0 +1,16 @@
+> watch-list@1.0.0 test:e2e
+> playwright test --grep all layouts fit --reporter=list
+
+
+Running 6 tests using 1 worker
+
+(node:1901561) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 tests/e2e/layouts.spec.ts:211:9 › 390px Light: all layouts fit and remain usable (1.4s)
+  ✓  2 tests/e2e/layouts.spec.ts:211:9 › 390px Dark: all layouts fit and remain usable (1.2s)
+  ✓  3 tests/e2e/layouts.spec.ts:211:9 › 768px Light: all layouts fit and remain usable (1.4s)
+  ✓  4 tests/e2e/layouts.spec.ts:211:9 › 768px Dark: all layouts fit and remain usable (1.3s)
+  ✓  5 tests/e2e/layouts.spec.ts:211:9 › 1440px Light: all layouts fit and remain usable (1.7s)
+  ✓  6 tests/e2e/layouts.spec.ts:211:9 › 1440px Dark: all layouts fit and remain usable (1.6s)
+
+  6 passed (9.0s)

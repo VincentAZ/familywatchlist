@@ -1,0 +1,4841 @@
+{
+  "scope": "Initial viewport image comparisons of local synthetic households at 1600, 900 and 390 pixels; Astra Light and Fable/Argon Light/Dark. Rectangles include all rendered cards. Not a claim of pixel-perfect completion.",
+  "threshold": "Pixel differs if any RGB channel changes by more than 16; no masks, so real account state, prototype controls and agreed mobile differences remain included.",
+  "cardComparison": [
+    {
+      "case": "astra-light-1600",
+      "referenceCards": 12,
+      "integratedCards": 12,
+      "equalCardRectangles": 12,
+      "referenceScrollHeight": 3326,
+      "integratedScrollHeight": 3326
+    },
+    {
+      "case": "astra-light-900",
+      "referenceCards": 12,
+      "integratedCards": 12,
+      "equalCardRectangles": 12,
+      "referenceScrollHeight": 3390,
+      "integratedScrollHeight": 3394
+    },
+    {
+      "case": "astra-light-390",
+      "referenceCards": 12,
+      "integratedCards": 12,
+      "equalCardRectangles": 12,
+      "referenceScrollHeight": 3546,
+      "integratedScrollHeight": 3555
+    },
+    {
+      "case": "fable-dark-1600",
+      "referenceCards": 17,
+      "integratedCards": 17,
+      "equalCardRectangles": 17,
+      "referenceScrollHeight": 2240,
+      "integratedScrollHeight": 2240
+    },
+    {
+      "case": "fable-dark-900",
+      "referenceCards": 17,
+      "integratedCards": 17,
+      "equalCardRectangles": 17,
+      "referenceScrollHeight": 2979,
+      "integratedScrollHeight": 2979
+    },
+    {
+      "case": "fable-dark-390",
+      "referenceCards": 7,
+      "integratedCards": 7,
+      "equalCardRectangles": 7,
+      "referenceScrollHeight": 7253,
+      "integratedScrollHeight": 1479
+    },
+    {
+      "case": "fable-light-1600",
+      "referenceCards": 17,
+      "integratedCards": 17,
+      "equalCardRectangles": 17,
+      "referenceScrollHeight": 2240,
+      "integratedScrollHeight": 2240
+    },
+    {
+      "case": "fable-light-900",
+      "referenceCards": 17,
+      "integratedCards": 17,
+      "equalCardRectangles": 17,
+      "referenceScrollHeight": 2979,
+      "integratedScrollHeight": 2979
+    },
+    {
+      "case": "fable-light-390",
+      "referenceCards": 7,
+      "integratedCards": 7,
+      "equalCardRectangles": 7,
+      "referenceScrollHeight": 7253,
+      "integratedScrollHeight": 1479
+    },
+    {
+      "case": "argon-dark-1600",
+      "referenceCards": 18,
+      "integratedCards": 18,
+      "equalCardRectangles": 18,
+      "referenceScrollHeight": 2436,
+      "integratedScrollHeight": 2436
+    },
+    {
+      "case": "argon-dark-900",
+      "referenceCards": 18,
+      "integratedCards": 18,
+      "equalCardRectangles": 18,
+      "referenceScrollHeight": 4290,
+      "integratedScrollHeight": 4290
+    },
+    {
+      "case": "argon-dark-390",
+      "referenceCards": 18,
+      "integratedCards": 4,
+      "equalCardRectangles": 0,
+      "referenceScrollHeight": 8023,
+      "integratedScrollHeight": 2941
+    },
+    {
+      "case": "argon-light-1600",
+      "referenceCards": 18,
+      "integratedCards": 18,
+      "equalCardRectangles": 18,
+      "referenceScrollHeight": 2436,
+      "integratedScrollHeight": 2436
+    },
+    {
+      "case": "argon-light-900",
+      "referenceCards": 18,
+      "integratedCards": 18,
+      "equalCardRectangles": 18,
+      "referenceScrollHeight": 4290,
+      "integratedScrollHeight": 4290
+    },
+    {
+      "case": "argon-light-390",
+      "referenceCards": 18,
+      "integratedCards": 4,
+      "equalCardRectangles": 0,
+      "referenceScrollHeight": 8023,
+      "integratedScrollHeight": 2941
+    }
+  ],
+  "footer": {
+    "reference": {
+      "x": 0,
+      "y": 2371.15625,
+      "width": 1593,
+      "height": 65,
+      "scrollHeight": 2436
+    },
+    "integrated": {
+      "x": 0,
+      "y": 2371.15625,
+      "width": 1593,
+      "height": 65,
+      "scrollHeight": 2436
+    }
+  },
+  "imageDifferences": [
+    {
+      "case": "astra-light-1600",
+      "threshold": 16,
+      "differentPixelFraction": 0.00612,
+      "largestAreas": [
+        {
+          "box": [
+            100,
+            400,
+            200,
+            500
+          ],
+          "fraction": 0.1407
+        },
+        {
+          "box": [
+            1400,
+            0,
+            1500,
+            100
+          ],
+          "fraction": 0.1005
+        },
+        {
+          "box": [
+            0,
+            400,
+            100,
+            500
+          ],
+          "fraction": 0.0914
+        },
+        {
+          "box": [
+            0,
+            900,
+            100,
+            1000
+          ],
+          "fraction": 0.074
+        },
+        {
+          "box": [
+            1300,
+            0,
+            1400,
+            100
+          ],
+          "fraction": 0.0584
+        },
+        {
+          "box": [
+            100,
+            100,
+            200,
+            200
+          ],
+          "fraction": 0.0494
+        },
+        {
+          "box": [
+            100,
+            500,
+            200,
+            600
+          ],
+          "fraction": 0.0474
+        },
+        {
+          "box": [
+            400,
+            800,
+            500,
+            900
+          ],
+          "fraction": 0.0425
+        },
+        {
+          "box": [
+            0,
+            100,
+            100,
+            200
+          ],
+          "fraction": 0.0409
+        },
+        {
+          "box": [
+            0,
+            300,
+            100,
+            400
+          ],
+          "fraction": 0.0373
+        },
+        {
+          "box": [
+            0,
+            500,
+            100,
+            600
+          ],
+          "fraction": 0.0347
+        },
+        {
+          "box": [
+            400,
+            900,
+            500,
+            1000
+          ],
+          "fraction": 0.0337
+        }
+      ]
+    },
+    {
+      "case": "astra-light-900",
+      "threshold": 16,
+      "differentPixelFraction": 0.01154,
+      "largestAreas": [
+        {
+          "box": [
+            0,
+            400,
+            100,
+            500
+          ],
+          "fraction": 0.1264
+        },
+        {
+          "box": [
+            0,
+            300,
+            100,
+            400
+          ],
+          "fraction": 0.113
+        },
+        {
+          "box": [
+            100,
+            400,
+            200,
+            500
+          ],
+          "fraction": 0.1027
+        },
+        {
+          "box": [
+            700,
+            0,
+            800,
+            100
+          ],
+          "fraction": 0.0818
+        },
+        {
+          "box": [
+            0,
+            900,
+            100,
+            1000
+          ],
+          "fraction": 0.0793
+        },
+        {
+          "box": [
+            0,
+            500,
+            100,
+            600
+          ],
+          "fraction": 0.062
+        },
+        {
+          "box": [
+            800,
+            0,
+            900,
+            100
+          ],
+          "fraction": 0.0476
+        },
+        {
+          "box": [
+            400,
+            800,
+            500,
+            900
+          ],
+          "fraction": 0.0456
+        },
+        {
+          "box": [
+            600,
+            0,
+            700,
+            100
+          ],
+          "fraction": 0.0441
+        },
+        {
+          "box": [
+            0,
+            100,
+            100,
+            200
+          ],
+          "fraction": 0.0419
+        },
+        {
+          "box": [
+            100,
+            900,
+            200,
+            1000
+          ],
+          "fraction": 0.035
+        },
+        {
+          "box": [
+            100,
+            500,
+            200,
+            600
+          ],
+          "fraction": 0.0334
+        }
+      ]
+    },
+    {
+      "case": "astra-light-390",
+      "threshold": 16,
+      "differentPixelFraction": 0.00929,
+      "largestAreas": [
+        {
+          "box": [
+            0,
+            800,
+            100,
+            844
+          ],
+          "fraction": 0.1048
+        },
+        {
+          "box": [
+            200,
+            0,
+            300,
+            100
+          ],
+          "fraction": 0.0858
+        },
+        {
+          "box": [
+            300,
+            0,
+            390,
+            100
+          ],
+          "fraction": 0.0607
+        },
+        {
+          "box": [
+            200,
+            400,
+            300,
+            500
+          ],
+          "fraction": 0.0313
+        },
+        {
+          "box": [
+            100,
+            400,
+            200,
+            500
+          ],
+          "fraction": 0.0297
+        },
+        {
+          "box": [
+            100,
+            0,
+            200,
+            100
+          ],
+          "fraction": 0.0246
+        },
+        {
+          "box": [
+            0,
+            400,
+            100,
+            500
+          ],
+          "fraction": 0.0137
+        },
+        {
+          "box": [
+            300,
+            200,
+            390,
+            300
+          ],
+          "fraction": 0.0098
+        },
+        {
+          "box": [
+            200,
+            600,
+            300,
+            700
+          ],
+          "fraction": 0.0072
+        },
+        {
+          "box": [
+            100,
+            600,
+            200,
+            700
+          ],
+          "fraction": 0.0037
+        },
+        {
+          "box": [
+            100,
+            800,
+            200,
+            844
+          ],
+          "fraction": 0.0007
+        },
+        {
+          "box": [
+            200,
+            500,
+            300,
+            600
+          ],
+          "fraction": 0.0001
+        }
+      ]
+    },
+    {
+      "case": "fable-dark-1600",
+      "threshold": 16,
+      "differentPixelFraction": 0.00591,
+      "largestAreas": [
+        {
+          "box": [
+            300,
+            600,
+            400,
+            700
+          ],
+          "fraction": 0.103
+        },
+        {
+          "box": [
+            300,
+            200,
+            400,
+            300
+          ],
+          "fraction": 0.0971
+        },
+        {
+          "box": [
+            400,
+            0,
+            500,
+            100
+          ],
+          "fraction": 0.0703
+        },
+        {
+          "box": [
+            0,
+            900,
+            100,
+            1000
+          ],
+          "fraction": 0.0675
+        },
+        {
+          "box": [
+            1000,
+            0,
+            1100,
+            100
+          ],
+          "fraction": 0.0669
+        },
+        {
+          "box": [
+            300,
+            0,
+            400,
+            100
+          ],
+          "fraction": 0.0629
+        },
+        {
+          "box": [
+            900,
+            0,
+            1000,
+            100
+          ],
+          "fraction": 0.0554
+        },
+        {
+          "box": [
+            0,
+            400,
+            100,
+            500
+          ],
+          "fraction": 0.0503
+        },
+        {
+          "box": [
+            500,
+            0,
+            600,
+            100
+          ],
+          "fraction": 0.0479
+        },
+        {
+          "box": [
+            400,
+            200,
+            500,
+            300
+          ],
+          "fraction": 0.0476
+        },
+        {
+          "box": [
+            0,
+            500,
+            100,
+            600
+          ],
+          "fraction": 0.0458
+        },
+        {
+          "box": [
+            100,
+            400,
+            200,
+            500
+          ],
+          "fraction": 0.0399
+        }
+      ]
+    },
+    {
+      "case": "fable-dark-900",
+      "threshold": 16,
+      "differentPixelFraction": 0.01154,
+      "largestAreas": [
+        {
+          "box": [
+            300,
+            700,
+            400,
+            800
+          ],
+          "fraction": 0.103
+        },
+        {
+          "box": [
+            300,
+            300,
+            400,
+            400
+          ],
+          "fraction": 0.0971
+        },
+        {
+          "box": [
+            100,
+            500,
+            200,
+            600
+          ],
+          "fraction": 0.0725
+        },
+        {
+          "box": [
+            400,
+            0,
+            500,
+            100
+          ],
+          "fraction": 0.0703
+        },
+        {
+          "box": [
+            0,
+            900,
+            100,
+            1000
+          ],
+          "fraction": 0.0675
+        },
+        {
+          "box": [
+            300,
+            0,
+            400,
+            100
+          ],
+          "fraction": 0.0629
+        },
+        {
+          "box": [
+            700,
+            0,
+            800,
+            100
+          ],
+          "fraction": 0.0625
+        },
+        {
+          "box": [
+            600,
+            0,
+            700,
+            100
+          ],
+          "fraction": 0.0561
+        },
+        {
+          "box": [
+            0,
+            500,
+            100,
+            600
+          ],
+          "fraction": 0.0557
+        },
+        {
+          "box": [
+            500,
+            0,
+            600,
+            100
+          ],
+          "fraction": 0.0549
+        },
+        {
+          "box": [
+            500,
+            200,
+            600,
+            300
+          ],
+          "fraction": 0.0525
+        },
+        {
+          "box": [
+            800,
+            0,
+            900,
+            100
+          ],
+          "fraction": 0.0497
+        }
+      ]
+    },
+    {
+      "case": "fable-dark-390",
+      "threshold": 16,
+      "differentPixelFraction": 0.03248,
+      "largestAreas": [
+        {
+          "box": [
+            100,
+            800,
+            200,
+            844
+          ],
+          "fraction": 0.2791
+        },
+        {
+          "box": [
+            0,
+            800,
+            100,
+            844
+          ],
+          "fraction": 0.1864
+        },
+        {
+          "box": [
+            200,
+            800,
+            300,
+            844
+          ],
+          "fraction": 0.1366
+        },
+        {
+          "box": [
+            300,
+            800,
+            390,
+            844
+          ],
+          "fraction": 0.1253
+        },
+        {
+          "box": [
+            300,
+            400,
+            390,
+            500
+          ],
+          "fraction": 0.1198
+        },
+        {
+          "box": [
+            300,
+            200,
+            390,
+            300
+          ],
+          "fraction": 0.1
+        },
+        {
+          "box": [
+            300,
+            300,
+            390,
+            400
+          ],
+          "fraction": 0.1
+        },
+        {
+          "box": [
+            300,
+            100,
+            390,
+            200
+          ],
+          "fraction": 0.0898
+        },
+        {
+          "box": [
+            100,
+            700,
+            200,
+            800
+          ],
+          "fraction": 0.0837
+        },
+        {
+          "box": [
+            200,
+            0,
+            300,
+            100
+          ],
+          "fraction": 0.0721
+        },
+        {
+          "box": [
+            100,
+            0,
+            200,
+            100
+          ],
+          "fraction": 0.0666
+        },
+        {
+          "box": [
+            0,
+            400,
+            100,
+            500
+          ],
+          "fraction": 0.0353
+        }
+      ]
+    },
+    {
+      "case": "fable-light-1600",
+      "threshold": 16,
+      "differentPixelFraction": 0.00618,
+      "largestAreas": [
+        {
+          "box": [
+            300,
+            600,
+            400,
+            700
+          ],
+          "fraction": 0.1027
+        },
+        {
+          "box": [
+            300,
+            200,
+            400,
+            300
+          ],
+          "fraction": 0.0962
+        },
+        {
+          "box": [
+            400,
+            0,
+            500,
+            100
+          ],
+          "fraction": 0.0729
+        },
+        {
+          "box": [
+            0,
+            900,
+            100,
+            1000
+          ],
+          "fraction": 0.0705
+        },
+        {
+          "box": [
+            300,
+            0,
+            400,
+            100
+          ],
+          "fraction": 0.0667
+        },
+        {
+          "box": [
+            1000,
+            0,
+            1100,
+            100
+          ],
+          "fraction": 0.0655
+        },
+        {
+          "box": [
+            900,
+            0,
+            1000,
+            100
+          ],
+          "fraction": 0.0529
+        },
+        {
+          "box": [
+            0,
+            400,
+            100,
+            500
+          ],
+          "fraction": 0.0507
+        },
+        {
+          "box": [
+            500,
+            0,
+            600,
+            100
+          ],
+          "fraction": 0.0499
+        },
+        {
+          "box": [
+            400,
+            200,
+            500,
+            300
+          ],
+          "fraction": 0.0466
+        },
+        {
+          "box": [
+            0,
+            500,
+            100,
+            600
+          ],
+          "fraction": 0.0465
+        },
+        {
+          "box": [
+            100,
+            400,
+            200,
+            500
+          ],
+          "fraction": 0.0405
+        }
+      ]
+    },
+    {
+      "case": "fable-light-900",
+      "threshold": 16,
+      "differentPixelFraction": 0.01585,
+      "largestAreas": [
+        {
+          "box": [
+            600,
+            0,
+            700,
+            100
+          ],
+          "fraction": 0.3481
+        },
+        {
+          "box": [
+            500,
+            0,
+            600,
+            100
+          ],
+          "fraction": 0.1115
+        },
+        {
+          "box": [
+            300,
+            700,
+            400,
+            800
+          ],
+          "fraction": 0.1027
+        },
+        {
+          "box": [
+            300,
+            300,
+            400,
+            400
+          ],
+          "fraction": 0.0962
+        },
+        {
+          "box": [
+            0,
+            500,
+            100,
+            600
+          ],
+          "fraction": 0.0874
+        },
+        {
+          "box": [
+            100,
+            500,
+            200,
+            600
+          ],
+          "fraction": 0.0731
+        },
+        {
+          "box": [
+            400,
+            0,
+            500,
+            100
+          ],
+          "fraction": 0.0729
+        },
+        {
+          "box": [
+            0,
+            900,
+            100,
+            1000
+          ],
+          "fraction": 0.0705
+        },
+        {
+          "box": [
+            300,
+            0,
+            400,
+            100
+          ],
+          "fraction": 0.0667
+        },
+        {
+          "box": [
+            700,
+            0,
+            800,
+            100
+          ],
+          "fraction": 0.0614
+        },
+        {
+          "box": [
+            500,
+            200,
+            600,
+            300
+          ],
+          "fraction": 0.0507
+        },
+        {
+          "box": [
+            800,
+            0,
+            900,
+            100
+          ],
+          "fraction": 0.0486
+        }
+      ]
+    },
+    {
+      "case": "fable-light-390",
+      "threshold": 16,
+      "differentPixelFraction": 0.03292,
+      "largestAreas": [
+        {
+          "box": [
+            100,
+            800,
+            200,
+            844
+          ],
+          "fraction": 0.2805
+        },
+        {
+          "box": [
+            0,
+            800,
+            100,
+            844
+          ],
+          "fraction": 0.19
+        },
+        {
+          "box": [
+            200,
+            800,
+            300,
+            844
+          ],
+          "fraction": 0.1377
+        },
+        {
+          "box": [
+            300,
+            800,
+            390,
+            844
+          ],
+          "fraction": 0.1258
+        },
+        {
+          "box": [
+            300,
+            400,
+            390,
+            500
+          ],
+          "fraction": 0.1147
+        },
+        {
+          "box": [
+            300,
+            200,
+            390,
+            300
+          ],
+          "fraction": 0.1
+        },
+        {
+          "box": [
+            300,
+            300,
+            390,
+            400
+          ],
+          "fraction": 0.1
+        },
+        {
+          "box": [
+            300,
+            100,
+            390,
+            200
+          ],
+          "fraction": 0.0896
+        },
+        {
+          "box": [
+            100,
+            700,
+            200,
+            800
+          ],
+          "fraction": 0.0797
+        },
+        {
+          "box": [
+            200,
+            0,
+            300,
+            100
+          ],
+          "fraction": 0.076
+        },
+        {
+          "box": [
+            100,
+            0,
+            200,
+            100
+          ],
+          "fraction": 0.0695
+        },
+        {
+          "box": [
+            0,
+            0,
+            100,
+            100
+          ],
+          "fraction": 0.0354
+        }
+      ]
+    },
+    {
+      "case": "argon-dark-1600",
+      "threshold": 16,
+      "differentPixelFraction": 0.02701,
+      "largestAreas": [
+        {
+          "box": [
+            300,
+            900,
+            400,
+            1000
+          ],
+          "fraction": 0.4568
+        },
+        {
+          "box": [
+            400,
+            900,
+            500,
+            1000
+          ],
+          "fraction": 0.4439
+        },
+        {
+          "box": [
+            200,
+            900,
+            300,
+            1000
+          ],
+          "fraction": 0.3909
+        },
+        {
+          "box": [
+            100,
+            900,
+            200,
+            1000
+          ],
+          "fraction": 0.3488
+        },
+        {
+          "box": [
+            0,
+            900,
+            100,
+            1000
+          ],
+          "fraction": 0.2561
+        },
+        {
+          "box": [
+            200,
+            0,
+            300,
+            100
+          ],
+          "fraction": 0.1476
+        },
+        {
+          "box": [
+            400,
+            0,
+            500,
+            100
+          ],
+          "fraction": 0.1282
+        },
+        {
+          "box": [
+            300,
+            0,
+            400,
+            100
+          ],
+          "fraction": 0.1242
+        },
+        {
+          "box": [
+            100,
+            0,
+            200,
+            100
+          ],
+          "fraction": 0.1216
+        },
+        {
+          "box": [
+            1100,
+            0,
+            1200,
+            100
+          ],
+          "fraction": 0.1125
+        },
+        {
+          "box": [
+            1500,
+            0,
+            1600,
+            100
+          ],
+          "fraction": 0.1125
+        },
+        {
+          "box": [
+            1500,
+            800,
+            1600,
+            900
+          ],
+          "fraction": 0.105
+        }
+      ]
+    },
+    {
+      "case": "argon-dark-900",
+      "threshold": 16,
+      "differentPixelFraction": 0.04771,
+      "largestAreas": [
+        {
+          "box": [
+            300,
+            900,
+            400,
+            1000
+          ],
+          "fraction": 0.3637
+        },
+        {
+          "box": [
+            400,
+            0,
+            500,
+            100
+          ],
+          "fraction": 0.3606
+        },
+        {
+          "box": [
+            0,
+            900,
+            100,
+            1000
+          ],
+          "fraction": 0.2562
+        },
+        {
+          "box": [
+            100,
+            900,
+            200,
+            1000
+          ],
+          "fraction": 0.2482
+        },
+        {
+          "box": [
+            300,
+            100,
+            400,
+            200
+          ],
+          "fraction": 0.245
+        },
+        {
+          "box": [
+            0,
+            0,
+            100,
+            100
+          ],
+          "fraction": 0.2325
+        },
+        {
+          "box": [
+            200,
+            900,
+            300,
+            1000
+          ],
+          "fraction": 0.2232
+        },
+        {
+          "box": [
+            400,
+            900,
+            500,
+            1000
+          ],
+          "fraction": 0.2092
+        },
+        {
+          "box": [
+            300,
+            0,
+            400,
+            100
+          ],
+          "fraction": 0.2024
+        },
+        {
+          "box": [
+            100,
+            0,
+            200,
+            100
+          ],
+          "fraction": 0.201
+        },
+        {
+          "box": [
+            400,
+            100,
+            500,
+            200
+          ],
+          "fraction": 0.1839
+        },
+        {
+          "box": [
+            200,
+            0,
+            300,
+            100
+          ],
+          "fraction": 0.1275
+        }
+      ]
+    },
+    {
+      "case": "argon-dark-390",
+      "threshold": 16,
+      "differentPixelFraction": 0.38028,
+      "largestAreas": [
+        {
+          "box": [
+            0,
+            800,
+            100,
+            844
+          ],
+          "fraction": 0.8782
+        },
+        {
+          "box": [
+            100,
+            500,
+            200,
+            600
+          ],
+          "fraction": 0.7495
+        },
+        {
+          "box": [
+            100,
+            100,
+            200,
+            200
+          ],
+          "fraction": 0.7191
+        },
+        {
+          "box": [
+            200,
+            500,
+            300,
+            600
+          ],
+          "fraction": 0.6969
+        },
+        {
+          "box": [
+            100,
+            400,
+            200,
+            500
+          ],
+          "fraction": 0.6964
+        },
+        {
+          "box": [
+            200,
+            800,
+            300,
+            844
+          ],
+          "fraction": 0.6811
+        },
+        {
+          "box": [
+            100,
+            800,
+            200,
+            844
+          ],
+          "fraction": 0.6793
+        },
+        {
+          "box": [
+            200,
+            100,
+            300,
+            200
+          ],
+          "fraction": 0.605
+        },
+        {
+          "box": [
+            200,
+            400,
+            300,
+            500
+          ],
+          "fraction": 0.5917
+        },
+        {
+          "box": [
+            0,
+            500,
+            100,
+            600
+          ],
+          "fraction": 0.5366
+        },
+        {
+          "box": [
+            300,
+            100,
+            390,
+            200
+          ],
+          "fraction": 0.5349
+        },
+        {
+          "box": [
+            0,
+            400,
+            100,
+            500
+          ],
+          "fraction": 0.5295
+        }
+      ]
+    },
+    {
+      "case": "argon-light-1600",
+      "threshold": 16,
+      "differentPixelFraction": 0.03594,
+      "largestAreas": [
+        {
+          "box": [
+            100,
+            900,
+            200,
+            1000
+          ],
+          "fraction": 0.7408
+        },
+        {
+          "box": [
+            200,
+            900,
+            300,
+            1000
+          ],
+          "fraction": 0.7403
+        },
+        {
+          "box": [
+            300,
+            900,
+            400,
+            1000
+          ],
+          "fraction": 0.74
+        },
+        {
+          "box": [
+            0,
+            900,
+            100,
+            1000
+          ],
+          "fraction": 0.6242
+        },
+        {
+          "box": [
+            400,
+            900,
+            500,
+            1000
+          ],
+          "fraction": 0.4583
+        },
+        {
+          "box": [
+            200,
+            0,
+            300,
+            100
+          ],
+          "fraction": 0.1447
+        },
+        {
+          "box": [
+            400,
+            0,
+            500,
+            100
+          ],
+          "fraction": 0.1375
+        },
+        {
+          "box": [
+            100,
+            0,
+            200,
+            100
+          ],
+          "fraction": 0.1255
+        },
+        {
+          "box": [
+            300,
+            0,
+            400,
+            100
+          ],
+          "fraction": 0.1224
+        },
+        {
+          "box": [
+            1100,
+            0,
+            1200,
+            100
+          ],
+          "fraction": 0.1146
+        },
+        {
+          "box": [
+            1500,
+            0,
+            1600,
+            100
+          ],
+          "fraction": 0.1122
+        },
+        {
+          "box": [
+            1500,
+            800,
+            1600,
+            900
+          ],
+          "fraction": 0.0998
+        }
+      ]
+    },
+    {
+      "case": "argon-light-900",
+      "threshold": 16,
+      "differentPixelFraction": 0.06925,
+      "largestAreas": [
+        {
+          "box": [
+            200,
+            900,
+            300,
+            1000
+          ],
+          "fraction": 0.74
+        },
+        {
+          "box": [
+            300,
+            900,
+            400,
+            1000
+          ],
+          "fraction": 0.74
+        },
+        {
+          "box": [
+            100,
+            900,
+            200,
+            1000
+          ],
+          "fraction": 0.6934
+        },
+        {
+          "box": [
+            0,
+            900,
+            100,
+            1000
+          ],
+          "fraction": 0.5774
+        },
+        {
+          "box": [
+            400,
+            900,
+            500,
+            1000
+          ],
+          "fraction": 0.4679
+        },
+        {
+          "box": [
+            400,
+            0,
+            500,
+            100
+          ],
+          "fraction": 0.3549
+        },
+        {
+          "box": [
+            400,
+            100,
+            500,
+            200
+          ],
+          "fraction": 0.2273
+        },
+        {
+          "box": [
+            0,
+            0,
+            100,
+            100
+          ],
+          "fraction": 0.2244
+        },
+        {
+          "box": [
+            100,
+            0,
+            200,
+            100
+          ],
+          "fraction": 0.1997
+        },
+        {
+          "box": [
+            300,
+            0,
+            400,
+            100
+          ],
+          "fraction": 0.1992
+        },
+        {
+          "box": [
+            300,
+            100,
+            400,
+            200
+          ],
+          "fraction": 0.1892
+        },
+        {
+          "box": [
+            200,
+            0,
+            300,
+            100
+          ],
+          "fraction": 0.1276
+        }
+      ]
+    },
+    {
+      "case": "argon-light-390",
+      "threshold": 16,
+      "differentPixelFraction": 0.30712,
+      "largestAreas": [
+        {
+          "box": [
+            200,
+            800,
+            300,
+            844
+          ],
+          "fraction": 0.9993
+        },
+        {
+          "box": [
+            100,
+            800,
+            200,
+            844
+          ],
+          "fraction": 0.9989
+        },
+        {
+          "box": [
+            0,
+            800,
+            100,
+            844
+          ],
+          "fraction": 0.9952
+        },
+        {
+          "box": [
+            100,
+            100,
+            200,
+            200
+          ],
+          "fraction": 0.5875
+        },
+        {
+          "box": [
+            300,
+            800,
+            390,
+            844
+          ],
+          "fraction": 0.5316
+        },
+        {
+          "box": [
+            100,
+            500,
+            200,
+            600
+          ],
+          "fraction": 0.5194
+        },
+        {
+          "box": [
+            200,
+            500,
+            300,
+            600
+          ],
+          "fraction": 0.5065
+        },
+        {
+          "box": [
+            100,
+            700,
+            200,
+            800
+          ],
+          "fraction": 0.4093
+        },
+        {
+          "box": [
+            0,
+            0,
+            100,
+            100
+          ],
+          "fraction": 0.3989
+        },
+        {
+          "box": [
+            200,
+            100,
+            300,
+            200
+          ],
+          "fraction": 0.3677
+        },
+        {
+          "box": [
+            100,
+            0,
+            200,
+            100
+          ],
+          "fraction": 0.3652
+        },
+        {
+          "box": [
+            0,
+            100,
+            100,
+            200
+          ],
+          "fraction": 0.3616
+        }
+      ]
+    }
+  ],
+  "measurements": [
+    {
+      "name": "astra",
+      "tone": "light",
+      "viewport": {
+        "width": 1600,
+        "height": 1000
+      },
+      "reference": {
+        "documentWidth": 1585,
+        "scrollHeight": 3326,
+        "scrollY": 0,
+        "colors": {
+          "body": "rgb(248, 248, 244)"
+        },
+        "cards": [
+          {
+            "x": 290,
+            "y": 927,
+            "width": 235.796875,
+            "height": 397.65625
+          },
+          {
+            "x": 543.796875,
+            "y": 927,
+            "width": 235.796875,
+            "height": 397.65625
+          },
+          {
+            "x": 797.59375,
+            "y": 927,
+            "width": 235.796875,
+            "height": 397.65625
+          },
+          {
+            "x": 1051.390625,
+            "y": 927,
+            "width": 235.796875,
+            "height": 397.65625
+          },
+          {
+            "x": 290,
+            "y": 1392.65625,
+            "width": 235.796875,
+            "height": 397.65625
+          },
+          {
+            "x": 543.796875,
+            "y": 1392.65625,
+            "width": 235.796875,
+            "height": 397.65625
+          },
+          {
+            "x": 290,
+            "y": 1858.3125,
+            "width": 235.796875,
+            "height": 429.65625
+          },
+          {
+            "x": 543.796875,
+            "y": 1858.3125,
+            "width": 235.796875,
+            "height": 429.65625
+          },
+          {
+            "x": 290,
+            "y": 2355.96875,
+            "width": 235.796875,
+            "height": 397.65625
+          },
+          {
+            "x": 543.796875,
+            "y": 2355.96875,
+            "width": 235.796875,
+            "height": 397.65625
+          },
+          {
+            "x": 797.59375,
+            "y": 2355.96875,
+            "width": 235.796875,
+            "height": 397.65625
+          },
+          {
+            "x": 290,
+            "y": 2821.625,
+            "width": 235.796875,
+            "height": 397.65625
+          }
+        ]
+      },
+      "integrated": {
+        "documentWidth": 1585,
+        "scrollHeight": 3326,
+        "scrollY": 0,
+        "colors": {
+          "body": "rgb(11, 14, 20)"
+        },
+        "cards": [
+          {
+            "x": 290,
+            "y": 927,
+            "width": 235.796875,
+            "height": 397.65625
+          },
+          {
+            "x": 543.796875,
+            "y": 927,
+            "width": 235.796875,
+            "height": 397.65625
+          },
+          {
+            "x": 797.59375,
+            "y": 927,
+            "width": 235.796875,
+            "height": 397.65625
+          },
+          {
+            "x": 1051.390625,
+            "y": 927,
+            "width": 235.796875,
+            "height": 397.65625
+          },
+          {
+            "x": 290,
+            "y": 1392.65625,
+            "width": 235.796875,
+            "height": 397.65625
+          },
+          {
+            "x": 543.796875,
+            "y": 1392.65625,
+            "width": 235.796875,
+            "height": 397.65625
+          },
+          {
+            "x": 290,
+            "y": 1858.3125,
+            "width": 235.796875,
+            "height": 429.65625
+          },
+          {
+            "x": 543.796875,
+            "y": 1858.3125,
+            "width": 235.796875,
+            "height": 429.65625
+          },
+          {
+            "x": 290,
+            "y": 2355.96875,
+            "width": 235.796875,
+            "height": 397.65625
+          },
+          {
+            "x": 543.796875,
+            "y": 2355.96875,
+            "width": 235.796875,
+            "height": 397.65625
+          },
+          {
+            "x": 797.59375,
+            "y": 2355.96875,
+            "width": 235.796875,
+            "height": 397.65625
+          },
+          {
+            "x": 290,
+            "y": 2821.625,
+            "width": 235.796875,
+            "height": 397.65625
+          }
+        ]
+      }
+    },
+    {
+      "name": "astra",
+      "tone": "light",
+      "viewport": {
+        "width": 900,
+        "height": 1000
+      },
+      "reference": {
+        "documentWidth": 885,
+        "scrollHeight": 3390,
+        "scrollY": 0,
+        "colors": {
+          "body": "rgb(248, 248, 244)"
+        },
+        "cards": [
+          {
+            "x": 221,
+            "y": 865.109375,
+            "width": 203,
+            "height": 351.40625
+          },
+          {
+            "x": 439,
+            "y": 865.109375,
+            "width": 203,
+            "height": 351.40625
+          },
+          {
+            "x": 657,
+            "y": 865.109375,
+            "width": 203,
+            "height": 351.40625
+          },
+          {
+            "x": 221,
+            "y": 1231.515625,
+            "width": 203,
+            "height": 351.40625
+          },
+          {
+            "x": 221,
+            "y": 1650.921875,
+            "width": 203,
+            "height": 351.40625
+          },
+          {
+            "x": 439,
+            "y": 1650.921875,
+            "width": 203,
+            "height": 351.40625
+          },
+          {
+            "x": 221,
+            "y": 2070.328125,
+            "width": 203,
+            "height": 383.40625
+          },
+          {
+            "x": 439,
+            "y": 2070.328125,
+            "width": 203,
+            "height": 383.40625
+          },
+          {
+            "x": 221,
+            "y": 2521.734375,
+            "width": 203,
+            "height": 351.40625
+          },
+          {
+            "x": 439,
+            "y": 2521.734375,
+            "width": 203,
+            "height": 351.40625
+          },
+          {
+            "x": 657,
+            "y": 2521.734375,
+            "width": 203,
+            "height": 351.40625
+          },
+          {
+            "x": 221,
+            "y": 2941.140625,
+            "width": 203,
+            "height": 351.40625
+          }
+        ]
+      },
+      "integrated": {
+        "documentWidth": 885,
+        "scrollHeight": 3394,
+        "scrollY": 0,
+        "colors": {
+          "body": "rgb(11, 14, 20)"
+        },
+        "cards": [
+          {
+            "x": 221,
+            "y": 865.109375,
+            "width": 203,
+            "height": 351.40625
+          },
+          {
+            "x": 439,
+            "y": 865.109375,
+            "width": 203,
+            "height": 351.40625
+          },
+          {
+            "x": 657,
+            "y": 865.109375,
+            "width": 203,
+            "height": 351.40625
+          },
+          {
+            "x": 221,
+            "y": 1231.515625,
+            "width": 203,
+            "height": 351.40625
+          },
+          {
+            "x": 221,
+            "y": 1650.921875,
+            "width": 203,
+            "height": 351.40625
+          },
+          {
+            "x": 439,
+            "y": 1650.921875,
+            "width": 203,
+            "height": 351.40625
+          },
+          {
+            "x": 221,
+            "y": 2070.328125,
+            "width": 203,
+            "height": 383.40625
+          },
+          {
+            "x": 439,
+            "y": 2070.328125,
+            "width": 203,
+            "height": 383.40625
+          },
+          {
+            "x": 221,
+            "y": 2521.734375,
+            "width": 203,
+            "height": 351.40625
+          },
+          {
+            "x": 439,
+            "y": 2521.734375,
+            "width": 203,
+            "height": 351.40625
+          },
+          {
+            "x": 657,
+            "y": 2521.734375,
+            "width": 203,
+            "height": 351.40625
+          },
+          {
+            "x": 221,
+            "y": 2941.140625,
+            "width": 203,
+            "height": 351.40625
+          }
+        ]
+      }
+    },
+    {
+      "name": "astra",
+      "tone": "light",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "reference": {
+        "documentWidth": 375,
+        "scrollHeight": 3546,
+        "scrollY": 0,
+        "colors": {
+          "body": "rgb(248, 248, 244)"
+        },
+        "cards": [
+          {
+            "x": 19,
+            "y": 995.34375,
+            "width": 161,
+            "height": 296
+          },
+          {
+            "x": 195,
+            "y": 995.34375,
+            "width": 161,
+            "height": 296
+          },
+          {
+            "x": 19,
+            "y": 1309.34375,
+            "width": 161,
+            "height": 296
+          },
+          {
+            "x": 195,
+            "y": 1309.34375,
+            "width": 161,
+            "height": 296
+          },
+          {
+            "x": 19,
+            "y": 1675.34375,
+            "width": 161,
+            "height": 296
+          },
+          {
+            "x": 195,
+            "y": 1675.34375,
+            "width": 161,
+            "height": 296
+          },
+          {
+            "x": 19,
+            "y": 2041.34375,
+            "width": 161,
+            "height": 326
+          },
+          {
+            "x": 195,
+            "y": 2041.34375,
+            "width": 161,
+            "height": 326
+          },
+          {
+            "x": 19,
+            "y": 2437.34375,
+            "width": 161,
+            "height": 296
+          },
+          {
+            "x": 195,
+            "y": 2437.34375,
+            "width": 161,
+            "height": 296
+          },
+          {
+            "x": 19,
+            "y": 2751.34375,
+            "width": 161,
+            "height": 296
+          },
+          {
+            "x": 19,
+            "y": 3117.34375,
+            "width": 161,
+            "height": 296
+          }
+        ]
+      },
+      "integrated": {
+        "documentWidth": 375,
+        "scrollHeight": 3555,
+        "scrollY": 0,
+        "colors": {
+          "body": "rgb(11, 14, 20)"
+        },
+        "cards": [
+          {
+            "x": 19,
+            "y": 995.34375,
+            "width": 161,
+            "height": 296
+          },
+          {
+            "x": 195,
+            "y": 995.34375,
+            "width": 161,
+            "height": 296
+          },
+          {
+            "x": 19,
+            "y": 1309.34375,
+            "width": 161,
+            "height": 296
+          },
+          {
+            "x": 195,
+            "y": 1309.34375,
+            "width": 161,
+            "height": 296
+          },
+          {
+            "x": 19,
+            "y": 1675.34375,
+            "width": 161,
+            "height": 296
+          },
+          {
+            "x": 195,
+            "y": 1675.34375,
+            "width": 161,
+            "height": 296
+          },
+          {
+            "x": 19,
+            "y": 2041.34375,
+            "width": 161,
+            "height": 326
+          },
+          {
+            "x": 195,
+            "y": 2041.34375,
+            "width": 161,
+            "height": 326
+          },
+          {
+            "x": 19,
+            "y": 2437.34375,
+            "width": 161,
+            "height": 296
+          },
+          {
+            "x": 195,
+            "y": 2437.34375,
+            "width": 161,
+            "height": 296
+          },
+          {
+            "x": 19,
+            "y": 2751.34375,
+            "width": 161,
+            "height": 296
+          },
+          {
+            "x": 19,
+            "y": 3117.34375,
+            "width": 161,
+            "height": 296
+          }
+        ]
+      }
+    },
+    {
+      "name": "fable",
+      "tone": "dark",
+      "viewport": {
+        "width": 1600,
+        "height": 1000
+      },
+      "reference": {
+        "documentWidth": 1585,
+        "scrollHeight": 2240,
+        "scrollY": 0,
+        "colors": {
+          "body": "rgb(21, 22, 26)"
+        },
+        "cards": [
+          {
+            "x": 260,
+            "y": 293.5625,
+            "width": 168,
+            "height": 332.984375
+          },
+          {
+            "x": 444,
+            "y": 293.5625,
+            "width": 168,
+            "height": 332.984375
+          },
+          {
+            "x": 628,
+            "y": 293.5625,
+            "width": 168,
+            "height": 332.984375
+          },
+          {
+            "x": 260,
+            "y": 700.546875,
+            "width": 168,
+            "height": 298.984375
+          },
+          {
+            "x": 444,
+            "y": 700.546875,
+            "width": 168,
+            "height": 298.984375
+          },
+          {
+            "x": 628,
+            "y": 700.546875,
+            "width": 168,
+            "height": 298.984375
+          },
+          {
+            "x": 812,
+            "y": 700.546875,
+            "width": 168,
+            "height": 298.984375
+          },
+          {
+            "x": 996,
+            "y": 700.546875,
+            "width": 168,
+            "height": 298.984375
+          },
+          {
+            "x": 1180,
+            "y": 700.546875,
+            "width": 168,
+            "height": 298.984375
+          },
+          {
+            "x": 260,
+            "y": 1066.71875,
+            "width": 168,
+            "height": 317.171875
+          },
+          {
+            "x": 444,
+            "y": 1066.71875,
+            "width": 168,
+            "height": 317.171875
+          },
+          {
+            "x": 260,
+            "y": 1451.078125,
+            "width": 168,
+            "height": 321.78125
+          },
+          {
+            "x": 444,
+            "y": 1451.078125,
+            "width": 168,
+            "height": 321.78125
+          },
+          {
+            "x": 628,
+            "y": 1451.078125,
+            "width": 168,
+            "height": 321.78125
+          },
+          {
+            "x": 812,
+            "y": 1451.078125,
+            "width": 168,
+            "height": 321.78125
+          },
+          {
+            "x": 260,
+            "y": 1840.046875,
+            "width": 168,
+            "height": 298.984375
+          },
+          {
+            "x": 444,
+            "y": 1840.046875,
+            "width": 168,
+            "height": 298.984375
+          }
+        ]
+      },
+      "integrated": {
+        "documentWidth": 1585,
+        "scrollHeight": 2240,
+        "scrollY": 0,
+        "colors": {
+          "body": "rgb(11, 14, 20)"
+        },
+        "cards": [
+          {
+            "x": 260,
+            "y": 293.5625,
+            "width": 168,
+            "height": 332.984375
+          },
+          {
+            "x": 444,
+            "y": 293.5625,
+            "width": 168,
+            "height": 332.984375
+          },
+          {
+            "x": 628,
+            "y": 293.5625,
+            "width": 168,
+            "height": 332.984375
+          },
+          {
+            "x": 260,
+            "y": 700.546875,
+            "width": 168,
+            "height": 298.984375
+          },
+          {
+            "x": 444,
+            "y": 700.546875,
+            "width": 168,
+            "height": 298.984375
+          },
+          {
+            "x": 628,
+            "y": 700.546875,
+            "width": 168,
+            "height": 298.984375
+          },
+          {
+            "x": 812,
+            "y": 700.546875,
+            "width": 168,
+            "height": 298.984375
+          },
+          {
+            "x": 996,
+            "y": 700.546875,
+            "width": 168,
+            "height": 298.984375
+          },
+          {
+            "x": 1180,
+            "y": 700.546875,
+            "width": 168,
+            "height": 298.984375
+          },
+          {
+            "x": 260,
+            "y": 1066.71875,
+            "width": 168,
+            "height": 317.171875
+          },
+          {
+            "x": 444,
+            "y": 1066.71875,
+            "width": 168,
+            "height": 317.171875
+          },
+          {
+            "x": 260,
+            "y": 1451.078125,
+            "width": 168,
+            "height": 321.78125
+          },
+          {
+            "x": 444,
+            "y": 1451.078125,
+            "width": 168,
+            "height": 321.78125
+          },
+          {
+            "x": 628,
+            "y": 1451.078125,
+            "width": 168,
+            "height": 321.78125
+          },
+          {
+            "x": 812,
+            "y": 1451.078125,
+            "width": 168,
+            "height": 321.78125
+          },
+          {
+            "x": 260,
+            "y": 1840.046875,
+            "width": 168,
+            "height": 298.984375
+          },
+          {
+            "x": 444,
+            "y": 1840.046875,
+            "width": 168,
+            "height": 298.984375
+          }
+        ]
+      }
+    },
+    {
+      "name": "fable",
+      "tone": "dark",
+      "viewport": {
+        "width": 900,
+        "height": 1000
+      },
+      "reference": {
+        "documentWidth": 885,
+        "scrollHeight": 2979,
+        "scrollY": 0,
+        "colors": {
+          "body": "rgb(21, 22, 26)"
+        },
+        "cards": [
+          {
+            "x": 260,
+            "y": 395.125,
+            "width": 168,
+            "height": 332.984375
+          },
+          {
+            "x": 444,
+            "y": 395.125,
+            "width": 168,
+            "height": 332.984375
+          },
+          {
+            "x": 628,
+            "y": 395.125,
+            "width": 168,
+            "height": 332.984375
+          },
+          {
+            "x": 260,
+            "y": 802.109375,
+            "width": 168,
+            "height": 298.984375
+          },
+          {
+            "x": 444,
+            "y": 802.109375,
+            "width": 168,
+            "height": 298.984375
+          },
+          {
+            "x": 628,
+            "y": 802.109375,
+            "width": 168,
+            "height": 298.984375
+          },
+          {
+            "x": 260,
+            "y": 1121.09375,
+            "width": 168,
+            "height": 298.984375
+          },
+          {
+            "x": 444,
+            "y": 1121.09375,
+            "width": 168,
+            "height": 298.984375
+          },
+          {
+            "x": 628,
+            "y": 1121.09375,
+            "width": 168,
+            "height": 298.984375
+          },
+          {
+            "x": 260,
+            "y": 1487.265625,
+            "width": 168,
+            "height": 317.171875
+          },
+          {
+            "x": 444,
+            "y": 1487.265625,
+            "width": 168,
+            "height": 317.171875
+          },
+          {
+            "x": 260,
+            "y": 1871.625,
+            "width": 168,
+            "height": 298.984375
+          },
+          {
+            "x": 444,
+            "y": 1871.625,
+            "width": 168,
+            "height": 298.984375
+          },
+          {
+            "x": 628,
+            "y": 1871.625,
+            "width": 168,
+            "height": 298.984375
+          },
+          {
+            "x": 260,
+            "y": 2190.609375,
+            "width": 168,
+            "height": 321.78125
+          },
+          {
+            "x": 260,
+            "y": 2579.578125,
+            "width": 168,
+            "height": 298.984375
+          },
+          {
+            "x": 444,
+            "y": 2579.578125,
+            "width": 168,
+            "height": 298.984375
+          }
+        ]
+      },
+      "integrated": {
+        "documentWidth": 885,
+        "scrollHeight": 2979,
+        "scrollY": 0,
+        "colors": {
+          "body": "rgb(11, 14, 20)"
+        },
+        "cards": [
+          {
+            "x": 260,
+            "y": 395.125,
+            "width": 168,
+            "height": 332.984375
+          },
+          {
+            "x": 444,
+            "y": 395.125,
+            "width": 168,
+            "height": 332.984375
+          },
+          {
+            "x": 628,
+            "y": 395.125,
+            "width": 168,
+            "height": 332.984375
+          },
+          {
+            "x": 260,
+            "y": 802.109375,
+            "width": 168,
+            "height": 298.984375
+          },
+          {
+            "x": 444,
+            "y": 802.109375,
+            "width": 168,
+            "height": 298.984375
+          },
+          {
+            "x": 628,
+            "y": 802.109375,
+            "width": 168,
+            "height": 298.984375
+          },
+          {
+            "x": 260,
+            "y": 1121.09375,
+            "width": 168,
+            "height": 298.984375
+          },
+          {
+            "x": 444,
+            "y": 1121.09375,
+            "width": 168,
+            "height": 298.984375
+          },
+          {
+            "x": 628,
+            "y": 1121.09375,
+            "width": 168,
+            "height": 298.984375
+          },
+          {
+            "x": 260,
+            "y": 1487.265625,
+            "width": 168,
+            "height": 317.171875
+          },
+          {
+            "x": 444,
+            "y": 1487.265625,
+            "width": 168,
+            "height": 317.171875
+          },
+          {
+            "x": 260,
+            "y": 1871.625,
+            "width": 168,
+            "height": 298.984375
+          },
+          {
+            "x": 444,
+            "y": 1871.625,
+            "width": 168,
+            "height": 298.984375
+          },
+          {
+            "x": 628,
+            "y": 1871.625,
+            "width": 168,
+            "height": 298.984375
+          },
+          {
+            "x": 260,
+            "y": 2190.609375,
+            "width": 168,
+            "height": 321.78125
+          },
+          {
+            "x": 260,
+            "y": 2579.578125,
+            "width": 168,
+            "height": 298.984375
+          },
+          {
+            "x": 444,
+            "y": 2579.578125,
+            "width": 168,
+            "height": 298.984375
+          }
+        ]
+      }
+    },
+    {
+      "name": "fable",
+      "tone": "dark",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "reference": {
+        "documentWidth": 375,
+        "scrollHeight": 7253,
+        "scrollY": 0,
+        "colors": {
+          "body": "rgb(21, 22, 26)"
+        },
+        "cards": [
+          {
+            "x": 16,
+            "y": 524.5,
+            "width": 343,
+            "height": 106
+          },
+          {
+            "x": 16,
+            "y": 640.5,
+            "width": 343,
+            "height": 106
+          },
+          {
+            "x": 16,
+            "y": 756.5,
+            "width": 343,
+            "height": 106
+          },
+          {
+            "x": 16,
+            "y": 872.5,
+            "width": 343,
+            "height": 106
+          },
+          {
+            "x": 16,
+            "y": 988.5,
+            "width": 343,
+            "height": 106
+          },
+          {
+            "x": 16,
+            "y": 1104.5,
+            "width": 343,
+            "height": 106
+          },
+          {
+            "x": 16,
+            "y": 1220.5,
+            "width": 343,
+            "height": 106
+          }
+        ]
+      },
+      "integrated": {
+        "documentWidth": 375,
+        "scrollHeight": 1479,
+        "scrollY": 0,
+        "colors": {
+          "body": "rgb(11, 14, 20)"
+        },
+        "cards": [
+          {
+            "x": 16,
+            "y": 524.5,
+            "width": 343,
+            "height": 106
+          },
+          {
+            "x": 16,
+            "y": 640.5,
+            "width": 343,
+            "height": 106
+          },
+          {
+            "x": 16,
+            "y": 756.5,
+            "width": 343,
+            "height": 106
+          },
+          {
+            "x": 16,
+            "y": 872.5,
+            "width": 343,
+            "height": 106
+          },
+          {
+            "x": 16,
+            "y": 988.5,
+            "width": 343,
+            "height": 106
+          },
+          {
+            "x": 16,
+            "y": 1104.5,
+            "width": 343,
+            "height": 106
+          },
+          {
+            "x": 16,
+            "y": 1220.5,
+            "width": 343,
+            "height": 106
+          }
+        ]
+      }
+    },
+    {
+      "name": "fable",
+      "tone": "light",
+      "viewport": {
+        "width": 1600,
+        "height": 1000
+      },
+      "reference": {
+        "documentWidth": 1585,
+        "scrollHeight": 2240,
+        "scrollY": 0,
+        "colors": {
+          "body": "rgb(243, 242, 238)"
+        },
+        "cards": [
+          {
+            "x": 260,
+            "y": 293.5625,
+            "width": 168,
+            "height": 332.984375
+          },
+          {
+            "x": 444,
+            "y": 293.5625,
+            "width": 168,
+            "height": 332.984375
+          },
+          {
+            "x": 628,
+            "y": 293.5625,
+            "width": 168,
+            "height": 332.984375
+          },
+          {
+            "x": 260,
+            "y": 700.546875,
+            "width": 168,
+            "height": 298.984375
+          },
+          {
+            "x": 444,
+            "y": 700.546875,
+            "width": 168,
+            "height": 298.984375
+          },
+          {
+            "x": 628,
+            "y": 700.546875,
+            "width": 168,
+            "height": 298.984375
+          },
+          {
+            "x": 812,
+            "y": 700.546875,
+            "width": 168,
+            "height": 298.984375
+          },
+          {
+            "x": 996,
+            "y": 700.546875,
+            "width": 168,
+            "height": 298.984375
+          },
+          {
+            "x": 1180,
+            "y": 700.546875,
+            "width": 168,
+            "height": 298.984375
+          },
+          {
+            "x": 260,
+            "y": 1066.71875,
+            "width": 168,
+            "height": 317.171875
+          },
+          {
+            "x": 444,
+            "y": 1066.71875,
+            "width": 168,
+            "height": 317.171875
+          },
+          {
+            "x": 260,
+            "y": 1451.078125,
+            "width": 168,
+            "height": 321.78125
+          },
+          {
+            "x": 444,
+            "y": 1451.078125,
+            "width": 168,
+            "height": 321.78125
+          },
+          {
+            "x": 628,
+            "y": 1451.078125,
+            "width": 168,
+            "height": 321.78125
+          },
+          {
+            "x": 812,
+            "y": 1451.078125,
+            "width": 168,
+            "height": 321.78125
+          },
+          {
+            "x": 260,
+            "y": 1840.046875,
+            "width": 168,
+            "height": 298.984375
+          },
+          {
+            "x": 444,
+            "y": 1840.046875,
+            "width": 168,
+            "height": 298.984375
+          }
+        ]
+      },
+      "integrated": {
+        "documentWidth": 1585,
+        "scrollHeight": 2240,
+        "scrollY": 0,
+        "colors": {
+          "body": "rgb(11, 14, 20)"
+        },
+        "cards": [
+          {
+            "x": 260,
+            "y": 293.5625,
+            "width": 168,
+            "height": 332.984375
+          },
+          {
+            "x": 444,
+            "y": 293.5625,
+            "width": 168,
+            "height": 332.984375
+          },
+          {
+            "x": 628,
+            "y": 293.5625,
+            "width": 168,
+            "height": 332.984375
+          },
+          {
+            "x": 260,
+            "y": 700.546875,
+            "width": 168,
+            "height": 298.984375
+          },
+          {
+            "x": 444,
+            "y": 700.546875,
+            "width": 168,
+            "height": 298.984375
+          },
+          {
+            "x": 628,
+            "y": 700.546875,
+            "width": 168,
+            "height": 298.984375
+          },
+          {
+            "x": 812,
+            "y": 700.546875,
+            "width": 168,
+            "height": 298.984375
+          },
+          {
+            "x": 996,
+            "y": 700.546875,
+            "width": 168,
+            "height": 298.984375
+          },
+          {
+            "x": 1180,
+            "y": 700.546875,
+            "width": 168,
+            "height": 298.984375
+          },
+          {
+            "x": 260,
+            "y": 1066.71875,
+            "width": 168,
+            "height": 317.171875
+          },
+          {
+            "x": 444,
+            "y": 1066.71875,
+            "width": 168,
+            "height": 317.171875
+          },
+          {
+            "x": 260,
+            "y": 1451.078125,
+            "width": 168,
+            "height": 321.78125
+          },
+          {
+            "x": 444,
+            "y": 1451.078125,
+            "width": 168,
+            "height": 321.78125
+          },
+          {
+            "x": 628,
+            "y": 1451.078125,
+            "width": 168,
+            "height": 321.78125
+          },
+          {
+            "x": 812,
+            "y": 1451.078125,
+            "width": 168,
+            "height": 321.78125
+          },
+          {
+            "x": 260,
+            "y": 1840.046875,
+            "width": 168,
+            "height": 298.984375
+          },
+          {
+            "x": 444,
+            "y": 1840.046875,
+            "width": 168,
+            "height": 298.984375
+          }
+        ]
+      }
+    },
+    {
+      "name": "fable",
+      "tone": "light",
+      "viewport": {
+        "width": 900,
+        "height": 1000
+      },
+      "reference": {
+        "documentWidth": 885,
+        "scrollHeight": 2979,
+        "scrollY": 0,
+        "colors": {
+          "body": "rgb(243, 242, 238)"
+        },
+        "cards": [
+          {
+            "x": 260,
+            "y": 395.125,
+            "width": 168,
+            "height": 332.984375
+          },
+          {
+            "x": 444,
+            "y": 395.125,
+            "width": 168,
+            "height": 332.984375
+          },
+          {
+            "x": 628,
+            "y": 395.125,
+            "width": 168,
+            "height": 332.984375
+          },
+          {
+            "x": 260,
+            "y": 802.109375,
+            "width": 168,
+            "height": 298.984375
+          },
+          {
+            "x": 444,
+            "y": 802.109375,
+            "width": 168,
+            "height": 298.984375
+          },
+          {
+            "x": 628,
+            "y": 802.109375,
+            "width": 168,
+            "height": 298.984375
+          },
+          {
+            "x": 260,
+            "y": 1121.09375,
+            "width": 168,
+            "height": 298.984375
+          },
+          {
+            "x": 444,
+            "y": 1121.09375,
+            "width": 168,
+            "height": 298.984375
+          },
+          {
+            "x": 628,
+            "y": 1121.09375,
+            "width": 168,
+            "height": 298.984375
+          },
+          {
+            "x": 260,
+            "y": 1487.265625,
+            "width": 168,
+            "height": 317.171875
+          },
+          {
+            "x": 444,
+            "y": 1487.265625,
+            "width": 168,
+            "height": 317.171875
+          },
+          {
+            "x": 260,
+            "y": 1871.625,
+            "width": 168,
+            "height": 298.984375
+          },
+          {
+            "x": 444,
+            "y": 1871.625,
+            "width": 168,
+            "height": 298.984375
+          },
+          {
+            "x": 628,
+            "y": 1871.625,
+            "width": 168,
+            "height": 298.984375
+          },
+          {
+            "x": 260,
+            "y": 2190.609375,
+            "width": 168,
+            "height": 321.78125
+          },
+          {
+            "x": 260,
+            "y": 2579.578125,
+            "width": 168,
+            "height": 298.984375
+          },
+          {
+            "x": 444,
+            "y": 2579.578125,
+            "width": 168,
+            "height": 298.984375
+          }
+        ]
+      },
+      "integrated": {
+        "documentWidth": 885,
+        "scrollHeight": 2979,
+        "scrollY": 0,
+        "colors": {
+          "body": "rgb(11, 14, 20)"
+        },
+        "cards": [
+          {
+            "x": 260,
+            "y": 395.125,
+            "width": 168,
+            "height": 332.984375
+          },
+          {
+            "x": 444,
+            "y": 395.125,
+            "width": 168,
+            "height": 332.984375
+          },
+          {
+            "x": 628,
+            "y": 395.125,
+            "width": 168,
+            "height": 332.984375
+          },
+          {
+            "x": 260,
+            "y": 802.109375,
+            "width": 168,
+            "height": 298.984375
+          },
+          {
+            "x": 444,
+            "y": 802.109375,
+            "width": 168,
+            "height": 298.984375
+          },
+          {
+            "x": 628,
+            "y": 802.109375,
+            "width": 168,
+            "height": 298.984375
+          },
+          {
+            "x": 260,
+            "y": 1121.09375,
+            "width": 168,
+            "height": 298.984375
+          },
+          {
+            "x": 444,
+            "y": 1121.09375,
+            "width": 168,
+            "height": 298.984375
+          },
+          {
+            "x": 628,
+            "y": 1121.09375,
+            "width": 168,
+            "height": 298.984375
+          },
+          {
+            "x": 260,
+            "y": 1487.265625,
+            "width": 168,
+            "height": 317.171875
+          },
+          {
+            "x": 444,
+            "y": 1487.265625,
+            "width": 168,
+            "height": 317.171875
+          },
+          {
+            "x": 260,
+            "y": 1871.625,
+            "width": 168,
+            "height": 298.984375
+          },
+          {
+            "x": 444,
+            "y": 1871.625,
+            "width": 168,
+            "height": 298.984375
+          },
+          {
+            "x": 628,
+            "y": 1871.625,
+            "width": 168,
+            "height": 298.984375
+          },
+          {
+            "x": 260,
+            "y": 2190.609375,
+            "width": 168,
+            "height": 321.78125
+          },
+          {
+            "x": 260,
+            "y": 2579.578125,
+            "width": 168,
+            "height": 298.984375
+          },
+          {
+            "x": 444,
+            "y": 2579.578125,
+            "width": 168,
+            "height": 298.984375
+          }
+        ]
+      }
+    },
+    {
+      "name": "fable",
+      "tone": "light",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "reference": {
+        "documentWidth": 375,
+        "scrollHeight": 7253,
+        "scrollY": 0,
+        "colors": {
+          "body": "rgb(243, 242, 238)"
+        },
+        "cards": [
+          {
+            "x": 16,
+            "y": 524.5,
+            "width": 343,
+            "height": 106
+          },
+          {
+            "x": 16,
+            "y": 640.5,
+            "width": 343,
+            "height": 106
+          },
+          {
+            "x": 16,
+            "y": 756.5,
+            "width": 343,
+            "height": 106
+          },
+          {
+            "x": 16,
+            "y": 872.5,
+            "width": 343,
+            "height": 106
+          },
+          {
+            "x": 16,
+            "y": 988.5,
+            "width": 343,
+            "height": 106
+          },
+          {
+            "x": 16,
+            "y": 1104.5,
+            "width": 343,
+            "height": 106
+          },
+          {
+            "x": 16,
+            "y": 1220.5,
+            "width": 343,
+            "height": 106
+          }
+        ]
+      },
+      "integrated": {
+        "documentWidth": 375,
+        "scrollHeight": 1479,
+        "scrollY": 0,
+        "colors": {
+          "body": "rgb(11, 14, 20)"
+        },
+        "cards": [
+          {
+            "x": 16,
+            "y": 524.5,
+            "width": 343,
+            "height": 106
+          },
+          {
+            "x": 16,
+            "y": 640.5,
+            "width": 343,
+            "height": 106
+          },
+          {
+            "x": 16,
+            "y": 756.5,
+            "width": 343,
+            "height": 106
+          },
+          {
+            "x": 16,
+            "y": 872.5,
+            "width": 343,
+            "height": 106
+          },
+          {
+            "x": 16,
+            "y": 988.5,
+            "width": 343,
+            "height": 106
+          },
+          {
+            "x": 16,
+            "y": 1104.5,
+            "width": 343,
+            "height": 106
+          },
+          {
+            "x": 16,
+            "y": 1220.5,
+            "width": 343,
+            "height": 106
+          }
+        ]
+      }
+    },
+    {
+      "name": "argon",
+      "tone": "dark",
+      "viewport": {
+        "width": 1600,
+        "height": 1000
+      },
+      "reference": {
+        "documentWidth": 1593,
+        "scrollHeight": 2436,
+        "scrollY": 0,
+        "colors": {
+          "body": "rgba(0, 0, 0, 0)"
+        },
+        "cards": [
+          {
+            "x": 39,
+            "y": 527.40625,
+            "width": 266.1875,
+            "height": 405.125
+          },
+          {
+            "x": 39,
+            "y": 944.53125,
+            "width": 266.1875,
+            "height": 406.4375
+          },
+          {
+            "x": 39,
+            "y": 1362.96875,
+            "width": 266.1875,
+            "height": 433.5625
+          },
+          {
+            "x": 39,
+            "y": 1808.53125,
+            "width": 266.1875,
+            "height": 393
+          },
+          {
+            "x": 351.1875,
+            "y": 527.40625,
+            "width": 266.203125,
+            "height": 362.125
+          },
+          {
+            "x": 351.1875,
+            "y": 901.53125,
+            "width": 266.203125,
+            "height": 349.75
+          },
+          {
+            "x": 351.1875,
+            "y": 1263.28125,
+            "width": 266.203125,
+            "height": 339.125
+          },
+          {
+            "x": 351.1875,
+            "y": 1614.40625,
+            "width": 266.203125,
+            "height": 339.125
+          },
+          {
+            "x": 351.1875,
+            "y": 1965.53125,
+            "width": 266.203125,
+            "height": 322.625
+          },
+          {
+            "x": 663.390625,
+            "y": 527.40625,
+            "width": 266.203125,
+            "height": 378.625
+          },
+          {
+            "x": 663.390625,
+            "y": 918.03125,
+            "width": 266.203125,
+            "height": 345.625
+          },
+          {
+            "x": 663.390625,
+            "y": 1275.65625,
+            "width": 266.203125,
+            "height": 328.625
+          },
+          {
+            "x": 975.59375,
+            "y": 527.40625,
+            "width": 266.203125,
+            "height": 444.625
+          },
+          {
+            "x": 975.59375,
+            "y": 984.03125,
+            "width": 266.203125,
+            "height": 411.625
+          },
+          {
+            "x": 975.59375,
+            "y": 1407.65625,
+            "width": 266.203125,
+            "height": 388.625
+          },
+          {
+            "x": 975.59375,
+            "y": 1808.28125,
+            "width": 266.203125,
+            "height": 444.625
+          },
+          {
+            "x": 1287.796875,
+            "y": 527.40625,
+            "width": 266.203125,
+            "height": 411.625
+          },
+          {
+            "x": 1287.796875,
+            "y": 951.03125,
+            "width": 266.203125,
+            "height": 465.25
+          }
+        ]
+      },
+      "integrated": {
+        "documentWidth": 1593,
+        "scrollHeight": 2436,
+        "scrollY": 0,
+        "colors": {
+          "body": "rgb(11, 14, 20)"
+        },
+        "cards": [
+          {
+            "x": 39,
+            "y": 527.40625,
+            "width": 266.1875,
+            "height": 405.125
+          },
+          {
+            "x": 39,
+            "y": 944.53125,
+            "width": 266.1875,
+            "height": 406.4375
+          },
+          {
+            "x": 39,
+            "y": 1362.96875,
+            "width": 266.1875,
+            "height": 433.5625
+          },
+          {
+            "x": 39,
+            "y": 1808.53125,
+            "width": 266.1875,
+            "height": 393
+          },
+          {
+            "x": 351.1875,
+            "y": 527.40625,
+            "width": 266.203125,
+            "height": 362.125
+          },
+          {
+            "x": 351.1875,
+            "y": 901.53125,
+            "width": 266.203125,
+            "height": 349.75
+          },
+          {
+            "x": 351.1875,
+            "y": 1263.28125,
+            "width": 266.203125,
+            "height": 339.125
+          },
+          {
+            "x": 351.1875,
+            "y": 1614.40625,
+            "width": 266.203125,
+            "height": 339.125
+          },
+          {
+            "x": 351.1875,
+            "y": 1965.53125,
+            "width": 266.203125,
+            "height": 322.625
+          },
+          {
+            "x": 663.390625,
+            "y": 527.40625,
+            "width": 266.203125,
+            "height": 378.625
+          },
+          {
+            "x": 663.390625,
+            "y": 918.03125,
+            "width": 266.203125,
+            "height": 345.625
+          },
+          {
+            "x": 663.390625,
+            "y": 1275.65625,
+            "width": 266.203125,
+            "height": 328.625
+          },
+          {
+            "x": 975.59375,
+            "y": 527.40625,
+            "width": 266.203125,
+            "height": 444.625
+          },
+          {
+            "x": 975.59375,
+            "y": 984.03125,
+            "width": 266.203125,
+            "height": 411.625
+          },
+          {
+            "x": 975.59375,
+            "y": 1407.65625,
+            "width": 266.203125,
+            "height": 388.625
+          },
+          {
+            "x": 975.59375,
+            "y": 1808.28125,
+            "width": 266.203125,
+            "height": 444.625
+          },
+          {
+            "x": 1287.796875,
+            "y": 527.40625,
+            "width": 266.203125,
+            "height": 411.625
+          },
+          {
+            "x": 1287.796875,
+            "y": 951.03125,
+            "width": 266.203125,
+            "height": 465.25
+          }
+        ]
+      }
+    },
+    {
+      "name": "argon",
+      "tone": "dark",
+      "viewport": {
+        "width": 900,
+        "height": 1000
+      },
+      "reference": {
+        "documentWidth": 893,
+        "scrollHeight": 4290,
+        "scrollY": 0,
+        "colors": {
+          "body": "rgba(0, 0, 0, 0)"
+        },
+        "cards": [
+          {
+            "x": 39,
+            "y": 787.9375,
+            "width": 384.5,
+            "height": 282.375
+          },
+          {
+            "x": 39,
+            "y": 1082.3125,
+            "width": 384.5,
+            "height": 307.78125
+          },
+          {
+            "x": 39,
+            "y": 1402.09375,
+            "width": 384.5,
+            "height": 311.90625
+          },
+          {
+            "x": 39,
+            "y": 1726,
+            "width": 384.5,
+            "height": 309
+          },
+          {
+            "x": 469.5,
+            "y": 787.9375,
+            "width": 384.5,
+            "height": 255.125
+          },
+          {
+            "x": 469.5,
+            "y": 1055.0625,
+            "width": 384.5,
+            "height": 238.625
+          },
+          {
+            "x": 469.5,
+            "y": 1305.6875,
+            "width": 384.5,
+            "height": 255.125
+          },
+          {
+            "x": 469.5,
+            "y": 1572.8125,
+            "width": 384.5,
+            "height": 255.125
+          },
+          {
+            "x": 469.5,
+            "y": 1839.9375,
+            "width": 384.5,
+            "height": 255.125
+          },
+          {
+            "x": 39,
+            "y": 2205.5625,
+            "width": 384.5,
+            "height": 255.125
+          },
+          {
+            "x": 39,
+            "y": 2472.6875,
+            "width": 384.5,
+            "height": 255.125
+          },
+          {
+            "x": 39,
+            "y": 2739.8125,
+            "width": 384.5,
+            "height": 244.625
+          },
+          {
+            "x": 469.5,
+            "y": 2205.5625,
+            "width": 384.5,
+            "height": 304.625
+          },
+          {
+            "x": 469.5,
+            "y": 2522.1875,
+            "width": 384.5,
+            "height": 288.125
+          },
+          {
+            "x": 469.5,
+            "y": 2822.3125,
+            "width": 384.5,
+            "height": 288.125
+          },
+          {
+            "x": 469.5,
+            "y": 3122.4375,
+            "width": 384.5,
+            "height": 304.625
+          },
+          {
+            "x": 39,
+            "y": 3537.5625,
+            "width": 384.5,
+            "height": 288.125
+          },
+          {
+            "x": 39,
+            "y": 3837.6875,
+            "width": 384.5,
+            "height": 304.625
+          }
+        ]
+      },
+      "integrated": {
+        "documentWidth": 893,
+        "scrollHeight": 4290,
+        "scrollY": 0,
+        "colors": {
+          "body": "rgb(11, 14, 20)"
+        },
+        "cards": [
+          {
+            "x": 39,
+            "y": 787.9375,
+            "width": 384.5,
+            "height": 282.375
+          },
+          {
+            "x": 39,
+            "y": 1082.3125,
+            "width": 384.5,
+            "height": 307.78125
+          },
+          {
+            "x": 39,
+            "y": 1402.09375,
+            "width": 384.5,
+            "height": 311.90625
+          },
+          {
+            "x": 39,
+            "y": 1726,
+            "width": 384.5,
+            "height": 309
+          },
+          {
+            "x": 469.5,
+            "y": 787.9375,
+            "width": 384.5,
+            "height": 255.125
+          },
+          {
+            "x": 469.5,
+            "y": 1055.0625,
+            "width": 384.5,
+            "height": 238.625
+          },
+          {
+            "x": 469.5,
+            "y": 1305.6875,
+            "width": 384.5,
+            "height": 255.125
+          },
+          {
+            "x": 469.5,
+            "y": 1572.8125,
+            "width": 384.5,
+            "height": 255.125
+          },
+          {
+            "x": 469.5,
+            "y": 1839.9375,
+            "width": 384.5,
+            "height": 255.125
+          },
+          {
+            "x": 39,
+            "y": 2205.5625,
+            "width": 384.5,
+            "height": 255.125
+          },
+          {
+            "x": 39,
+            "y": 2472.6875,
+            "width": 384.5,
+            "height": 255.125
+          },
+          {
+            "x": 39,
+            "y": 2739.8125,
+            "width": 384.5,
+            "height": 244.625
+          },
+          {
+            "x": 469.5,
+            "y": 2205.5625,
+            "width": 384.5,
+            "height": 304.625
+          },
+          {
+            "x": 469.5,
+            "y": 2522.1875,
+            "width": 384.5,
+            "height": 288.125
+          },
+          {
+            "x": 469.5,
+            "y": 2822.3125,
+            "width": 384.5,
+            "height": 288.125
+          },
+          {
+            "x": 469.5,
+            "y": 3122.4375,
+            "width": 384.5,
+            "height": 304.625
+          },
+          {
+            "x": 39,
+            "y": 3537.5625,
+            "width": 384.5,
+            "height": 288.125
+          },
+          {
+            "x": 39,
+            "y": 3837.6875,
+            "width": 384.5,
+            "height": 304.625
+          }
+        ]
+      }
+    },
+    {
+      "name": "argon",
+      "tone": "dark",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "reference": {
+        "documentWidth": 383,
+        "scrollHeight": 8023,
+        "scrollY": 0,
+        "colors": {
+          "body": "rgba(0, 0, 0, 0)"
+        },
+        "cards": [
+          {
+            "x": 31,
+            "y": 1215.625,
+            "width": 321,
+            "height": 322
+          },
+          {
+            "x": 31,
+            "y": 1549.625,
+            "width": 321,
+            "height": 372.0625
+          },
+          {
+            "x": 31,
+            "y": 1933.6875,
+            "width": 321,
+            "height": 364.8125
+          },
+          {
+            "x": 31,
+            "y": 2310.5,
+            "width": 321,
+            "height": 347.25
+          },
+          {
+            "x": 31,
+            "y": 2768.25,
+            "width": 321,
+            "height": 321.25
+          },
+          {
+            "x": 31,
+            "y": 3101.5,
+            "width": 321,
+            "height": 278.25
+          },
+          {
+            "x": 31,
+            "y": 3391.75,
+            "width": 321,
+            "height": 294.75
+          },
+          {
+            "x": 31,
+            "y": 3698.5,
+            "width": 321,
+            "height": 294.75
+          },
+          {
+            "x": 31,
+            "y": 4005.25,
+            "width": 321,
+            "height": 304.75
+          },
+          {
+            "x": 31,
+            "y": 4420.5,
+            "width": 321,
+            "height": 294.75
+          },
+          {
+            "x": 31,
+            "y": 4727.25,
+            "width": 321,
+            "height": 304.75
+          },
+          {
+            "x": 31,
+            "y": 5044,
+            "width": 321,
+            "height": 284.25
+          },
+          {
+            "x": 31,
+            "y": 5438.75,
+            "width": 321,
+            "height": 377.25
+          },
+          {
+            "x": 31,
+            "y": 5828,
+            "width": 321,
+            "height": 387.25
+          },
+          {
+            "x": 31,
+            "y": 6227.25,
+            "width": 321,
+            "height": 360.75
+          },
+          {
+            "x": 31,
+            "y": 6600,
+            "width": 321,
+            "height": 360.75
+          },
+          {
+            "x": 31,
+            "y": 7071.25,
+            "width": 321,
+            "height": 370.75
+          },
+          {
+            "x": 31,
+            "y": 7454,
+            "width": 321,
+            "height": 377.25
+          }
+        ]
+      },
+      "integrated": {
+        "documentWidth": 383,
+        "scrollHeight": 2941,
+        "scrollY": 0,
+        "colors": {
+          "body": "rgb(11, 14, 20)"
+        },
+        "cards": [
+          {
+            "x": 31,
+            "y": 1208.625,
+            "width": 321,
+            "height": 333.375
+          },
+          {
+            "x": 31,
+            "y": 1554,
+            "width": 321,
+            "height": 383.4375
+          },
+          {
+            "x": 31,
+            "y": 1949.4375,
+            "width": 321,
+            "height": 377.5625
+          },
+          {
+            "x": 31,
+            "y": 2339,
+            "width": 321,
+            "height": 360
+          }
+        ]
+      }
+    },
+    {
+      "name": "argon",
+      "tone": "light",
+      "viewport": {
+        "width": 1600,
+        "height": 1000
+      },
+      "reference": {
+        "documentWidth": 1593,
+        "scrollHeight": 2436,
+        "scrollY": 0,
+        "colors": {
+          "body": "rgba(0, 0, 0, 0)"
+        },
+        "cards": [
+          {
+            "x": 39,
+            "y": 527.40625,
+            "width": 266.1875,
+            "height": 405.125
+          },
+          {
+            "x": 39,
+            "y": 944.53125,
+            "width": 266.1875,
+            "height": 406.4375
+          },
+          {
+            "x": 39,
+            "y": 1362.96875,
+            "width": 266.1875,
+            "height": 433.5625
+          },
+          {
+            "x": 39,
+            "y": 1808.53125,
+            "width": 266.1875,
+            "height": 393
+          },
+          {
+            "x": 351.1875,
+            "y": 527.40625,
+            "width": 266.203125,
+            "height": 362.125
+          },
+          {
+            "x": 351.1875,
+            "y": 901.53125,
+            "width": 266.203125,
+            "height": 349.75
+          },
+          {
+            "x": 351.1875,
+            "y": 1263.28125,
+            "width": 266.203125,
+            "height": 339.125
+          },
+          {
+            "x": 351.1875,
+            "y": 1614.40625,
+            "width": 266.203125,
+            "height": 339.125
+          },
+          {
+            "x": 351.1875,
+            "y": 1965.53125,
+            "width": 266.203125,
+            "height": 322.625
+          },
+          {
+            "x": 663.390625,
+            "y": 527.40625,
+            "width": 266.203125,
+            "height": 378.625
+          },
+          {
+            "x": 663.390625,
+            "y": 918.03125,
+            "width": 266.203125,
+            "height": 345.625
+          },
+          {
+            "x": 663.390625,
+            "y": 1275.65625,
+            "width": 266.203125,
+            "height": 328.625
+          },
+          {
+            "x": 975.59375,
+            "y": 527.40625,
+            "width": 266.203125,
+            "height": 444.625
+          },
+          {
+            "x": 975.59375,
+            "y": 984.03125,
+            "width": 266.203125,
+            "height": 411.625
+          },
+          {
+            "x": 975.59375,
+            "y": 1407.65625,
+            "width": 266.203125,
+            "height": 388.625
+          },
+          {
+            "x": 975.59375,
+            "y": 1808.28125,
+            "width": 266.203125,
+            "height": 444.625
+          },
+          {
+            "x": 1287.796875,
+            "y": 527.40625,
+            "width": 266.203125,
+            "height": 411.625
+          },
+          {
+            "x": 1287.796875,
+            "y": 951.03125,
+            "width": 266.203125,
+            "height": 465.25
+          }
+        ]
+      },
+      "integrated": {
+        "documentWidth": 1593,
+        "scrollHeight": 2436,
+        "scrollY": 0,
+        "colors": {
+          "body": "rgb(11, 14, 20)"
+        },
+        "cards": [
+          {
+            "x": 39,
+            "y": 527.40625,
+            "width": 266.1875,
+            "height": 405.125
+          },
+          {
+            "x": 39,
+            "y": 944.53125,
+            "width": 266.1875,
+            "height": 406.4375
+          },
+          {
+            "x": 39,
+            "y": 1362.96875,
+            "width": 266.1875,
+            "height": 433.5625
+          },
+          {
+            "x": 39,
+            "y": 1808.53125,
+            "width": 266.1875,
+            "height": 393
+          },
+          {
+            "x": 351.1875,
+            "y": 527.40625,
+            "width": 266.203125,
+            "height": 362.125
+          },
+          {
+            "x": 351.1875,
+            "y": 901.53125,
+            "width": 266.203125,
+            "height": 349.75
+          },
+          {
+            "x": 351.1875,
+            "y": 1263.28125,
+            "width": 266.203125,
+            "height": 339.125
+          },
+          {
+            "x": 351.1875,
+            "y": 1614.40625,
+            "width": 266.203125,
+            "height": 339.125
+          },
+          {
+            "x": 351.1875,
+            "y": 1965.53125,
+            "width": 266.203125,
+            "height": 322.625
+          },
+          {
+            "x": 663.390625,
+            "y": 527.40625,
+            "width": 266.203125,
+            "height": 378.625
+          },
+          {
+            "x": 663.390625,
+            "y": 918.03125,
+            "width": 266.203125,
+            "height": 345.625
+          },
+          {
+            "x": 663.390625,
+            "y": 1275.65625,
+            "width": 266.203125,
+            "height": 328.625
+          },
+          {
+            "x": 975.59375,
+            "y": 527.40625,
+            "width": 266.203125,
+            "height": 444.625
+          },
+          {
+            "x": 975.59375,
+            "y": 984.03125,
+            "width": 266.203125,
+            "height": 411.625
+          },
+          {
+            "x": 975.59375,
+            "y": 1407.65625,
+            "width": 266.203125,
+            "height": 388.625
+          },
+          {
+            "x": 975.59375,
+            "y": 1808.28125,
+            "width": 266.203125,
+            "height": 444.625
+          },
+          {
+            "x": 1287.796875,
+            "y": 527.40625,
+            "width": 266.203125,
+            "height": 411.625
+          },
+          {
+            "x": 1287.796875,
+            "y": 951.03125,
+            "width": 266.203125,
+            "height": 465.25
+          }
+        ]
+      }
+    },
+    {
+      "name": "argon",
+      "tone": "light",
+      "viewport": {
+        "width": 900,
+        "height": 1000
+      },
+      "reference": {
+        "documentWidth": 893,
+        "scrollHeight": 4290,
+        "scrollY": 0,
+        "colors": {
+          "body": "rgba(0, 0, 0, 0)"
+        },
+        "cards": [
+          {
+            "x": 39,
+            "y": 787.9375,
+            "width": 384.5,
+            "height": 282.375
+          },
+          {
+            "x": 39,
+            "y": 1082.3125,
+            "width": 384.5,
+            "height": 307.78125
+          },
+          {
+            "x": 39,
+            "y": 1402.09375,
+            "width": 384.5,
+            "height": 311.90625
+          },
+          {
+            "x": 39,
+            "y": 1726,
+            "width": 384.5,
+            "height": 309
+          },
+          {
+            "x": 469.5,
+            "y": 787.9375,
+            "width": 384.5,
+            "height": 255.125
+          },
+          {
+            "x": 469.5,
+            "y": 1055.0625,
+            "width": 384.5,
+            "height": 238.625
+          },
+          {
+            "x": 469.5,
+            "y": 1305.6875,
+            "width": 384.5,
+            "height": 255.125
+          },
+          {
+            "x": 469.5,
+            "y": 1572.8125,
+            "width": 384.5,
+            "height": 255.125
+          },
+          {
+            "x": 469.5,
+            "y": 1839.9375,
+            "width": 384.5,
+            "height": 255.125
+          },
+          {
+            "x": 39,
+            "y": 2205.5625,
+            "width": 384.5,
+            "height": 255.125
+          },
+          {
+            "x": 39,
+            "y": 2472.6875,
+            "width": 384.5,
+            "height": 255.125
+          },
+          {
+            "x": 39,
+            "y": 2739.8125,
+            "width": 384.5,
+            "height": 244.625
+          },
+          {
+            "x": 469.5,
+            "y": 2205.5625,
+            "width": 384.5,
+            "height": 304.625
+          },
+          {
+            "x": 469.5,
+            "y": 2522.1875,
+            "width": 384.5,
+            "height": 288.125
+          },
+          {
+            "x": 469.5,
+            "y": 2822.3125,
+            "width": 384.5,
+            "height": 288.125
+          },
+          {
+            "x": 469.5,
+            "y": 3122.4375,
+            "width": 384.5,
+            "height": 304.625
+          },
+          {
+            "x": 39,
+            "y": 3537.5625,
+            "width": 384.5,
+            "height": 288.125
+          },
+          {
+            "x": 39,
+            "y": 3837.6875,
+            "width": 384.5,
+            "height": 304.625
+          }
+        ]
+      },
+      "integrated": {
+        "documentWidth": 893,
+        "scrollHeight": 4290,
+        "scrollY": 0,
+        "colors": {
+          "body": "rgb(11, 14, 20)"
+        },
+        "cards": [
+          {
+            "x": 39,
+            "y": 787.9375,
+            "width": 384.5,
+            "height": 282.375
+          },
+          {
+            "x": 39,
+            "y": 1082.3125,
+            "width": 384.5,
+            "height": 307.78125
+          },
+          {
+            "x": 39,
+            "y": 1402.09375,
+            "width": 384.5,
+            "height": 311.90625
+          },
+          {
+            "x": 39,
+            "y": 1726,
+            "width": 384.5,
+            "height": 309
+          },
+          {
+            "x": 469.5,
+            "y": 787.9375,
+            "width": 384.5,
+            "height": 255.125
+          },
+          {
+            "x": 469.5,
+            "y": 1055.0625,
+            "width": 384.5,
+            "height": 238.625
+          },
+          {
+            "x": 469.5,
+            "y": 1305.6875,
+            "width": 384.5,
+            "height": 255.125
+          },
+          {
+            "x": 469.5,
+            "y": 1572.8125,
+            "width": 384.5,
+            "height": 255.125
+          },
+          {
+            "x": 469.5,
+            "y": 1839.9375,
+            "width": 384.5,
+            "height": 255.125
+          },
+          {
+            "x": 39,
+            "y": 2205.5625,
+            "width": 384.5,
+            "height": 255.125
+          },
+          {
+            "x": 39,
+            "y": 2472.6875,
+            "width": 384.5,
+            "height": 255.125
+          },
+          {
+            "x": 39,
+            "y": 2739.8125,
+            "width": 384.5,
+            "height": 244.625
+          },
+          {
+            "x": 469.5,
+            "y": 2205.5625,
+            "width": 384.5,
+            "height": 304.625
+          },
+          {
+            "x": 469.5,
+            "y": 2522.1875,
+            "width": 384.5,
+            "height": 288.125
+          },
+          {
+            "x": 469.5,
+            "y": 2822.3125,
+            "width": 384.5,
+            "height": 288.125
+          },
+          {
+            "x": 469.5,
+            "y": 3122.4375,
+            "width": 384.5,
+            "height": 304.625
+          },
+          {
+            "x": 39,
+            "y": 3537.5625,
+            "width": 384.5,
+            "height": 288.125
+          },
+          {
+            "x": 39,
+            "y": 3837.6875,
+            "width": 384.5,
+            "height": 304.625
+          }
+        ]
+      }
+    },
+    {
+      "name": "argon",
+      "tone": "light",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "reference": {
+        "documentWidth": 383,
+        "scrollHeight": 8023,
+        "scrollY": 0,
+        "colors": {
+          "body": "rgba(0, 0, 0, 0)"
+        },
+        "cards": [
+          {
+            "x": 31,
+            "y": 1215.625,
+            "width": 321,
+            "height": 322
+          },
+          {
+            "x": 31,
+            "y": 1549.625,
+            "width": 321,
+            "height": 372.0625
+          },
+          {
+            "x": 31,
+            "y": 1933.6875,
+            "width": 321,
+            "height": 364.8125
+          },
+          {
+            "x": 31,
+            "y": 2310.5,
+            "width": 321,
+            "height": 347.25
+          },
+          {
+            "x": 31,
+            "y": 2768.25,
+            "width": 321,
+            "height": 321.25
+          },
+          {
+            "x": 31,
+            "y": 3101.5,
+            "width": 321,
+            "height": 278.25
+          },
+          {
+            "x": 31,
+            "y": 3391.75,
+            "width": 321,
+            "height": 294.75
+          },
+          {
+            "x": 31,
+            "y": 3698.5,
+            "width": 321,
+            "height": 294.75
+          },
+          {
+            "x": 31,
+            "y": 4005.25,
+            "width": 321,
+            "height": 304.75
+          },
+          {
+            "x": 31,
+            "y": 4420.5,
+            "width": 321,
+            "height": 294.75
+          },
+          {
+            "x": 31,
+            "y": 4727.25,
+            "width": 321,
+            "height": 304.75
+          },
+          {
+            "x": 31,
+            "y": 5044,
+            "width": 321,
+            "height": 284.25
+          },
+          {
+            "x": 31,
+            "y": 5438.75,
+            "width": 321,
+            "height": 377.25
+          },
+          {
+            "x": 31,
+            "y": 5828,
+            "width": 321,
+            "height": 387.25
+          },
+          {
+            "x": 31,
+            "y": 6227.25,
+            "width": 321,
+            "height": 360.75
+          },
+          {
+            "x": 31,
+            "y": 6600,
+            "width": 321,
+            "height": 360.75
+          },
+          {
+            "x": 31,
+            "y": 7071.25,
+            "width": 321,
+            "height": 370.75
+          },
+          {
+            "x": 31,
+            "y": 7454,
+            "width": 321,
+            "height": 377.25
+          }
+        ]
+      },
+      "integrated": {
+        "documentWidth": 383,
+        "scrollHeight": 2941,
+        "scrollY": 0,
+        "colors": {
+          "body": "rgb(11, 14, 20)"
+        },
+        "cards": [
+          {
+            "x": 31,
+            "y": 1208.625,
+            "width": 321,
+            "height": 333.375
+          },
+          {
+            "x": 31,
+            "y": 1554,
+            "width": 321,
+            "height": 383.4375
+          },
+          {
+            "x": 31,
+            "y": 1949.4375,
+            "width": 321,
+            "height": 377.5625
+          },
+          {
+            "x": 31,
+            "y": 2339,
+            "width": 321,
+            "height": 360
+          }
+        ]
+      }
+    }
+  ],
+  "remaining": [
+    "Lower-page and interaction-state image comparisons, including Argon glyph path differences.",
+    "Board phone tabs/bottom navigation and larger touch controls are deliberate departures from the original stacked stages.",
+    "Fable original phone page incorrectly duplicates desktop shelves below its selected-status list. Its different scrollbar thumb reflects that reference defect.",
+    "Account navigation, actual guide completion, entitlements, copyright and prototype-only controls remain different by design."
+  ]
+}

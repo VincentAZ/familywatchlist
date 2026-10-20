@@ -1,0 +1,243 @@
+{
+  "method": "CUA screenshots of the original prototypes and matching local example households, followed by rendered DOM measurements. No production mutations.",
+  "desktop_viewport": [
+    1600,
+    1000
+  ],
+  "board": {
+    "appearance": "Dark",
+    "reference_mock_invite": "dismissed",
+    "cards": [
+      {
+        "title": "Dune: Messiah",
+        "integrated_minus_reference": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        }
+      },
+      {
+        "title": "The Bear (S5)",
+        "integrated_minus_reference": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        }
+      },
+      {
+        "title": "Wake Up Dead Man: A Knives Out Mystery",
+        "integrated_minus_reference": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        }
+      },
+      {
+        "title": "Spider-Man: Beyond the Spider-Verse",
+        "integrated_minus_reference": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        }
+      },
+      {
+        "title": "Andor (S2)",
+        "integrated_minus_reference": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        }
+      },
+      {
+        "title": "Anatomy of a Fall",
+        "integrated_minus_reference": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        }
+      },
+      {
+        "title": "Past Lives",
+        "integrated_minus_reference": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        }
+      },
+      {
+        "title": "Conclave",
+        "integrated_minus_reference": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        }
+      },
+      {
+        "title": "Planet Earth III",
+        "integrated_minus_reference": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        }
+      },
+      {
+        "title": "Severance (S2)",
+        "integrated_minus_reference": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        }
+      },
+      {
+        "title": "Sh\u014dgun",
+        "integrated_minus_reference": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        }
+      },
+      {
+        "title": "Slow Horses (S4)",
+        "integrated_minus_reference": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        }
+      },
+      {
+        "title": "Dune: Part Two",
+        "integrated_minus_reference": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        }
+      },
+      {
+        "title": "Chernobyl",
+        "integrated_minus_reference": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        }
+      },
+      {
+        "title": "The Holdovers",
+        "integrated_minus_reference": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        }
+      },
+      {
+        "title": "Challengers",
+        "integrated_minus_reference": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        }
+      },
+      {
+        "title": "Secret Invasion",
+        "integrated_minus_reference": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        }
+      },
+      {
+        "title": "3 Body Problem (S1)",
+        "integrated_minus_reference": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        }
+      }
+    ],
+    "comparison": "Full initial viewport inspected; all 18 card rectangles compared, including cards below the fold.",
+    "intentional_differences": [
+      "Real Layout/account controls replace prototype-only controls.",
+      "Fixture billing disabled, so no mock Premium badge or Plans link.",
+      "Member display order follows the real household response."
+    ]
+  },
+  "shelves": {
+    "appearance": "Dark",
+    "guide_source_and_final": [
+      260,
+      88,
+      1309,
+      138.375
+    ],
+    "trailer_chip_source_and_final": [
+      353.8125,
+      301.5625,
+      66.1875,
+      22
+    ],
+    "trailer_icon_source_and_final": [
+      361.8125,
+      305.5625,
+      14,
+      14
+    ],
+    "comparison": "Full initial viewport visually compared; trailer play path and size corrected to the original.",
+    "known_limits": [
+      "Previously measured progress-span width difference of 1/64px remains.",
+      "Real account/navigation and household member ordering differ from mock controls."
+    ]
+  },
+  "spotlight": {
+    "appearance": "Light",
+    "desktop_assistant_source_and_final": [
+      1331.109375,
+      927,
+      226.890625,
+      49
+    ],
+    "phone_viewport": [
+      390,
+      844
+    ],
+    "phone_assistant_source_and_final": [
+      157.015625,
+      781,
+      199.984375,
+      44
+    ],
+    "assistant_background": "rgb(52, 91, 68)",
+    "all_six_status_tabs": "Matching x, y, width and height at desktop after restoring 6px dots.",
+    "search": "Original desktop hint, icon and spacing restored; slash focuses search only outside editors/dialogs and only while Spotlight is mounted.",
+    "hero_breakpoints": "Original 12px horizontal padding at 421\u2013760px; 10px at 420px and below."
+  },
+  "scrollbar_diagnosis": {
+    "observation": "A reused comparison tab reported a missing 15px gutter.",
+    "resolution": "Fresh final-build tabs with the original CSS have the same 1585px document width as the references at a 1600px viewport. Experimental root scrollbar changes were reverted; app/globals.css is unchanged.",
+    "consequence": "Use fresh comparison tabs and confirm document width before attributing horizontal offsets to application CSS."
+  },
+  "validation": {
+    "production_build": "passed",
+    "typecheck": "passed",
+    "unit_tests": 79,
+    "browser_tests": 40,
+    "new_test": "Slash shortcut respects typing, dialogs and layout changes."
+  },
+  "completion": "Full literal pixel identity is not established by these selected geometry checks; full-frame captures were visually reviewed, with real-data/navigation differences noted."
+}

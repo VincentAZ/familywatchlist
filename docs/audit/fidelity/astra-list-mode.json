@@ -1,0 +1,126 @@
+{
+  "date": "2026-10-19",
+  "baseline": "06257e5",
+  "method": "CUA screenshot review of source and integrated fixture, followed by rendered measurements at identical viewport dimensions. Document coordinates account for scroll.",
+  "reference": "wl-astra/app/globals.css .list-view rules and responsive overrides",
+  "confirmedDefect": "Spotlight List view used 64x96 posters in large bordered cards instead of original 42x58 posters in slim separated rows.",
+  "desktop": {
+    "viewport": [
+      1600,
+      1000
+    ],
+    "documentWidth": 1585,
+    "filter": "Ready to Watch",
+    "sourceAndIntegratedRows": [
+      [
+        290,
+        574,
+        1251,
+        83
+      ],
+      [
+        290,
+        657,
+        1251,
+        83
+      ],
+      [
+        290,
+        740,
+        1251,
+        83
+      ],
+      [
+        290,
+        823,
+        1251,
+        83
+      ]
+    ],
+    "sourceAndIntegratedFirstRowParts": {
+      "art": [
+        290,
+        586,
+        42,
+        58
+      ],
+      "title": [
+        347,
+        605.90625,
+        300,
+        18.1875
+      ],
+      "meta": [
+        1266,
+        608,
+        130,
+        14
+      ],
+      "genre": [
+        1411,
+        608.5,
+        130,
+        13
+      ]
+    }
+  },
+  "phone": {
+    "viewport": [
+      390,
+      844
+    ],
+    "documentWidth": 375,
+    "filter": "Coming Soon",
+    "sourceAndIntegratedRows": [
+      [
+        19,
+        682.34375,
+        337,
+        109
+      ],
+      [
+        19,
+        791.34375,
+        337,
+        98
+      ]
+    ],
+    "releaseDateSourceAndIntegrated": [
+      64,
+      863.34375,
+      76.0625,
+      13
+    ],
+    "availabilitySource": [
+      64,
+      754.34375,
+      144.75,
+      24
+    ],
+    "availabilityIntegrated": [
+      64,
+      754.34375,
+      144.765625,
+      24
+    ],
+    "knownSubpixelDifference": "Availability text width differs by 1/64px; no row displacement."
+  },
+  "functionalRegression": [
+    "Reference row dimensions at desktop/tablet/phone",
+    "Details dialog still opens",
+    "Action menu focuses move control and restores focus on Escape",
+    "Release rows retain the source height",
+    "Hidden posters leave title and metadata usable without horizontal overflow",
+    "Switching back to Grid preserves collection"
+  ],
+  "validation": {
+    "build": "passed",
+    "typecheck": "passed",
+    "unit": 79,
+    "browser": 42
+  },
+  "remainingConfirmedWork": {
+    "boardAlternateViews": "Static source inspection confirms simplified renderers remain: original Poster Wall groups titles by stage with distinct poster overlays; Stage Shelves includes Household Spotlight; Compact List has per-stage sections and rich row actions. Current ReferenceWatchlist instead uses a flat generic poster wall, generic shelf renderer and flat compact rows."
+  },
+  "scopeLimit": "This pass corrects Astra list mode; it is not proof of complete fidelity of all three layouts."
+}

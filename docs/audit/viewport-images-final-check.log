@@ -1,0 +1,35 @@
+
+> watch-list@1.0.0 test:e2e
+> playwright test --reporter=list --grep Argon|Board|all layouts fit
+
+
+Running 24 tests using 1 worker
+
+(node:1944311) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 tests/e2e/argon-views.spec.ts:14:5 › Argon alternate views retain stage grouping, feature, filters and requests (1.5s)
+  ✓   2 tests/e2e/argon-views.spec.ts:71:5 › Argon alternate moves and ratings retain failed operations for retry (585ms)
+  ✓   3 tests/e2e/argon-views.spec.ts:112:5 › Argon alternate views fit phone, tablet and desktop in both appearances (3.5s)
+  ✓   4 tests/e2e/argon-views.spec.ts:139:5 › Argon alternate views respect hidden stages and artwork preferences (554ms)
+  ✓   5 tests/e2e/argon-views.spec.ts:173:5 › Argon phone filters wrap and all four view choices remain in one group (543ms)
+  ✓   6 tests/e2e/layouts.spec.ts:41:5 › selector cancel, failed save retry, keyboard focus and independent color (913ms)
+  ✓   7 tests/e2e/layouts.spec.ts:102:7 › Board: real add, edit, notes, move, rate, reorder, delete and trailer (1.3s)
+  ✓   8 tests/e2e/layouts.spec.ts:211:9 › 390px Light: all layouts fit and remain usable (1.3s)
+  ✓   9 tests/e2e/layouts.spec.ts:211:9 › 390px Dark: all layouts fit and remain usable (1.2s)
+  ✓  10 tests/e2e/layouts.spec.ts:211:9 › 768px Light: all layouts fit and remain usable (1.5s)
+  ✓  11 tests/e2e/layouts.spec.ts:211:9 › 768px Dark: all layouts fit and remain usable (1.3s)
+  ✓  12 tests/e2e/layouts.spec.ts:211:9 › 1440px Light: all layouts fit and remain usable (1.8s)
+  ✓  13 tests/e2e/layouts.spec.ts:211:9 › 1440px Dark: all layouts fit and remain usable (1.7s)
+  ✓  14 tests/e2e/layouts.spec.ts:312:7 › Board: failed deletion stays visible; season controls and readiness use the shared server rules (1.1s)
+  ✓  15 tests/e2e/layouts.spec.ts:703:5 › Argon Board exposes notes and direct controls, and column add presets its stage (1.1s)
+  ✓  16 tests/e2e/reference-controls.spec.ts:76:5 › Argon filters and all four view controls use the same collection (941ms)
+  ✓  17 tests/e2e/reference-controls.spec.ts:232:5 › Board Fill gaps recovers from failure and keeps its update across a layout switch (867ms)
+  ✓  18 tests/e2e/reference-controls.spec.ts:279:5 › Board season rating buttons choose a season and retain a failed choice for retry (729ms)
+  ✓  19 tests/e2e/reference-controls.spec.ts:350:5 › Board single-season rating updates the real season endpoint (694ms)
+  ✓  20 tests/e2e/reference-controls.spec.ts:410:5 › Astra and Fable switch at 760px while Board keeps its 768px phone boundary (1.1s)
+  ✓  21 tests/e2e/reference-controls.spec.ts:442:5 › Argon guide follows the reference's phone, tablet and desktop columns (782ms)
+  ✓  22 tests/e2e/reference-controls.spec.ts:468:5 › Board distinguishes empty stages from filtered results and presets its empty-stage add action (1.1s)
+  ✓  23 tests/e2e/touch-and-drag.spec.ts:5:7 › Board: desktop dragging resolves filtered anchors against the full column (886ms)
+  ✓  24 tests/e2e/touch-and-drag.spec.ts:83:5 › touch controls, selector keyboard loop, and Board stage arrows (1.1s)
+
+  24 passed (28.3s)

@@ -1,0 +1,33 @@
+# dependencies
+/node_modules
+
+# next.js
+/.next/
+/out/
+next-env.d.ts
+
+# production
+/build
+
+# local database
+/data/
+
+# misc
+.DS_Store
+*.pem
+npm-debug.log*
+*.tsbuildinfo
+
+# env files
+.env
+.env.local
+.env.*.local
+.vercel
+.env*
+
+# browser/session and test artifacts
+jar.txt
+*cookie*.txt
+playwright/.auth/
+/test-results/
+/playwright-report/

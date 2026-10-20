@@ -1,0 +1,239 @@
+{
+  "date": "2026-10-19",
+  "viewport": {
+    "width": 1600,
+    "height": 1000
+  },
+  "contentWidth": 1593,
+  "cardWidth": 266.1875,
+  "method": "CUA DOM measurements in original Argon and integrated Board using reference-argon synthetic household",
+  "cards": [
+    {
+      "title": "Dune: Messiah",
+      "referenceHeight": 405.125,
+      "integratedHeight": 405.125,
+      "difference": 0
+    },
+    {
+      "title": "The Bear (S5)",
+      "referenceHeight": 406.4375,
+      "integratedHeight": 406.4375,
+      "difference": 0
+    },
+    {
+      "title": "Wake Up Dead Man: A Knives Out Mystery",
+      "referenceHeight": 433.5625,
+      "integratedHeight": 433.5625,
+      "difference": 0
+    },
+    {
+      "title": "Spider-Man: Beyond the Spider-Verse",
+      "referenceHeight": 393,
+      "integratedHeight": 393,
+      "difference": 0
+    },
+    {
+      "title": "Andor (S2)",
+      "referenceHeight": 362.125,
+      "integratedHeight": 362.125,
+      "difference": 0
+    },
+    {
+      "title": "Anatomy of a Fall",
+      "referenceHeight": 349.75,
+      "integratedHeight": 349.75,
+      "difference": 0
+    },
+    {
+      "title": "Past Lives",
+      "referenceHeight": 339.125,
+      "integratedHeight": 339.125,
+      "difference": 0
+    },
+    {
+      "title": "Conclave",
+      "referenceHeight": 339.125,
+      "integratedHeight": 339.125,
+      "difference": 0
+    },
+    {
+      "title": "Planet Earth III",
+      "referenceHeight": 322.625,
+      "integratedHeight": 322.625,
+      "difference": 0
+    },
+    {
+      "title": "Severance (S2)",
+      "referenceHeight": 378.625,
+      "integratedHeight": 378.625,
+      "difference": 0
+    },
+    {
+      "title": "Sh\u014dgun",
+      "referenceHeight": 345.625,
+      "integratedHeight": 345.625,
+      "difference": 0
+    },
+    {
+      "title": "Slow Horses (S4)",
+      "referenceHeight": 328.625,
+      "integratedHeight": 328.625,
+      "difference": 0
+    },
+    {
+      "title": "Dune: Part Two",
+      "referenceHeight": 444.625,
+      "integratedHeight": 444.625,
+      "difference": 0
+    },
+    {
+      "title": "Chernobyl",
+      "referenceHeight": 411.625,
+      "integratedHeight": 411.625,
+      "difference": 0
+    },
+    {
+      "title": "The Holdovers",
+      "referenceHeight": 388.625,
+      "integratedHeight": 388.625,
+      "difference": 0
+    },
+    {
+      "title": "Challengers",
+      "referenceHeight": 444.625,
+      "integratedHeight": 444.625,
+      "difference": 0
+    },
+    {
+      "title": "Secret Invasion",
+      "referenceHeight": 411.625,
+      "integratedHeight": 411.625,
+      "difference": 0
+    },
+    {
+      "title": "3 Body Problem (S1)",
+      "referenceHeight": 465.25,
+      "integratedHeight": 465.25,
+      "difference": 0
+    }
+  ],
+  "outNowBanner": {
+    "referenceHeight": 55.3125,
+    "integratedHeight": 55.3125
+  },
+  "remaining": "All 18 card heights now match. This is geometry evidence, not proof that every pixel or responsive state matches.",
+  "previousComparison": {
+    "date": "2026-10-19",
+    "cards": [
+      {
+        "title": "Dune: Messiah",
+        "referenceHeight": 405.125,
+        "integratedHeight": 405.125,
+        "difference": 0.0
+      },
+      {
+        "title": "The Bear (S5)",
+        "referenceHeight": 406.4375,
+        "integratedHeight": 406.4375,
+        "difference": 0.0
+      },
+      {
+        "title": "Wake Up Dead Man: A Knives Out Mystery",
+        "referenceHeight": 433.5625,
+        "integratedHeight": 433.5625,
+        "difference": 0.0
+      },
+      {
+        "title": "Spider-Man: Beyond the Spider-Verse",
+        "referenceHeight": 393,
+        "integratedHeight": 361.25,
+        "difference": -31.75
+      },
+      {
+        "title": "Andor (S2)",
+        "referenceHeight": 362.125,
+        "integratedHeight": 362.125,
+        "difference": 0.0
+      },
+      {
+        "title": "Anatomy of a Fall",
+        "referenceHeight": 349.75,
+        "integratedHeight": 349.75,
+        "difference": 0.0
+      },
+      {
+        "title": "Past Lives",
+        "referenceHeight": 339.125,
+        "integratedHeight": 339.125,
+        "difference": 0.0
+      },
+      {
+        "title": "Conclave",
+        "referenceHeight": 339.125,
+        "integratedHeight": 339.125,
+        "difference": 0.0
+      },
+      {
+        "title": "Planet Earth III",
+        "referenceHeight": 322.625,
+        "integratedHeight": 322.625,
+        "difference": 0.0
+      },
+      {
+        "title": "Severance (S2)",
+        "referenceHeight": 378.625,
+        "integratedHeight": 378.625,
+        "difference": 0.0
+      },
+      {
+        "title": "Sh\u014dgun",
+        "referenceHeight": 345.625,
+        "integratedHeight": 345.625,
+        "difference": 0.0
+      },
+      {
+        "title": "Slow Horses (S4)",
+        "referenceHeight": 328.625,
+        "integratedHeight": 297.625,
+        "difference": -31.0
+      },
+      {
+        "title": "Dune: Part Two",
+        "referenceHeight": 444.625,
+        "integratedHeight": 444.625,
+        "difference": 0.0
+      },
+      {
+        "title": "Chernobyl",
+        "referenceHeight": 411.625,
+        "integratedHeight": 378.625,
+        "difference": -33.0
+      },
+      {
+        "title": "The Holdovers",
+        "referenceHeight": 388.625,
+        "integratedHeight": 388.625,
+        "difference": 0.0
+      },
+      {
+        "title": "Challengers",
+        "referenceHeight": 444.625,
+        "integratedHeight": 444.625,
+        "difference": 0.0
+      },
+      {
+        "title": "Secret Invasion",
+        "referenceHeight": 411.625,
+        "integratedHeight": 378.625,
+        "difference": -33.0
+      },
+      {
+        "title": "3 Body Problem (S1)",
+        "referenceHeight": 465.25,
+        "integratedHeight": 432.25,
+        "difference": -33.0
+      }
+    ]
+  },
+  "fixtureNormalization": "Original prototype has no provider field. The isolated reference-argon household has a synthetic provider value and hides provider text through its supported card preference, so absent provider data does not introduce extra gap rows. No production data or renderer rules were changed for this normalization."
+}

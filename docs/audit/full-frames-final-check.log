@@ -1,0 +1,20 @@
+> watch-list@1.0.0 test:e2e
+> playwright test --grep Spotlight|Shelves --reporter=list
+
+
+Running 10 tests using 1 worker
+
+(node:1898731) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 tests/e2e/layouts.spec.ts:102:7 › Spotlight: real add, edit, notes, move, rate, reorder, delete and trailer (1.5s)
+  ✓   2 tests/e2e/layouts.spec.ts:102:7 › Shelves: real add, edit, notes, move, rate, reorder, delete and trailer (1.3s)
+  ✓   3 tests/e2e/layouts.spec.ts:312:7 › Spotlight: failed deletion stays visible; season controls and readiness use the shared server rules (980ms)
+  ✓   4 tests/e2e/layouts.spec.ts:312:7 › Shelves: failed deletion stays visible; season controls and readiness use the shared server rules (967ms)
+  ✓   5 tests/e2e/reference-controls.spec.ts:13:5 › Shelves expands a complete status and its action menu supports Escape (574ms)
+  ✓   6 tests/e2e/reference-controls.spec.ts:36:5 › Spotlight phone navigation traps focus and Escape returns to its opener (619ms)
+  ✓   7 tests/e2e/reference-controls.spec.ts:390:5 › Shelves retains Fable's sidebar and four-step guide at tablet width (519ms)
+  ✓   8 tests/e2e/reference-controls.spec.ts:535:5 › Spotlight slash shortcut respects typing, dialogs and layout changes (903ms)
+  ✓   9 tests/e2e/reference-controls.spec.ts:561:5 › Shelves keeps household rating labels readable on posters and phone rows (685ms)
+  ✓  10 tests/e2e/reference-controls.spec.ts:616:5 › Spotlight list rows match Astra and keep details, actions and hidden-art preferences usable (922ms)
+
+  10 passed (9.4s)

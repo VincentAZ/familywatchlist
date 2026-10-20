@@ -1,0 +1,81 @@
+{
+  "date": "2026-10-19",
+  "baseline": "c29df6970b13d1325df63787da37b5b3f2aba0e8",
+  "reference": "wl-argon/src/app/board/page.tsx alternate views and components/poster-art.tsx",
+  "method": "CUA source/integrated screenshot review and read-only DOM measurements using the same 18-title Argon fixture at 1600x1000; document width 1593; mock invitation declined in reference only.",
+  "changes": [
+    "Replace simplified alternate renderers with original grouped Poster Wall, Household Spotlight/Stage Shelves and grouped Compact List.",
+    "Use shared actions, authoritative season ratings, ordering, poster repair and pending/error handling.",
+    "Retain focused stage in controller across layout changes.",
+    "Match wide-card footer layout, single-line poster titles, original poster border and shadow."
+  ],
+  "darkDesktop": {
+    "posterWall": {
+      "count": 18,
+      "allRectDeltas": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "firstCard": [
+        24,
+        500.90625,
+        244.15625,
+        471.90625
+      ]
+    },
+    "stageShelves": {
+      "allStagesCount": 18,
+      "allRectDeltas": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "readyCount": 5,
+      "firstReadyCard": [
+        24,
+        828.90625,
+        504.328125,
+        255.125
+      ],
+      "lastReadyRowY": 1100.03125,
+      "lastReadyRowHeight": 238.625
+    },
+    "compactList": {
+      "count": 18,
+      "allRectDeltas": [
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "visualReview": [
+    "Paired desktop Dark and Light compact lists inspected.",
+    "Final poster shadow correction taken directly from source after Light comparison exposed the difference.",
+    "Responsive synthetic screenshots inspected at 390 and 900; automated coverage exercises all three views in Light/Dark at 390,900,1600."
+  ],
+  "limits": [
+    "Matching card rectangles does not establish literal image identity for the full application.",
+    "Live household titles, members, entitlements, extra Layout entry, shared dialogs and agreed phone navigation remain real app behavior.",
+    "Phone touch targets retain 32px controls.",
+    "Responsive tests establish rendering/overflow and actions, not exhaustive pixel identity at every size."
+  ],
+  "finalArtworkStyles": {
+    "comparison": "Source and final integrated Light Compact List computed styles match",
+    "background": "oklch(0.208 0.042 265.755)",
+    "border": "white/15",
+    "radius": "12px",
+    "shadow": "shadow-lg shadow-black/40"
+  },
+  "verification": {
+    "productionBuild": "pass",
+    "typecheck": "pass",
+    "unitTests": 79,
+    "browserTests": 46,
+    "finalArtworkFocusedBrowserTests": 4
+  }
+}

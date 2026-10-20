@@ -1,0 +1,70 @@
+{
+  "comparison": "Fable original vs integrated Shelves, visible phone rows",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "method": "Read-only DOM bounding boxes through Chrome CUA; original UTF-8 served on 3204; integrated fixture on 3199; original billing/invite/prototype controls dismissed through UI",
+  "fixture": "reference-fable, original mock title metadata; providers filled solely to normalize fetch completeness",
+  "contentWidth": {
+    "original": 375,
+    "integrated": 380,
+    "reason": "native 15px vs app 10px scrollbar"
+  },
+  "matchedGeometry": [
+    {
+      "landmark": "header",
+      "y": 0,
+      "height": 107
+    },
+    {
+      "landmark": "guide",
+      "y": 119,
+      "height": 337.5
+    },
+    {
+      "landmark": "status chips",
+      "y": 470.5,
+      "height": 40
+    },
+    {
+      "landmark": "first visible row",
+      "y": 524.5,
+      "height": 106
+    },
+    {
+      "landmark": "first poster",
+      "x": 27,
+      "y": 535.5,
+      "width": 56,
+      "height": 84
+    },
+    {
+      "landmark": "title",
+      "x": 95,
+      "y": 535.5,
+      "height": 18.75
+    },
+    {
+      "landmark": "metadata",
+      "x": 95,
+      "y": 557.25,
+      "height": 16.796875
+    },
+    {
+      "landmark": "tags",
+      "x": 95,
+      "y": 580.046875,
+      "height": 20
+    }
+  ],
+  "integratedBottomNavigation": {
+    "y": 776,
+    "height": 68
+  },
+  "limits": [
+    "Widths differ with scrollbars",
+    "App adds Layout navigation",
+    "No whole-image pixel-diff assertion"
+  ]
+}

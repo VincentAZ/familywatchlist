@@ -1,0 +1,14 @@
+
+> watch-list@1.0.0 test:e2e
+> playwright test --grep 390px|Argon guide --reporter=list
+
+
+Running 3 tests using 1 worker
+
+(node:1677877) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 tests/e2e/layouts.spec.ts:211:9 › 390px Light: all layouts fit and remain usable (1.5s)
+  ✓  2 tests/e2e/layouts.spec.ts:211:9 › 390px Dark: all layouts fit and remain usable (1.3s)
+  ✓  3 tests/e2e/reference-controls.spec.ts:430:5 › Argon guide follows the reference's phone, tablet and desktop columns (801ms)
+
+  3 passed (3.9s)

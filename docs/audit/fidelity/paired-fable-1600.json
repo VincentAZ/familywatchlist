@@ -1,0 +1,163 @@
+{
+  "original": [
+    {
+      "label": "header",
+      "x": 0,
+      "y": 0,
+      "w": 1600,
+      "h": 64,
+      "font": "14px / 19.6px \"Plus Jakarta Sans\", system-ui, -apple-system, \"Segoe UI\", sans-serif",
+      "padding": "8px 16px",
+      "margin": "0px",
+      "gap": "14px",
+      "display": "flex",
+      "align": "center",
+      "grid": "none"
+    },
+    {
+      "label": "guide",
+      "x": 260,
+      "y": 88,
+      "w": 1324,
+      "h": 138.375,
+      "font": "14px / 19.6px \"Plus Jakarta Sans\", system-ui, -apple-system, \"Segoe UI\", sans-serif",
+      "padding": "18px 20px",
+      "margin": "0px",
+      "gap": "12px",
+      "display": "flex",
+      "align": "normal",
+      "grid": "none"
+    },
+    {
+      "label": "step",
+      "x": 281,
+      "y": 151,
+      "w": 313,
+      "h": 56.375,
+      "font": "13px / 18.2px \"Plus Jakarta Sans\", system-ui, -apple-system, \"Segoe UI\", sans-serif",
+      "padding": "10px 12px",
+      "margin": "0px",
+      "gap": "12px",
+      "display": "flex",
+      "align": "center",
+      "grid": "none"
+    },
+    {
+      "label": "step title"
+    },
+    {
+      "label": "shelf",
+      "x": 260,
+      "y": 254.375,
+      "w": 1324,
+      "h": 25.1875,
+      "font": "14px / 19.6px \"Plus Jakarta Sans\", system-ui, -apple-system, \"Segoe UI\", sans-serif",
+      "padding": "0px",
+      "margin": "0px",
+      "gap": "10px",
+      "display": "flex",
+      "align": "center",
+      "grid": "none"
+    },
+    {
+      "label": "poster",
+      "x": 260,
+      "y": 293.5625,
+      "w": 168,
+      "h": 332.984375,
+      "font": "14px / 19.6px \"Plus Jakarta Sans\", system-ui, -apple-system, \"Segoe UI\", sans-serif",
+      "padding": "0px",
+      "margin": "0px",
+      "gap": "8px",
+      "display": "flex",
+      "align": "normal",
+      "grid": "none"
+    }
+  ],
+  "integrated": [
+    {
+      "label": "header",
+      "x": 0,
+      "y": 0,
+      "w": 1600,
+      "h": 64,
+      "font": "14px / 19.6px \"Plus Jakarta Sans Variable\", sans-serif",
+      "padding": "0px",
+      "margin": "0px",
+      "gap": "normal",
+      "display": "block",
+      "align": "normal",
+      "grid": "none"
+    },
+    {
+      "label": "guide",
+      "x": 260,
+      "y": 88,
+      "w": 1324,
+      "h": 138.375,
+      "font": "14px / 19.6px \"Plus Jakarta Sans Variable\", sans-serif",
+      "padding": "18px 20px",
+      "margin": "0px",
+      "gap": "12px",
+      "display": "flex",
+      "align": "normal",
+      "grid": "none"
+    },
+    {
+      "label": "step",
+      "x": 281,
+      "y": 151,
+      "w": 313,
+      "h": 56.375,
+      "font": "13px / 18.2px \"Plus Jakarta Sans Variable\", sans-serif",
+      "padding": "10px 12px",
+      "margin": "0px",
+      "gap": "12px",
+      "display": "flex",
+      "align": "center",
+      "grid": "none"
+    },
+    {
+      "label": "step title",
+      "x": 329,
+      "y": 161,
+      "w": 112.21875,
+      "h": 18.1875,
+      "font": "700 13px / 18.2px \"Plus Jakarta Sans Variable\", sans-serif",
+      "padding": "0px",
+      "margin": "0px",
+      "gap": "normal",
+      "display": "block",
+      "align": "normal",
+      "grid": "none"
+    },
+    {
+      "label": "shelf",
+      "x": 260,
+      "y": 254.375,
+      "w": 1324,
+      "h": 25.1875,
+      "font": "14px / 19.6px \"Plus Jakarta Sans Variable\", sans-serif",
+      "padding": "0px",
+      "margin": "0px 0px 14px",
+      "gap": "10px",
+      "display": "flex",
+      "align": "center",
+      "grid": "none"
+    },
+    {
+      "label": "poster",
+      "x": 260,
+      "y": 293.5625,
+      "w": 168,
+      "h": 319.78125,
+      "font": "14px / 19.6px \"Plus Jakarta Sans Variable\", sans-serif",
+      "padding": "0px",
+      "margin": "0px",
+      "gap": "8px",
+      "display": "flex",
+      "align": "normal",
+      "grid": "none"
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "date": "2026-10-19",
+  "viewport": {
+    "width": 900,
+    "height": 1000
+  },
+  "contentWidth": 885,
+  "method": "CUA DOM measurements of original Fable at port 3204 and integrated Shelves using the reference-fable synthetic household. Mock invitation dismissed in reference.",
+  "matchingMeasurements": {
+    "header": {
+      "x": 0,
+      "y": 0,
+      "width": 885,
+      "height": 111
+    },
+    "rail": {
+      "x": 16,
+      "y": 135,
+      "width": 220
+    },
+    "content": {
+      "x": 260,
+      "y": 135,
+      "width": 609
+    },
+    "guideSteps": {
+      "x": 281,
+      "y": 198,
+      "width": 567,
+      "height": 110.9375,
+      "columns": [
+        134.25,
+        134.25,
+        134.25,
+        134.25
+      ]
+    },
+    "guideHideButton": {
+      "x": 796.59375,
+      "y": 154,
+      "width": 51.40625,
+      "height": 32,
+      "fontSize": 13,
+      "fontWeight": 600,
+      "lineHeight": 18.2
+    },
+    "shelves": [
+      {
+        "label": "Coming Soon",
+        "y": 355.9375,
+        "height": 372.171875
+      },
+      {
+        "label": "Ready to Watch",
+        "y": 756.109375,
+        "height": 663.96875
+      },
+      {
+        "label": "Watching",
+        "y": 1448.078125,
+        "height": 356.359375
+      },
+      {
+        "label": "Finished",
+        "y": 1832.4375,
+        "height": 679.953125
+      },
+      {
+        "label": "Stopped",
+        "y": 2540.390625,
+        "height": 338.171875
+      }
+    ]
+  },
+  "remainingDifferences": [
+    "Real Layout navigation replaces a prototype Plans link for this fixture entitlement.",
+    "Household member ordering differs between fixtures.",
+    "All five shelf positions and heights match. Reference main content additionally contains a 69.1875px mock advertisement and 48.796875px prototype footer, each preceded by a 28px gap; these explain its additional 173.984375px height."
+  ],
+  "followUp": "The 760/761px boundary is corrected; see responsive-boundaries.json. Header action sizing was aligned with the reference in the same follow-up."
+}

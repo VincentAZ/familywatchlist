@@ -1,0 +1,86 @@
+{
+  "sourceRoot": "/tmp/watch-list-audit-20261019",
+  "method": "production modules/functions with mocked I/O; not browser or live-database tests",
+  "results": [
+    {
+      "id": "WL-A01",
+      "result": "reproduced",
+      "detail": "Registration joined mocked invited household without email proof; matching ADMIN_EMAILS promoted mocked credentials session."
+    },
+    {
+      "id": "WL-A03",
+      "result": "reproduced",
+      "detail": {
+        "acceptedPrivateUrl": true,
+        "mockedFetch": {
+          "url": "http://127.0.0.1:8080/audit-probe",
+          "method": "HEAD",
+          "redirect": "follow"
+        },
+        "actualNetworkRequests": 0
+      }
+    },
+    {
+      "id": "WL-A04",
+      "result": "reproduced",
+      "detail": "Same move: assistant left S1 Ready; ordinary PATCH set S1 Watching. Derived status would undo assistant move."
+    },
+    {
+      "id": "WL-A05",
+      "result": "reproduced",
+      "detail": "HTTP 500 still invokes onRated success callback."
+    },
+    {
+      "id": "WL-A06",
+      "result": "reproduced",
+      "detail": "Rejected DELETE leaves title absent in local state; no recovery reload."
+    },
+    {
+      "id": "WL-A08",
+      "result": "reproduced",
+      "detail": "Visible A,C,D from full A,B,C,D: move C down is treated as unchanged; no request occurs."
+    },
+    {
+      "id": "WL-A10",
+      "result": "reproduced",
+      "detail": "Older list response overwrote a newer response after out-of-order completion."
+    },
+    {
+      "id": "WL-A11",
+      "result": "reproduced",
+      "detail": "Canceled snapshot followed by stale active snapshot re-enabled Premium."
+    },
+    {
+      "id": "WL-A12",
+      "result": "reproduced",
+      "detail": {
+        "samePeriodGrants": [
+          100,
+          100
+        ],
+        "total": 200,
+        "configuredMonthlyAllowance": 100,
+        "sourceRefs": [
+          "init-sub_fixture-1900000000",
+          "invoice_fixture"
+        ],
+        "actualStripeCalls": 0
+      }
+    },
+    {
+      "id": "WL-A16",
+      "result": "reproduced",
+      "detail": "After transient first connection failure, second dbReady returns cached rejection without retry."
+    },
+    {
+      "id": "WL-A17",
+      "result": "reproduced",
+      "detail": "Docker runtime DATABASE_URL=file:/data/watchlist.db is rejected during DB module import."
+    },
+    {
+      "id": "WL-A18",
+      "result": "reproduced",
+      "detail": "Full 21st-turn history (41 nonempty user/assistant messages) exceeds API schema limit."
+    }
+  ]
+}

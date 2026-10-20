@@ -1,0 +1,142 @@
+{
+  "scope": "Control typography, spacing, icons and empty states; not a complete pixel-identity claim",
+  "comparison": "Original local Astra/Fable/Argon prototypes and integrated fixture accounts; no production mutations",
+  "astra_fetch": {
+    "desktop_viewport": [
+      1600,
+      1000
+    ],
+    "desktop_source_and_app": {
+      "x": 1449.703125,
+      "y": 708.09375,
+      "width": 91.296875,
+      "height": 35
+    },
+    "phone_viewport": [
+      390,
+      844
+    ],
+    "phone_source_and_app": {
+      "x": 272.734375,
+      "y": 708.703125,
+      "width": 83.265625,
+      "height": 35
+    },
+    "verified": "CUA DOM measurements on final build"
+  },
+  "astra_controls": {
+    "desktop_heading": [
+      290,
+      698.203125,
+      278.53125,
+      28
+    ],
+    "desktop_guide_steps": [
+      565.25,
+      625.203125,
+      915.75,
+      17
+    ],
+    "desktop_guide_dismiss": [
+      1499,
+      617.703125,
+      32,
+      32
+    ],
+    "phone_guide_dismiss": [
+      308,
+      535.0625,
+      40,
+      40
+    ],
+    "verified": "Same-size source/app CUA comparison during implementation"
+  },
+  "fable_guide": {
+    "heading_source_and_app": [
+      281,
+      111.796875,
+      87.375,
+      22.390625
+    ],
+    "progress_source": [
+      380.375,
+      113.90625,
+      68.734375,
+      18.1875
+    ],
+    "progress_app": [
+      380.375,
+      113.90625,
+      68.75,
+      18.1875
+    ],
+    "remaining_width_difference": 0.015625,
+    "unfinished_step_source_and_app": [
+      612.25,
+      167.1875,
+      24,
+      24
+    ],
+    "verified": "Final-build CUA comparison during implementation"
+  },
+  "argon_filtered_empty": {
+    "viewport": [
+      1600,
+      1000
+    ],
+    "source_and_app": [
+      39,
+      527.40625,
+      267.59375,
+      99.3125
+    ],
+    "document_height": 1000,
+    "verified": "Final-build CUA comparison after dismissing the prototype mock invitation"
+  },
+  "test_selector_resolution": {
+    "cause": "React streaming retained a hidden DIV id S:0 outside .app-shell containing duplicate board markup",
+    "evidence": "Retained failed Playwright frame snapshot; mounted app and hidden payload both contained board-staging",
+    "remedy": "Scope new assertions to mounted .app-shell; preserve strict selectors; focused and full suite passed"
+  },
+  "checks": {
+    "unit_tests": 79,
+    "browser_tests": 39,
+    "production_build": "passed",
+    "typecheck": "passed",
+    "selector_previews": "All eight regenerated from the same 18-title nonprivate household at 1440x1080"
+  },
+  "limits": [
+    "Original Fable progress span differs by 1/64 CSS pixel in width.",
+    "Real membership, billing gates, title data and season controls remain functional.",
+    "Complete same-data image identity across all layouts and responsive states remains unproven."
+  ],
+  "argon_live_verification": {
+    "release": "1e97df7c439d1329c61b7a093e401234e3f25bc9",
+    "url": "https://www.familywatchlist.tv/board",
+    "cards": 121,
+    "premium_badge_height": 21,
+    "premium_badge_line_height": 15,
+    "crown_icon": true,
+    "stage_plus_svg": true,
+    "account_legal_links": [
+      "/guides",
+      "/terms",
+      "/privacy"
+    ],
+    "method": "Read-only CUA DOM after deployment reload"
+  },
+  "astra_phone_hero_followup": {
+    "change": "Horizontal button padding 12px to original 10px",
+    "viewport": [
+      390,
+      844
+    ],
+    "source_and_app_trailer_rectangle": [
+      175.546875,
+      402.65625,
+      113.953125,
+      40
+    ],
+    "verification": "CUA final rebuilt app; production build and two focused phone/boundary tests passed"
+  }
+}

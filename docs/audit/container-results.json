@@ -1,0 +1,18 @@
+{
+  "result": "passed",
+  "productionAccess": false,
+  "health": {
+    "ok": true,
+    "db": "up",
+    "authSecret": true,
+    "assistant": false,
+    "imdb": false,
+    "tmdb": false,
+    "inviteEmail": false,
+    "billing": false,
+    "billingWebhook": false,
+    "adsense": false
+  },
+  "loginStatus": 200,
+  "runtimeUid": 1000
+}

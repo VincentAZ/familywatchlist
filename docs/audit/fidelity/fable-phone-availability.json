@@ -1,0 +1,57 @@
+{
+  "date": "2026-10-19",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "contentWidth": 375,
+  "method": "CUA read-only DOM measurement of visible Coming Soon phone rows in original Fable and integrated Shelves, same synthetic household data",
+  "rows": [
+    {
+      "title": "Dune: Part Three",
+      "reference": {
+        "x": 16,
+        "y": 457.5,
+        "width": 343,
+        "height": 112.546875
+      },
+      "integrated": {
+        "x": 16,
+        "y": 457.5,
+        "width": 343,
+        "height": 112.546875
+      }
+    },
+    {
+      "title": "The Bear (S5)",
+      "reference": {
+        "x": 16,
+        "y": 580.046875,
+        "width": 343,
+        "height": 106
+      },
+      "integrated": {
+        "x": 16,
+        "y": 580.046875,
+        "width": 343,
+        "height": 106
+      }
+    },
+    {
+      "title": "Blade Runner 2099",
+      "reference": {
+        "x": 16,
+        "y": 696.046875,
+        "width": 343,
+        "height": 112.546875
+      },
+      "integrated": {
+        "x": 16,
+        "y": 696.046875,
+        "width": 343,
+        "height": 112.546875
+      }
+    }
+  ],
+  "limits": "Document-position geometry, not proof of pixel identity. Prototype controls/advertisement and added Layout navigation differ. Comparison also found scrolling header difference, corrected subsequently."
+}

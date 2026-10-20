@@ -1,0 +1,10 @@
+{
+  "result": "passed",
+  "checks": [
+    "Legacy users receive Classic + household defaults",
+    "Existing household membership is unchanged",
+    "No existing email is implicitly verified",
+    "Re-running schema initialization preserves saved preferences"
+  ],
+  "productionAccess": false
+}

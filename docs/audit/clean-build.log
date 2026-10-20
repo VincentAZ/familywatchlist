@@ -1,0 +1,75 @@
+
+> watch-list@1.0.0 build
+> next build
+
+   ▲ Next.js 15.5.20
+
+   Creating an optimized production build ...
+ ✓ Compiled successfully in 4.1s
+   Linting and checking validity of types ...
+   Collecting page data ...
+   Generating static pages (0/23) ...
+   Generating static pages (5/23)
+   Generating static pages (11/23)
+   Generating static pages (17/23)
+ ✓ Generating static pages (23/23)
+   Finalizing page optimization ...
+   Collecting build traces ...
+
+Route (app)                                     Size  First Load JS
+┌ ƒ /                                          178 B         106 kB
+├ ○ /_not-found                                212 B         103 kB
+├ ○ /ads.txt                                   212 B         103 kB
+├ ƒ /api/admin/settings                        212 B         103 kB
+├ ƒ /api/auth/[...nextauth]                    212 B         103 kB
+├ ƒ /api/billing                               212 B         103 kB
+├ ƒ /api/billing/checkout                      212 B         103 kB
+├ ƒ /api/billing/confirm                       212 B         103 kB
+├ ƒ /api/billing/portal                        212 B         103 kB
+├ ƒ /api/billing/webhook                       212 B         103 kB
+├ ƒ /api/chat                                  212 B         103 kB
+├ ƒ /api/customization                         212 B         103 kB
+├ ƒ /api/customization/versions                212 B         103 kB
+├ ƒ /api/customization/versions/[id]           212 B         103 kB
+├ ƒ /api/customization/widgets/[id]            212 B         103 kB
+├ ƒ /api/export                                212 B         103 kB
+├ ƒ /api/health                                212 B         103 kB
+├ ƒ /api/household                             212 B         103 kB
+├ ƒ /api/household/members                     212 B         103 kB
+├ ƒ /api/invites                               212 B         103 kB
+├ ƒ /api/lookup                                212 B         103 kB
+├ ƒ /api/register                              212 B         103 kB
+├ ƒ /api/titles                                212 B         103 kB
+├ ƒ /api/titles/[id]                           212 B         103 kB
+├ ƒ /api/titles/[id]/enrich                    212 B         103 kB
+├ ƒ /api/titles/[id]/seasons/[seasonNumber]    212 B         103 kB
+├ ƒ /api/titles/enrich                         212 B         103 kB
+├ ○ /apple-icon                                212 B         103 kB
+├ ƒ /board                                   16.4 kB         132 kB
+├ ƒ /guides                                    178 B         106 kB
+├ ƒ /guides/escape-the-spreadsheet             612 B         106 kB
+├ ƒ /guides/family-watch-list                  612 B         106 kB
+├ ƒ /guides/five-stage-method                  612 B         106 kB
+├ ƒ /guides/never-miss-a-premiere              612 B         106 kB
+├ ƒ /guides/rate-what-you-watch                612 B         106 kB
+├ ƒ /guides/stop-losing-track-of-shows         612 B         106 kB
+├ ƒ /guides/watching-with-kids                 612 B         106 kB
+├ ƒ /guides/what-to-watch-tonight              612 B         106 kB
+├ ○ /icon.svg                                    0 B            0 B
+├ ƒ /login                                   2.02 kB         110 kB
+├ ○ /manifest.webmanifest                      212 B         103 kB
+├ ○ /privacy                                   178 B         106 kB
+├ ○ /robots.txt                                212 B         103 kB
+├ ƒ /settings                                5.74 kB         112 kB
+├ ƒ /signup                                  2.02 kB         110 kB
+├ ○ /sitemap.xml                               212 B         103 kB
+├ ○ /terms                                     178 B         106 kB
+└ ƒ /upgrade                                 3.49 kB         106 kB
++ First Load JS shared by all                 102 kB
+  ├ chunks/1255-d90f22433f14e976.js          46.2 kB
+  ├ chunks/4bd1b696-f785427dddbba9fb.js      54.2 kB
+  └ other shared chunks (total)              1.92 kB
+
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand

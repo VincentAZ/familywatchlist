@@ -1,0 +1,14 @@
+
+> watch-list@1.0.0 test:e2e
+> playwright test --grep 1440px (Light|Dark)|System follows --reporter=list
+
+
+Running 3 tests using 1 worker
+
+(node:1724125) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 tests/e2e/layouts.spec.ts:211:9 › 1440px Light: all layouts fit and remain usable (1.9s)
+  ✓  2 tests/e2e/layouts.spec.ts:211:9 › 1440px Dark: all layouts fit and remain usable (1.6s)
+  ✓  3 tests/e2e/layouts.spec.ts:488:5 › System follows device colors live while explicit Dark stays fixed (1.0s)
+
+  3 passed (4.9s)

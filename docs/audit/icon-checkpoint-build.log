@@ -1,0 +1,81 @@
+
+> watch-list@1.0.0 build
+> next build
+
+   ▲ Next.js 15.5.28
+
+   Creating an optimized production build ...
+ ✓ Compiled successfully in 3.0s
+   Linting and checking validity of types ...
+   Collecting page data ...
+   Generating static pages (0/26) ...
+   Generating static pages (6/26) 
+   Generating static pages (12/26) 
+   Generating static pages (19/26) 
+ ✓ Generating static pages (26/26)
+   Finalizing page optimization ...
+   Collecting build traces ...
+
+Route (app)                                     Size  First Load JS
+┌ ƒ /                                          179 B         106 kB
+├ ○ /_not-found                                219 B         103 kB
+├ ○ /ads.txt                                   219 B         103 kB
+├ ƒ /api/admin/settings                        219 B         103 kB
+├ ƒ /api/auth/[...nextauth]                    219 B         103 kB
+├ ƒ /api/billing                               219 B         103 kB
+├ ƒ /api/billing/checkout                      219 B         103 kB
+├ ƒ /api/billing/confirm                       219 B         103 kB
+├ ƒ /api/billing/portal                        219 B         103 kB
+├ ƒ /api/billing/webhook                       219 B         103 kB
+├ ƒ /api/chat                                  219 B         103 kB
+├ ƒ /api/customization                         219 B         103 kB
+├ ƒ /api/customization/versions                219 B         103 kB
+├ ƒ /api/customization/versions/[id]           219 B         103 kB
+├ ƒ /api/customization/widgets/[id]            219 B         103 kB
+├ ƒ /api/export                                219 B         103 kB
+├ ƒ /api/health                                219 B         103 kB
+├ ƒ /api/household                             219 B         103 kB
+├ ƒ /api/household/members                     219 B         103 kB
+├ ƒ /api/invites                               219 B         103 kB
+├ ƒ /api/lookup                                219 B         103 kB
+├ ƒ /api/me/appearance                         219 B         103 kB
+├ ƒ /api/me/verify-email                       219 B         103 kB
+├ ƒ /api/me/verify-email/confirm               219 B         103 kB
+├ ƒ /api/register                              219 B         103 kB
+├ ƒ /api/titles                                219 B         103 kB
+├ ƒ /api/titles/[id]                           219 B         103 kB
+├ ƒ /api/titles/[id]/enrich                    219 B         103 kB
+├ ƒ /api/titles/[id]/seasons/[seasonNumber]    219 B         103 kB
+├ ƒ /api/titles/enrich                         219 B         103 kB
+├ ○ /apple-icon                                219 B         103 kB
+├ ƒ /board                                   34.2 kB         172 kB
+├ ƒ /guides                                    179 B         106 kB
+├ ƒ /guides/escape-the-spreadsheet             612 B         107 kB
+├ ƒ /guides/family-watch-list                  612 B         107 kB
+├ ƒ /guides/five-stage-method                  612 B         107 kB
+├ ƒ /guides/never-miss-a-premiere              612 B         107 kB
+├ ƒ /guides/rate-what-you-watch                612 B         107 kB
+├ ƒ /guides/stop-losing-track-of-shows         612 B         107 kB
+├ ƒ /guides/watching-with-kids                 612 B         107 kB
+├ ƒ /guides/what-to-watch-tonight              612 B         107 kB
+├ ○ /icon.svg                                    0 B            0 B
+├ ƒ /login                                   2.35 kB         111 kB
+├ ○ /manifest.webmanifest                      219 B         103 kB
+├ ○ /privacy                                   179 B         106 kB
+├ ○ /robots.txt                                219 B         103 kB
+├ ƒ /settings                                5.99 kB         133 kB
+├ ƒ /signup                                  2.35 kB         111 kB
+├ ○ /sitemap.xml                               219 B         103 kB
+├ ○ /terms                                     179 B         106 kB
+├ ƒ /upgrade                                 3.96 kB         107 kB
+└ ƒ /verify-email                              886 B         104 kB
++ First Load JS shared by all                 103 kB
+  ├ chunks/1255-dc3ddf72a1dc71a7.js          46.6 kB
+  ├ chunks/4bd1b696-f785427dddbba9fb.js      54.2 kB
+  └ other shared chunks (total)              1.94 kB
+
+
+ƒ Middleware                                 34.1 kB
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
