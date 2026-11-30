@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import packageInfo from "@/package.json";
+import { FooterCopyright, FooterVersion } from "@/components/FooterDetails";
 import { appOrigin } from "@/lib/origin";
 import "./globals.css";
 import "@fontsource-variable/dm-sans";
@@ -7,7 +7,6 @@ import "@fontsource-variable/manrope";
 import "@fontsource-variable/plus-jakarta-sans";
 import "./reference-layouts.css";
 
-const revision = process.env.VERCEL_GIT_COMMIT_SHA?.slice(0, 7);
 const ADSENSE_CLIENT = process.env.NEXT_PUBLIC_ADSENSE_CLIENT;
 
 export const metadata: Metadata = {
@@ -40,7 +39,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className="flex min-h-screen flex-col">
         <div className="flex-1">{children}</div>
         <footer className="border-t border-white/[0.06] px-4 pb-[calc(1rem+env(safe-area-inset-bottom))] pt-4 text-center text-xs text-slate-600">
-          © {new Date().getFullYear()} AI Learning Center LLC ·{" "}
+          <FooterCopyright /> ·{" "}
           <a href="/guides" className="hover:text-slate-400">
             Guides
           </a>{" "}
@@ -52,7 +51,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <a href="/privacy" className="hover:text-slate-400">
             Privacy
           </a>{" · "}
-          <span>v{packageInfo.version}{revision && ` (${revision})`}</span>
+          <FooterVersion />
         </footer>
       </body>
     </html>

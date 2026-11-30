@@ -4,6 +4,7 @@ import { useAppearance } from "@/components/AppearanceProvider";
 import { useCustomization } from "@/components/CustomizationProvider";
 import WidgetsStrip from "@/components/WidgetsStrip";
 import { Spinner } from "@/components/ui";
+import { FooterCopyright, FooterVersion } from "@/components/FooterDetails";
 
 import { isOutNow } from "@/lib/title-availability";
 import type { WatchlistController } from "./useWatchlist";
@@ -183,15 +184,22 @@ export default function ReferenceWatchlist({ c }: { c: WatchlistController }) {
           )}
           {fable && (
             <footer className="ref-fable-footer">
-              <span>© {new Date().getFullYear()} AI Learning Center LLC</span>
+              <span>
+                <FooterCopyright />
+              </span>
               <a href="/guides">Guides</a>
               <a href="/terms">Terms</a>
               <a href="/privacy">Privacy</a>
+              <FooterVersion />
             </footer>
           )}
           {astra && (
             <footer className="ref-astra-footer">
-              <span>Made for your next “one more episode.”</span>
+              <span>
+                Made for your next “one more episode.”
+                <br />
+                <FooterCopyright /> · <FooterVersion />
+              </span>
               <span>
                 <a href="/guides">Guides</a> · <a href="/terms">Terms</a> ·{" "}
                 <a href="/privacy">Privacy</a>
@@ -205,7 +213,9 @@ export default function ReferenceWatchlist({ c }: { c: WatchlistController }) {
           <div className="mx-auto flex max-w-[1600px] flex-col items-center justify-between gap-3 px-4 sm:flex-row sm:px-6">
             <div className="flex items-center gap-2">
               <Clapperboard className="h-3.5 w-3.5 text-amber-500/70" />
-              <span>© {new Date().getFullYear()} AI Learning Center LLC · Watch List</span>
+              <span>
+                <FooterCopyright /> · Watch List · <FooterVersion />
+              </span>
             </div>
             <nav className="flex flex-wrap items-center justify-center gap-5" aria-label="Watchlist footer">
               <a href="/terms" className="hover:underline">Terms of Service</a>

@@ -12,6 +12,11 @@ const nextConfig: NextConfig = {
   // don't want it (next start refuses to serve a standalone build).
   output: process.env.BUILD_STANDALONE ? "standalone" : undefined,
   poweredByHeader: false,
+  env: {
+    // Freeze the UTC date for this deployment's build across server and client renders.
+    NEXT_PUBLIC_RELEASE_DATE: new Date().toISOString().slice(0, 10),
+    NEXT_PUBLIC_RELEASE_REVISION: process.env.VERCEL_GIT_COMMIT_SHA?.slice(0, 7) ?? "",
+  },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },
