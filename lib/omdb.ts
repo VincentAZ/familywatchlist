@@ -1,15 +1,7 @@
-import type { TitleType } from "@/lib/types";
+import type { TitleSearchItem, TitleType } from "@/lib/types";
 
 // OMDb (https://www.omdbapi.com/) is the metadata source for IMDb data:
 // titles, plots, poster images, IMDb ids and IMDb ratings.
-
-export type OmdbSearchItem = {
-  imdbId: string;
-  title: string;
-  year: string | null;
-  type: TitleType;
-  posterUrl: string | null;
-};
 
 export type OmdbDetails = {
   imdbId: string;
@@ -39,7 +31,11 @@ async function omdbFetch(params: Record<string, string>): Promise<Record<string,
   for (const [k, v] of Object.entries(params)) url.searchParams.set(k, v);
   const res = await fetch(url, { signal: AbortSignal.timeout(8000) });
   if (!res.ok) throw new Error(`OMDb request failed (${res.status})`);
-  return (await res.json()) as Record<string, unknown>;
+  const data = (await res.json()) as Record<string, unknown>;
+  if (data.Response === "False" && !/not found|incorrect imdb id|too many results/i.test(String(data.Error))) {
+    throw new Error("OMDb lookup unavailable");
+  }
+  return data;
 }
 
 function na(v: unknown): string | null {
@@ -72,12 +68,12 @@ function parseReleased(released: string | null): string | null {
   return Number.isNaN(d.getTime()) ? null : d.toISOString().slice(0, 10);
 }
 
-export async function omdbSearch(query: string, type?: "movie" | "series"): Promise<OmdbSearchItem[]> {
+export async function omdbSearch(query: string, type?: "movie" | "series"): Promise<TitleSearchItem[]> {
   const data = await omdbFetch({ s: query, ...(type ? { type } : {}) });
   if (!data) return [];
   if (data.Response === "False") return [];
   const list = Array.isArray(data.Search) ? data.Search : [];
-  return list.slice(0, 8).map((it: Record<string, unknown>) => ({
+  return list.map((it: Record<string, unknown>) => ({
     imdbId: String(it.imdbID ?? ""),
     title: String(it.Title ?? ""),
     year: na(it.Year),
@@ -117,7 +113,7 @@ export function cleanTitleForSearch(raw: string): { query: string; year?: string
 export async function omdbResolveByName(
   rawTitle: string,
   type?: "movie" | "series"
-): Promise<OmdbSearchItem | null> {
+): Promise<TitleSearchItem | null> {
   const { query, year, media } = cleanTitleForSearch(rawTitle);
   // Use the media type extracted from the title (e.g. "(S1)" → series) unless
   // overridden by the explicit type parameter.

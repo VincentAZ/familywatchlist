@@ -26,7 +26,8 @@ import {
   WIDGET_LIMIT,
   type CustomizationConfig,
 } from "@/lib/customization";
-import { omdbDetails, omdbEnabled, omdbSearch } from "@/lib/omdb";
+import { omdbDetails, omdbEnabled } from "@/lib/omdb";
+import { searchImdb } from "@/lib/imdb-search";
 import { enrichTitleInput } from "@/lib/enrich";
 import {
   aiClient,
@@ -76,7 +77,7 @@ const TOOLS: OpenAI.Chat.Completions.ChatCompletionTool[] = [
     function: {
       name: "search_imdb",
       description:
-        "Search IMDb (via OMDb) for movies and series by name. Returns candidates with imdbId, year, type and poster. Use before adding a title from IMDb.",
+        "Search IMDb for movies and series by title, IMDb link, or tt ID. Returns candidates with imdbId, year, type and poster. Use before adding a title from IMDb.",
       parameters: {
         type: "object",
         properties: {
@@ -378,21 +379,12 @@ async function runTool(
         };
       }
       case "search_imdb": {
-        if (!omdbEnabled()) {
-          return {
-            content: JSON.stringify({
-              error: "omdb_not_configured",
-              message:
-                "IMDb metadata lookup is disabled because the OMDB_API_KEY environment variable is not set. Titles can still be added manually.",
-            }),
-          };
-        }
         const query = String(args.query ?? "");
         const type =
           args.type === "movie" || args.type === "series"
             ? args.type
             : undefined;
-        const results = await omdbSearch(query, type);
+        const results = await searchImdb(query, type);
         return {
           content: JSON.stringify({ results }),
           clientEvent: { type: "preview", kind: "results", results },
@@ -739,7 +731,7 @@ What you help with:
 - Undoing household configuration changes: revert_customization goes back one step, to a version number, or to 0 for default columns/card preferences/widgets. Archived theme styling stays disabled.
 - Custom widgets: for things the config can't express (a stats chart, a movie-night picker wheel), build a small self-contained HTML widget with create_widget. It renders in a sandboxed frame above the board and receives the watchlist by message. Keep it simple, dark-themed and dependency-free.
 
-Style: warm, brief, conversational. Plain text only — no markdown headers or tables. If IMDb lookup reports it is not configured, explain that metadata lookup needs the OMDB_API_KEY environment variable and offer to add titles manually instead.`;
+Style: warm, brief, conversational. Plain text only — no markdown headers or tables. If full title details are unavailable, use the selected search result's IMDb ID and available fields when adding it.`;
 }
 
 /* ------------------------------ route ------------------------------ */

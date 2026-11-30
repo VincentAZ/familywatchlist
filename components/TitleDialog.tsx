@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useId, useState } from "react";
 import { Modal, Spinner } from "@/components/ui";
 import Poster from "@/components/Poster";
 import {
@@ -9,18 +9,13 @@ import {
   STATUSES,
   TITLE_TYPES,
   TYPE_LABELS,
+  parseImdbId,
   type Title,
+  type TitleSearchItem,
   type Status,
 } from "@/lib/types";
 import { useCustomization } from "@/components/CustomizationProvider";
-
-type SearchItem = {
-  imdbId: string;
-  title: string;
-  year: string | null;
-  type: string;
-  posterUrl: string | null;
-};
+import type { OmdbDetails } from "@/lib/omdb";
 
 type FormState = {
   title: string;
@@ -83,83 +78,71 @@ export default function TitleDialog({
     ...toForm(initial),
     status: initial?.status ?? initialStatus,
   }));
-  const [busy, setBusy] = useState(false);
+  const [busy, setBusy] = useState<"lookup" | "saving" | null>(null);
   const [error, setError] = useState<string | null>(null);
 
-  // OMDb search (add mode)
-  const [lookupEnabled, setLookupEnabled] = useState(false);
   const [searchQ, setSearchQ] = useState("");
-  const [results, setResults] = useState<SearchItem[] | null>(null);
+  const [results, setResults] = useState<TitleSearchItem[] | null>(null);
+  const [searchError, setSearchError] = useState<string | null>(null);
   const [searching, setSearching] = useState(false);
-  const debounce = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
-    fetch("/api/lookup")
-      .then((r) => r.json())
-      .then((j) => setLookupEnabled(Boolean(j.enabled)))
-      .catch(() => setLookupEnabled(false));
-  }, []);
-
-  useEffect(() => {
-    if (!lookupEnabled || mode !== "add") return;
-    if (debounce.current) clearTimeout(debounce.current);
+    setResults(null);
+    setSearchError(null);
+    setSearching(false);
     const q = searchQ.trim();
-    if (q.length < 2) {
-      setResults(null);
-      return;
-    }
-    debounce.current = setTimeout(async () => {
+    if (mode !== "add" || !q) return;
+    const controller = new AbortController();
+    const timer = setTimeout(async () => {
       setSearching(true);
       try {
-        const res = await fetch(`/api/lookup?q=${encodeURIComponent(q)}`);
-        const j = await res.json();
-        setResults(j.results ?? []);
+        const res = await fetch(`/api/lookup?q=${encodeURIComponent(q)}`, { signal: controller.signal });
+        const data = await res.json();
+        if (controller.signal.aborted) return;
+        if (res.ok && Array.isArray(data.results)) {
+          setResults(data.results);
+        } else {
+          setSearchError(data.error ?? "IMDb search is unavailable. Please try again.");
+        }
       } catch {
-        setResults([]);
+        if (!controller.signal.aborted) setSearchError("IMDb search is unavailable. Please try again.");
       } finally {
-        setSearching(false);
+        if (!controller.signal.aborted) setSearching(false);
       }
     }, 400);
     return () => {
-      if (debounce.current) clearTimeout(debounce.current);
+      clearTimeout(timer);
+      controller.abort();
     };
-  }, [searchQ, lookupEnabled, mode]);
+  }, [searchQ, mode]);
 
-  async function pick(item: SearchItem) {
+  async function pick(item: TitleSearchItem) {
     setResults(null);
     setSearchQ("");
-    setBusy(true);
+    setBusy("lookup");
+    let details: OmdbDetails | null = null;
     try {
       const res = await fetch(
         `/api/lookup?imdbId=${encodeURIComponent(item.imdbId)}`,
       );
-      const j = await res.json();
-      const d = j.details;
-      if (d) {
-        setForm((f) => ({
-          ...f,
-          title: d.title || item.title,
-          type: d.type ?? f.type,
-          description: d.description ?? "",
-          imdbId: d.imdbId ?? item.imdbId,
-          imdbUrl: d.imdbUrl ?? "",
-          imdbRating: d.imdbRating != null ? String(d.imdbRating) : "",
-          posterUrl: d.posterUrl ?? "",
-          releaseDate: d.releaseDate ?? "",
-          year: d.year ?? "",
-          genres: d.genre ?? "",
-        }));
-      } else {
-        setForm((f) => ({
-          ...f,
-          title: item.title,
-          imdbId: item.imdbId,
-          year: item.year ?? "",
-        }));
-      }
-    } finally {
-      setBusy(false);
+      if (res.ok) details = (await res.json()).details;
+    } catch {
+      // The selected IMDb result still supplies enough information to add it.
     }
+    setForm((f) => ({
+      ...f,
+      title: item.title,
+      type: details?.type === "documentary" ? "documentary" : item.type,
+      description: details?.description ?? "",
+      imdbId: item.imdbId,
+      imdbUrl: `https://www.imdb.com/title/${item.imdbId}/`,
+      imdbRating: details?.imdbRating != null ? String(details.imdbRating) : "",
+      posterUrl: item.posterUrl ?? details?.posterUrl ?? "",
+      releaseDate: details?.releaseDate ?? "",
+      year: item.year ?? details?.year ?? "",
+      genres: details?.genre ?? "",
+    }));
+    setBusy(null);
   }
 
   function set<K extends keyof FormState>(key: K, value: string) {
@@ -168,7 +151,7 @@ export default function TitleDialog({
 
   async function save(e: React.FormEvent) {
     e.preventDefault();
-    setBusy(true);
+    setBusy("saving");
     setError(null);
     try {
       const payload: Record<string, unknown> = {
@@ -176,7 +159,7 @@ export default function TitleDialog({
         type: form.type,
         status: form.status,
         description: form.description,
-        imdbId: form.imdbId,
+        imdbId: parseImdbId(form.imdbUrl) ?? form.imdbId,
         imdbUrl: form.imdbUrl,
         imdbRating: form.imdbRating,
         posterUrl: form.posterUrl,
@@ -216,14 +199,14 @@ export default function TitleDialog({
         e instanceof Error ? e.message : "Connection lost. Please try again.",
       );
     } finally {
-      setBusy(false);
+      setBusy(null);
     }
   }
 
   async function del() {
     if (!initial || !onDeleted) return;
     if (!window.confirm(`Delete “${initial.title}” from the list?`)) return;
-    setBusy(true);
+    setBusy("saving");
     setError(null);
     try {
       if (onRemove) {
@@ -246,11 +229,12 @@ export default function TitleDialog({
         e instanceof Error ? e.message : "Connection lost. Please try again.",
       );
     } finally {
-      setBusy(false);
+      setBusy(null);
     }
   }
 
   const ratable = form.status === "finished" || form.status === "dropped";
+  const saveLabel = mode === "add" ? "Add to list" : "Save changes";
 
   return (
     <Modal
@@ -258,7 +242,7 @@ export default function TitleDialog({
       onClose={onClose}
       wide
     >
-      {mode === "add" && lookupEnabled && (
+      {mode === "add" && (
         <div className="mb-4">
           <label className="label" htmlFor={`${fieldId}-lookup`}>
             Search IMDb
@@ -266,62 +250,52 @@ export default function TitleDialog({
           <div className="relative">
             <input
               className="input"
-              placeholder="Start typing a title… e.g. Severance"
+              placeholder="Enter a title, IMDb link, or tt ID"
               id={`${fieldId}-lookup`}
               value={searchQ}
+              disabled={Boolean(busy)}
               onChange={(e) => setSearchQ(e.target.value)}
               autoFocus
             />
             {searching && <Spinner className="absolute right-3 top-2.5" />}
-            {results && (
+            {results && results.length > 0 && (
               <div className="absolute z-10 mt-1 max-h-72 w-full overflow-y-auto rounded-lg border border-wl-line bg-panel-2 shadow-xl">
-                {results.length === 0 ? (
-                  <p className="px-3 py-3 text-sm text-wl-subtle">
-                    No matches — fill in manually below.
-                  </p>
-                ) : (
-                  results.map((r) => (
-                    <button
-                      key={r.imdbId}
-                      type="button"
-                      className="flex w-full items-center gap-3 px-3 py-2 text-left hover:bg-wl-hover"
-                      onClick={() => pick(r)}
-                    >
-                      <Poster
-                        title={r.title}
-                        posterUrl={r.posterUrl}
-                        type={r.type as Title["type"]}
-                        className="h-12 w-8 shrink-0"
-                        glyphClassName="text-sm"
-                        rounded="rounded"
-                      />
-                      <span className="min-w-0">
-                        <span className="block truncate text-sm text-wl-text">
-                          {r.title}
-                        </span>
-                        <span className="text-xs text-wl-subtle">
-                          {r.year ?? ""}{" "}
-                          {r.type !== "unknown" ? `· ${r.type}` : ""}
-                        </span>
+                {results.map((r) => (
+                  <button
+                    key={r.imdbId}
+                    type="button"
+                    className="flex w-full items-center gap-3 px-3 py-2 text-left hover:bg-wl-hover"
+                    onClick={() => pick(r)}
+                  >
+                    <Poster
+                      title={r.title}
+                      posterUrl={r.posterUrl}
+                      type={r.type}
+                      className="h-12 w-8 shrink-0"
+                      glyphClassName="text-sm"
+                      rounded="rounded"
+                    />
+                    <span className="min-w-0">
+                      <span className="block truncate text-sm text-wl-text">
+                        {r.title}
                       </span>
-                    </button>
-                  ))
-                )}
+                      <span className="text-xs text-wl-subtle">
+                        {r.year ?? ""}{" "}
+                        {r.type !== "unknown" ? `· ${TYPE_LABELS[r.type]}` : ""}
+                      </span>
+                    </span>
+                  </button>
+                ))}
               </div>
             )}
           </div>
-          <p className="mt-1 text-xs text-wl-subtle">
-            Pick a result to auto-fill everything, or fill the form manually.
+          <p aria-live="polite" className="mt-1 text-xs text-wl-subtle">
+            {searchError ?? (results?.length === 0
+              ? "No matches. Try an IMDb link or enter the title manually."
+              : "Pick a result to fill in its details, or enter the title manually.")}
           </p>
         </div>
       )}
-      {mode === "add" && !lookupEnabled && (
-        <p className="mb-4 rounded-lg border border-wl-line bg-wl-hover px-3 py-2 text-xs text-wl-muted">
-          Tip: set <code className="text-gold">OMDB_API_KEY</code> to enable
-          IMDb search & auto-fill (posters, ratings, plots).
-        </p>
-      )}
-
       <form onSubmit={save} className="space-y-3">
         <div className="flex gap-3">
           <Poster
@@ -556,14 +530,14 @@ export default function TitleDialog({
             </button>
             <button
               className="btn btn-primary"
-              disabled={busy || !form.title.trim()}
+              disabled={Boolean(busy) || !form.title.trim()}
               type="submit"
             >
-              {busy
-                ? "Saving…"
-                : mode === "add"
-                  ? "Add to list"
-                  : "Save changes"}
+              {busy === "lookup"
+                ? "Loading details…"
+                : busy === "saving"
+                  ? "Saving…"
+                  : saveLabel}
             </button>
           </div>
         </div>

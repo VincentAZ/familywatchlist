@@ -67,7 +67,7 @@ assistant that runs on OpenRouter or directly on DeepSeek, Anthropic, OpenAI, xA
 
 Please use your own name, logo and domain for your copy — the MIT license covers the code,
 not the Watch List / familywatchlist.tv branding. Movie and show artwork shown in the app comes
-from OMDb/TMDB at runtime and belongs to its respective owners.
+from IMDb, OMDb and TMDB at runtime and belongs to its respective owners.
 
 ## Quick start
 
@@ -93,7 +93,7 @@ is created and migrated automatically at boot, no migration step needed.
 | `DEEPSEEK_API_KEY` / `ANTHROPIC_API_KEY` / `OPENAI_API_KEY` / `XAI_API_KEY` / `QWEN_API_KEY` | no | Each one unlocks that provider as a direct alternative in the admin picker. Base URLs can be overridden with `<PROVIDER>_BASE_URL` (e.g. `QWEN_BASE_URL` for a non-international DashScope region). |
 | `OPENROUTER_MODEL` | no | Fallback OpenRouter model when no admin has picked one in Settings. Defaults to `deepseek/deepseek-v4.1-flash-1017`. |
 | `ADMIN_EMAILS` | no | Comma-separated verified emails granted the app admin role (global assistant-model picker in Settings). |
-| `OMDB_API_KEY` | no | Enables IMDb search/auto-fill/enrichment via [OMDb](https://www.omdbapi.com/apikey.aspx) (free tier). Without it, manual entry still works everywhere. |
+| `OMDB_API_KEY` | no | Enables plots, IMDb ratings, release dates and fallback title search via [OMDb](https://www.omdbapi.com/apikey.aspx). Searching IMDb suggestions by title, IMDb link or `tt` ID works without a key. |
 | `TMDB_API_KEY` | no | Enables high-res poster art and YouTube trailers via [TMDB](https://www.themoviedb.org/settings/api) (free). Without it, posters fall back to OMDb's 300px thumbnails and cards have no trailer. |
 | `STRIPE_SECRET_KEY` + `STRIPE_PRICE_PREMIUM` | no | Turns on the paid tier (see [Paid tiers](#paid-tiers-stripe)). Both must be set; otherwise the app stays fully free with the assistant for everyone. `STRIPE_PRICE_PLUS` is only read to recognize legacy subscriptions of the retired Plus tier. |
 | `STRIPE_WEBHOOK_SECRET` | with Stripe | Signing secret for the `/api/billing/webhook` endpoint — required in production so subscription changes (renewals, cancellations) reach the app. |
@@ -105,8 +105,8 @@ is created and migrated automatically at boot, no migration step needed.
 | `NEXT_PUBLIC_ADSENSE_SLOT_GUIDES` | no | Optional separate slot id for the ad units on the public guide articles (so content-page performance reports separately). Falls back to `NEXT_PUBLIC_ADSENSE_SLOT`. |
 | `DATABASE_URL` | **yes** | Postgres connection string (e.g. the Supabase pooler URL). The schema is created idempotently at boot. |
 
-Everything degrades gracefully: with **zero** keys configured you still get auth, the board,
-and exports — the AI chat and IMDb autofill simply switch off with a helpful message.
+With no optional API keys configured you still get auth, the board, IMDb title suggestions
+and exports. AI chat requires a provider key.
 
 ## Paid tiers (Stripe)
 

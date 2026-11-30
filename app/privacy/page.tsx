@@ -2,7 +2,7 @@ import Link from "next/link";
 
 export const metadata = { title: "Privacy Policy" };
 
-const UPDATED = "October 19, 2026";
+const UPDATED = "November 30, 2026";
 
 function H({ children }: { children: React.ReactNode }) {
   return <h2 className="mt-8 text-base font-semibold text-white">{children}</h2>;
@@ -71,7 +71,7 @@ export default function PrivacyPage() {
           OpenAI, xAI or Alibaba Qwen) — for assistant messages, sent only when you use the
           assistant
         </li>
-        <li>OMDb / TMDB (title searches — your search text, no account data)</li>
+        <li>IMDb, OMDb and TMDB receive title searches and identifiers to look up movies and shows.</li>
       </ul>
 
       <H>Cookies</H>

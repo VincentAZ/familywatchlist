@@ -1,5 +1,6 @@
 import { getSessionUser, unauthorized } from "@/lib/session";
-import { omdbDetails, omdbEnabled, omdbSearch } from "@/lib/omdb";
+import { omdbDetails } from "@/lib/omdb";
+import { searchImdb } from "@/lib/imdb-search";
 import { rateLimit, tooManyRequests } from "@/lib/ratelimit";
 
 // GET /api/lookup                 -> { enabled }
@@ -18,16 +19,15 @@ export async function GET(req: Request) {
   const typeParam = url.searchParams.get("type");
   const type = typeParam === "movie" || typeParam === "series" ? typeParam : undefined;
 
-  const enabled = omdbEnabled();
-  if (!enabled) return Response.json({ enabled: false });
+  const enabled = true;
 
   try {
     if (imdbId) {
       const details = await omdbDetails(imdbId);
       return Response.json({ enabled, details });
     }
-    if (q && q.length >= 2) {
-      const results = await omdbSearch(q, type);
+    if (q) {
+      const results = await searchImdb(q, type);
       return Response.json({ enabled, results });
     }
     return Response.json({ enabled });

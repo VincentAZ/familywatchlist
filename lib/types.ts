@@ -6,6 +6,14 @@ export type Status = (typeof STATUSES)[number];
 export const TITLE_TYPES = ["movie", "series", "mini_series", "documentary", "other", "unknown"] as const;
 export type TitleType = (typeof TITLE_TYPES)[number];
 
+export type TitleSearchItem = {
+  imdbId: string;
+  title: string;
+  year: string | null;
+  type: TitleType;
+  posterUrl: string | null;
+};
+
 export const TYPE_LABELS: Record<TitleType, string> = {
   movie: "Movie",
   series: "Series",
@@ -114,6 +122,12 @@ export function imdbLink(t: Pick<Title, "imdbId" | "imdbUrl">): string | null {
   if (t.imdbUrl) return t.imdbUrl;
   if (t.imdbId) return `https://www.imdb.com/title/${t.imdbId}/`;
   return null;
+}
+
+/** Accept a bare title ID or an IMDb title link, including shared links with tracking parameters. */
+export function parseImdbId(input: string): string | null {
+  const match = input.trim().match(/^(?:(?:https?:\/\/)?(?:www\.|m\.)?imdb\.com\/title\/)?(tt\d{7,12})(?:[/?#].*)?$/i);
+  return match?.[1].toLowerCase() ?? null;
 }
 
 /** IMDb title-search URL — the fallback for titles with no known IMDb id. */
