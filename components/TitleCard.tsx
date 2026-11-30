@@ -111,6 +111,30 @@ export default function TitleCard({
         }
         e.dataTransfer.setData("text/watchlist-id", t.id);
         e.dataTransfer.effectAllowed = "move";
+
+        // Give the browser a single, clipped card to capture for the drag image.
+        const card = e.currentTarget;
+        const bounds = card.getBoundingClientRect();
+        const preview = card.cloneNode(true) as HTMLElement;
+        preview.inert = true;
+        Object.assign(preview.style, {
+          position: "fixed",
+          left: `${bounds.left}px`,
+          top: `${bounds.top}px`,
+          width: `${bounds.width}px`,
+          height: `${bounds.height}px`,
+          margin: "0",
+          contain: "paint",
+          overflow: "hidden",
+          pointerEvents: "none",
+        });
+        card.after(preview);
+        e.dataTransfer.setDragImage(
+          preview,
+          e.clientX - bounds.left,
+          e.clientY - bounds.top,
+        );
+        requestAnimationFrame(() => preview.remove());
       }}
       className="title-card group relative cursor-grab rounded-xl border border-wl-line bg-panel-2 p-2.5 shadow-sm transition hover:border-wl-line active:cursor-grabbing"
     >
