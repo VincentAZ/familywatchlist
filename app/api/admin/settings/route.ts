@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { forbidden, getSessionUser, unauthorized } from "@/lib/session";
-import { getSetting, setSetting } from "@/lib/repo";
+import { getSetting, setSettings } from "@/lib/repo";
 import {
   CHAT_MODEL_SETTING,
   CHAT_PROVIDER_SETTING,
@@ -105,7 +105,12 @@ export async function PATCH(req: Request) {
     );
   }
 
-  await setSetting(CHAT_PROVIDER_SETTING, provider, user.id);
-  await setSetting(CHAT_MODEL_SETTING, chatModel, user.id);
+  await setSettings(
+    [
+      [CHAT_PROVIDER_SETTING, provider],
+      [CHAT_MODEL_SETTING, chatModel],
+    ],
+    user.id,
+  );
   return Response.json({ ok: true, provider, chatModel });
 }

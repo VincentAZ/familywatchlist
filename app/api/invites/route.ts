@@ -5,6 +5,8 @@ import { acceptInvite, deleteInvite, getInvite } from "@/lib/repo";
 const actionSchema = z.object({
   id: z.string().min(1),
   action: z.enum(["accept", "decline", "cancel"]),
+  /** accept only: move my current list into the new household too. */
+  bringTitles: z.boolean().optional(),
 });
 
 export async function POST(req: Request) {
@@ -14,7 +16,7 @@ export async function POST(req: Request) {
   const parsed = actionSchema.safeParse(await req.json().catch(() => null));
   if (!parsed.success)
     return Response.json({ error: "Invalid request" }, { status: 400 });
-  const { id, action } = parsed.data;
+  const { id, action, bringTitles } = parsed.data;
 
   const invite = await getInvite(id);
   if (!invite)
@@ -39,8 +41,8 @@ export async function POST(req: Request) {
         { error: "This invite isn't for you." },
         { status: 403 },
       );
-    await acceptInvite(user, invite);
-    return Response.json({ ok: true, joined: true });
+    const { movedTitles } = await acceptInvite(user, invite, { bringTitles });
+    return Response.json({ ok: true, joined: true, movedTitles });
   }
 
   // decline (invitee) or cancel (someone in the inviting household)

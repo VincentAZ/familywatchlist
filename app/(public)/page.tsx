@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { auth } from "@/auth";
+import { getSessionUser } from "@/lib/session";
 import { GUIDES } from "@/lib/guides";
+import { meteringEnabled, monthlyIncludedCredits } from "@/lib/credits";
 
 // Public landing page. Signed-in users go straight to their board; everyone
 // else (including Google's site reviewer) gets a real content page. No ad
@@ -82,8 +83,22 @@ const TIERS: Array<{ name: string; tagline: string; features: string[]; highligh
 ];
 
 export default async function LandingPage() {
-  const session = await auth();
-  if (session?.user?.id) redirect("/board");
+  // DB-backed: a token whose user row is gone renders this page instead of
+  // bouncing to /board (whose layout would send it straight back here).
+  if (await getSessionUser()) redirect("/board");
+  const included = meteringEnabled() ? monthlyIncludedCredits() : 0;
+  const tiers = TIERS.map((tier) =>
+    tier.name === "Premium" && included > 0
+      ? {
+          ...tier,
+          features: tier.features.map((f) =>
+            f === "Monthly AI credits included"
+              ? `${included} AI credits included every month`
+              : f,
+          ),
+        }
+      : tier,
+  );
 
   return (
     <main className="mx-auto w-full max-w-[1100px] px-4 pb-20 sm:px-6">
@@ -142,7 +157,7 @@ export default async function LandingPage() {
           assistant — current prices are in the app.
         </p>
         <div className="mx-auto mt-8 grid max-w-2xl gap-4 sm:grid-cols-2">
-          {TIERS.map((tier) => (
+          {tiers.map((tier) => (
             <div
               key={tier.name}
               className={`card flex flex-col p-5 ${tier.highlight ? "border-gold/40 bg-gold/[0.04]" : ""}`}

@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import JoinHouseholdDialog from "@/components/JoinHouseholdDialog";
 import { YourDisplay } from "@/components/AppearanceProvider";
 import VerifyEmail from "@/components/VerifyEmail";
 import { Spinner } from "@/components/ui";
@@ -98,6 +99,7 @@ type Overview = {
     householdName: string;
     invitedByName: string | null;
   }[];
+  leavingBehind?: { titles: number; alone: boolean };
 };
 
 type AppearanceVersion = {
@@ -190,17 +192,26 @@ export default function SettingsPanel() {
     else load();
   }
 
+  const [joining, setJoining] = useState<Overview["myInvites"][number] | null>(
+    null,
+  );
   async function inviteAction(
     id: string,
     action: "accept" | "decline" | "cancel",
+    bringTitles = false,
   ) {
     const res = await fetch("/api/invites", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ id, action }),
+      body: JSON.stringify({ id, action, bringTitles }),
     });
-    if (res.ok && action === "accept") window.location.reload();
-    else load();
+    if (action === "accept") {
+      if (!res.ok) {
+        const j = await res.json().catch(() => null);
+        throw new Error(j?.error ?? "Couldn't join. Please try again.");
+      }
+      window.location.reload();
+    } else load();
   }
 
   // Restore an appearance version ("default" = the app's original look). The
@@ -266,14 +277,23 @@ export default function SettingsPanel() {
         </p>
       )}
 
+      {joining && (
+        <JoinHouseholdDialog
+          householdName={joining.householdName}
+          invitedByName={joining.invitedByName}
+          leavingBehind={data.leavingBehind ?? null}
+          onClose={() => setJoining(null)}
+          onJoin={(bring) => inviteAction(joining.id, "accept", bring)}
+        />
+      )}
       {data.myInvites.length > 0 && (
         <section className="card border-gold/30 p-4">
           <h2 className="text-sm font-semibold text-wl-strong">
             Invitations for you
           </h2>
           <p className="mt-1 text-xs text-wl-subtle">
-            Joining another household switches you to their shared list. Your
-            current list stays with your current household.
+            Joining another household switches you to their shared list.
+            You'll be asked whether to bring your current titles along.
           </p>
           <ul className="mt-3 space-y-2">
             {data.myInvites.map((inv) => (
@@ -287,7 +307,7 @@ export default function SettingsPanel() {
                 <span className="ml-auto flex gap-2">
                   <button
                     className="btn btn-primary btn-sm"
-                    onClick={() => inviteAction(inv.id, "accept")}
+                    onClick={() => setJoining(inv)}
                   >
                     Join
                   </button>

@@ -12,7 +12,8 @@ services:
     environment:
       DATABASE_URL: ${DATABASE_URL:?Set DATABASE_URL to your Postgres connection string}
       AUTH_SECRET: ${AUTH_SECRET:?Set a randomly generated AUTH_SECRET}
-      AUTH_URL: ${AUTH_URL:-http://localhost:3000}
+      # The public URL people open (sign-in redirects every other host to it).
+      AUTH_URL: ${AUTH_URL:?Set AUTH_URL to the URL users open, e.g. http://localhost:3000 or https://watch.example.com}
       GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
       GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET:-}
       OPENROUTER_API_KEY: ${OPENROUTER_API_KEY:-}

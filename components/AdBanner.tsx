@@ -39,8 +39,8 @@ function HouseAd() {
     <div className="flex flex-wrap items-center gap-3 rounded-xl border border-gold/25 bg-gradient-to-r from-gold/10 via-panel to-panel px-4 py-3">
       <span className="text-xl">🍿</span>
       <p className="min-w-0 flex-1 text-sm text-slate-300">
-        <span className="font-semibold text-white">Tired of ads?</span> Plus removes them —
-        Premium also unlocks the AI assistant.
+        <span className="font-semibold text-white">Want a hand picking tonight&apos;s watch?</span>{" "}
+        Premium unlocks the AI assistant with monthly credits included.
       </p>
       <Link href="/upgrade" className="btn btn-primary btn-sm shrink-0">
         See plans

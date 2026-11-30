@@ -6,7 +6,14 @@ import {
   maybeResyncFromStripe,
   trialCredits,
 } from "@/lib/billing";
-import { creditsSummary, ensureUserMetered, sweepAiBilling, userIsMetered } from "@/lib/credits";
+import {
+  creditsSummary,
+  ensureUserMetered,
+  meteringEnabled,
+  monthlyIncludedCredits,
+  sweepAiBilling,
+  userIsMetered,
+} from "@/lib/credits";
 import { getUserById } from "@/lib/repo";
 
 export const dynamic = "force-dynamic";
@@ -57,6 +64,8 @@ export async function GET() {
     hasCustomer: Boolean(user.stripeCustomerId),
     prices: ent.billingOn ? await getPlanPrices() : [],
     credits: await creditsSummary(user),
+    // What Premium includes, for people who don't have it yet.
+    premiumCredits: meteringEnabled() ? monthlyIncludedCredits() : null,
     trial: { credits: trialCredits(), remaining: ent.trialRemaining },
   });
 }

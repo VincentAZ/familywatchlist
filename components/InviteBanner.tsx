@@ -1,6 +1,9 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import JoinHouseholdDialog, {
+  type LeavingBehind,
+} from "@/components/JoinHouseholdDialog";
 
 type MyInvite = {
   id: string;
@@ -10,24 +13,40 @@ type MyInvite = {
 
 export default function InviteBanner() {
   const [invites, setInvites] = useState<MyInvite[]>([]);
+  const [leavingBehind, setLeavingBehind] = useState<LeavingBehind | null>(
+    null,
+  );
   const [busy, setBusy] = useState<string | null>(null);
+  const [joining, setJoining] = useState<MyInvite | null>(null);
 
   useEffect(() => {
     fetch("/api/household")
       .then((r) => (r.ok ? r.json() : null))
-      .then((j) => j && setInvites(j.myInvites ?? []))
+      .then((j) => {
+        if (!j) return;
+        setInvites(j.myInvites ?? []);
+        setLeavingBehind(j.leavingBehind ?? null);
+      })
       .catch(() => {});
   }, []);
 
-  async function act(id: string, action: "accept" | "decline") {
+  async function act(
+    id: string,
+    action: "accept" | "decline",
+    bringTitles = false,
+  ) {
     setBusy(id);
     const res = await fetch("/api/invites", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ id, action }),
+      body: JSON.stringify({ id, action, bringTitles }),
     });
     setBusy(null);
-    if (res.ok && action === "accept") {
+    if (action === "accept") {
+      if (!res.ok) {
+        const j = await res.json().catch(() => null);
+        throw new Error(j?.error ?? "Couldn't join. Please try again.");
+      }
       window.location.reload(); // household changed — reload everything
     } else {
       setInvites((prev) => prev.filter((i) => i.id !== id));
@@ -38,6 +57,15 @@ export default function InviteBanner() {
 
   return (
     <div className="space-y-2">
+      {joining && (
+        <JoinHouseholdDialog
+          householdName={joining.householdName}
+          invitedByName={joining.invitedByName}
+          leavingBehind={leavingBehind}
+          onClose={() => setJoining(null)}
+          onJoin={(bring) => act(joining.id, "accept", bring)}
+        />
+      )}
       {invites.map((inv) => (
         <div
           key={inv.id}
@@ -58,7 +86,7 @@ export default function InviteBanner() {
             <button
               className="btn btn-primary btn-sm"
               disabled={busy === inv.id}
-              onClick={() => act(inv.id, "accept")}
+              onClick={() => setJoining(inv)}
             >
               Join household
             </button>

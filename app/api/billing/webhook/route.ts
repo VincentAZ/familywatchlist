@@ -72,7 +72,11 @@ export async function POST(req: Request) {
 
   try {
     switch (event.type) {
-      case "checkout.session.completed": {
+      // async_payment_succeeded is the delayed-notification twin (ACH, SEPA,
+      // bank debits): the session completed unpaid and the money cleared
+      // later. Same fulfilment, same idempotency on the session id.
+      case "checkout.session.completed":
+      case "checkout.session.async_payment_succeeded": {
         const session = event.data.object as Stripe.Checkout.Session;
         // Make sure the customer↔user link exists even if checkout was the
         // first time we saw this customer.

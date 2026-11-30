@@ -14,7 +14,9 @@ import {
   insertAiCreditGrant,
   insertAiUsageEvent,
   listUnreportedAiUsage,
+  listExpirableIncludedGrants,
   listUnsyncedAiGrants,
+  markAiGrantExpired,
   markAiUsageAttempt,
   markAiUsageReported,
   setAiBalance,
@@ -236,6 +238,18 @@ function applicabilityScope(): { prices: Array<{ id: string }> } {
   return { prices: [{ id: usagePriceId() }] };
 }
 
+/**
+ * Stripe applies credit grants only when the cycle invoice *finalizes* —
+ * typically an hour after the period ends, later with payment-collection
+ * delays — and only if the invoice's period_end is strictly before the
+ * grant's expires_at with balance still available. A grant that expires at
+ * the period end itself therefore never applies to that period's usage. The
+ * Stripe-side expiry gets this buffer; the local row keeps the logical
+ * period end, and the previous grant is expired explicitly once the next
+ * period's allowance is issued (see `expirePreviousIncludedGrants`).
+ */
+const STRIPE_GRANT_EXPIRY_BUFFER_MS = 7 * 24 * 60 * 60_000;
+
 async function createStripeGrant(
   rowId: string,
   user: DbUser,
@@ -244,6 +258,7 @@ async function createStripeGrant(
   expiresAtMs: number | null,
 ): Promise<boolean> {
   if (!user.stripeCustomerId) return false;
+  if (expiresAtMs != null) expiresAtMs += STRIPE_GRANT_EXPIRY_BUFFER_MS;
   try {
     const grant = await stripeClient().billing.creditGrants.create(
       {
@@ -340,7 +355,34 @@ export async function grantIncludedCredits(
   // Also repairs a previous attempt that inserted the grant but stopped before
   // saving the period. The grant's unique key prevents another allowance.
   await setAiPeriodStart(user.id, start);
+  // Last period's invoice has finalized by now (that's what triggered this),
+  // so whatever is left on its grant must not spill into this period.
+  await expirePreviousIncludedGrants(user, start);
   return start;
+}
+
+/**
+ * Expires, on Stripe, every included grant whose period ended at or before
+ * `periodStart` and that is still inside its Stripe-side buffer. Best-effort:
+ * a miss only means leftovers linger until the buffer runs out.
+ */
+async function expirePreviousIncludedGrants(
+  user: DbUser,
+  periodStart: number,
+): Promise<void> {
+  const stale = await listExpirableIncludedGrants(
+    user.id,
+    periodStart,
+    Date.now() - STRIPE_GRANT_EXPIRY_BUFFER_MS,
+  );
+  for (const grant of stale) {
+    try {
+      await stripeClient().billing.creditGrants.expire(grant.stripeGrantId);
+      await markAiGrantExpired(grant.id);
+    } catch (err) {
+      console.error(`[credits] expiring grant ${grant.id} failed:`, err);
+    }
+  }
 }
 
 /**
@@ -414,6 +456,16 @@ export async function ensureUserMetered(user: DbUser): Promise<void> {
   if (user.aiPeriodStart == null) {
     const periodStart = await grantIncludedCredits(user, sub, "initial");
     user = { ...user, aiPeriodStart: periodStart };
+  } else {
+    // Self-heal: the subscription has rolled into a newer period than the
+    // one we last granted for (the invoice.paid webhook was missed, failed
+    // past Stripe's retries, or isn't subscribed). The grant key is the
+    // cycle, so this can't double up with a webhook that does arrive.
+    const current = subscriptionPeriodStart(sub);
+    if (current != null && current > user.aiPeriodStart) {
+      const periodStart = await grantIncludedCredits(user, sub, "monthly");
+      user = { ...user, aiPeriodStart: periodStart };
+    }
   }
   await syncCreditBalance(user);
 }

@@ -17,6 +17,18 @@ const deferred = () => {
 const settle = () => new Promise((r) => setTimeout(r, 0));
 
 describe("shared watchlist", () => {
+  it("surfaces a client-side failure through the same error channel as the network", () => {
+    const store = new WatchlistStore(vi.fn());
+    const seen: (string | null)[] = [];
+    store.subscribe(() => seen.push(store.getSnapshot().error));
+    store.report("The destination changed. Please try moving this title again.");
+    expect(store.getSnapshot().error).toMatch(/destination changed/);
+    store.clearError();
+    expect(seen).toEqual([
+      "The destination changed. Please try moving this title again.",
+      null,
+    ]);
+  });
   it("deduplicates concurrent loads and retains one subscription-independent snapshot", async () => {
     const req = deferred(),
       fetcher = vi.fn(() => req.promise),

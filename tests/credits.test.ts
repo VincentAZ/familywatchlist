@@ -22,8 +22,24 @@ vi.mock("@/lib/repo", () => ({
   adjustAiBalance: mocks.balance,
   setAiPeriodStart: mocks.period,
   setAiGrantStripeId: async () => {},
+  listExpirableIncludedGrants: async () => [],
+  markAiGrantExpired: async () => {},
 }));
 import { grantIncludedCredits, grantMonthlyCredits } from "@/lib/credits";
+it("gives Stripe a grant expiry after the period end, so the cycle invoice can apply it", async () => {
+  await grantIncludedCredits(user, sub, "monthly");
+  const [params] = mocks.stripeGrant.mock.calls[0];
+  // period end is 1902600000 s; finalization happens after it.
+  expect(params.expires_at).toBeGreaterThan(1902600000);
+  // the local row keeps the logical period end
+  expect(mocks.insert).toHaveBeenCalledWith(
+    "fixture",
+    "monthly",
+    expect.any(String),
+    100,
+    1902600000000,
+  );
+});
 const user = { id: "fixture", stripeCustomerId: "cus" } as never;
 const sub = { id: "sub" } as never;
 beforeEach(() => {

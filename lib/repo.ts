@@ -10,6 +10,7 @@ import {
   deriveShowStatus,
   effectiveTargetSeason,
   isEpisodic,
+  rollWatchingForward,
 } from "@/lib/seasons";
 import type { Member, Rating, Status, Title, TitleType } from "@/lib/types";
 import type {
@@ -338,22 +339,28 @@ export async function updateSeason(
   householdId: string,
   seasonNumber: number,
   patch: SeasonUpdateInput,
-): Promise<{ title: Title | null; season: TitleSeason | null }> {
+): Promise<{
+  title: Title | null;
+  season: TitleSeason | null;
+  /** Season "watching" rolled on to after this one was wrapped up, if any. */
+  rolledTo: number | null;
+}> {
   await dbReady();
+  const none = { title: null, season: null, rolledTo: null };
   const title = await getTitle(titleId, householdId);
-  if (!title || !isEpisodic(title)) return { title: null, season: null };
+  if (!title || !isEpisodic(title)) return none;
 
   const rs = await db.execute({
     sql: "SELECT * FROM title_seasons WHERE title_id = ? AND season_number = ?",
     args: [titleId, seasonNumber],
   });
   const row: any = rs.rows[0];
-  if (!row) return { title: null, season: null };
+  if (!row) return none;
 
   if (patch.rating != null) {
     const effectiveStatus = (patch.status ?? row.status) as Status;
     if (effectiveStatus !== "finished" && effectiveStatus !== "dropped") {
-      return { title: null, season: null };
+      return none;
     }
   }
 
@@ -377,8 +384,29 @@ export async function updateSeason(
     args: args as any,
   });
 
-  const seasons = await listSeasons(titleId);
+  let seasons = await listSeasons(titleId);
   const targetSeason = effectiveTargetSeason(title.title, seasons);
+
+  // Wrapping up the season the household was watching keeps the binge going:
+  // the next season, if it's already out, takes over as the watching one so
+  // the card stays put instead of bouncing to Ready/Coming Soon.
+  let rolledTo: number | null = null;
+  if (patch.status === "finished" && row.status === "watching") {
+    const readyWhen =
+      title.readyWhenOverride ??
+      (await getWatchSettings(householdId)).readyWhen;
+    rolledTo = rollWatchingForward(seasons, seasonNumber, readyWhen, targetSeason);
+    if (rolledTo != null) {
+      await db.execute({
+        sql: `UPDATE title_seasons
+              SET status = 'watching', status_source = 'user', updated_at = ?, status_changed_at = ?
+              WHERE title_id = ? AND season_number = ?`,
+        args: [now, now, titleId, rolledTo],
+      });
+      seasons = await listSeasons(titleId);
+    }
+  }
+
   const derived = deriveShowStatus(seasons, targetSeason);
   if (derived && derived !== title.status) {
     await updateTitle(titleId, householdId, { status: derived });
@@ -386,7 +414,7 @@ export async function updateSeason(
 
   const updated = await getTitle(titleId, householdId);
   const season = seasons.find((s) => s.seasonNumber === seasonNumber) ?? null;
-  return { title: updated, season };
+  return { title: updated, season, rolledTo };
 }
 
 /**
@@ -590,6 +618,18 @@ export async function synchronizeBillingUser(
       sql: "UPDATE users SET plan = ?, plan_expires_at = ?, stripe_subscription_id = ? WHERE id = ?",
       args: [next.plan, next.expiresAt, next.subscriptionId, userId],
     });
+    // Losing the subscription ends its metering cycle too: a later
+    // re-subscribe must bootstrap a fresh period, usage item and balance
+    // instead of inheriting the old sub's (negative balance, dead item id).
+    if (next.subscriptionId == null) {
+      await tx.execute({
+        sql: `UPDATE users
+              SET ai_period_start = NULL, ai_usage_item_id = NULL,
+                  ai_balance_credits = NULL, ai_balance_synced_at = NULL
+              WHERE id = ?`,
+        args: [userId],
+      });
+    }
   });
 }
 
@@ -794,6 +834,38 @@ export async function hasIncludedCreditGrant(
   return result.rows.length > 0;
 }
 
+/**
+ * Included grants from periods that ended at or before `periodStart`, still
+ * holding a Stripe id, not yet expired by us, and young enough that Stripe's
+ * buffered expiry hasn't done it already.
+ */
+export async function listExpirableIncludedGrants(
+  userId: string,
+  periodStart: number,
+  expiresAfter: number,
+): Promise<{ id: string; stripeGrantId: string }[]> {
+  await dbReady();
+  const result = await db.execute({
+    sql: `SELECT id, stripe_grant_id FROM ai_credit_grants
+          WHERE user_id = ? AND kind IN ('initial', 'monthly')
+            AND stripe_grant_id IS NOT NULL AND expired_at IS NULL
+            AND expires_at <= ? AND expires_at > ?`,
+    args: [userId, periodStart, expiresAfter],
+  });
+  return result.rows.map((r: any) => ({
+    id: r.id,
+    stripeGrantId: r.stripe_grant_id,
+  }));
+}
+
+export async function markAiGrantExpired(id: string): Promise<void> {
+  await dbReady();
+  await db.execute({
+    sql: "UPDATE ai_credit_grants SET expired_at = ? WHERE id = ?",
+    args: [Date.now(), id],
+  });
+}
+
 export async function setAiGrantStripeId(
   id: string,
   stripeGrantId: string,
@@ -845,6 +917,16 @@ export async function renameHousehold(
     sql: "UPDATE households SET name = ? WHERE id = ?",
     args: [name, householdId],
   });
+}
+
+/** How many titles a household holds — what a member leaves behind by switching. */
+export async function countTitles(householdId: string): Promise<number> {
+  await dbReady();
+  const rs = await db.execute({
+    sql: "SELECT COUNT(*) AS n FROM titles WHERE household_id = ?",
+    args: [householdId],
+  });
+  return Number((rs.rows[0] as any)?.n ?? 0);
 }
 
 export async function listMembers(householdId: string): Promise<Member[]> {
@@ -985,10 +1067,17 @@ export async function listInvitesForEmail(email: string): Promise<Invite[]> {
   }));
 }
 
+/**
+ * Joins the inviting household. With `bringTitles`, the user's current list
+ * comes along — only when nobody else is in the old household (otherwise it
+ * is their list too). Titles the new household already has (same IMDb id or
+ * same name) stay behind rather than duplicating. Returns how many moved.
+ */
 export async function acceptInvite(
   user: DbUser,
   invite: Invite,
-): Promise<void> {
+  options: { bringTitles?: boolean } = {},
+): Promise<{ movedTitles: number }> {
   if (
     !user.emailVerifiedAt ||
     user.email.toLowerCase() !== invite.email.toLowerCase()
@@ -996,16 +1085,45 @@ export async function acceptInvite(
     throw new Error("Verify your email before accepting an invitation.");
   await dbReady();
   const oldHouseholdId = user.householdId;
-  await db.execute({
-    sql: "UPDATE users SET household_id = ?, role = 'member' WHERE id = ?",
-    args: [invite.householdId, user.id],
-  });
-  await db.execute({
-    sql: "DELETE FROM invites WHERE id = ?",
-    args: [invite.id],
-  });
-  if (oldHouseholdId !== invite.householdId)
+  if (oldHouseholdId === invite.householdId) {
+    await db.execute({ sql: "DELETE FROM invites WHERE id = ?", args: [invite.id] });
+    return { movedTitles: 0 };
+  }
+  return transaction(async (tx) => {
+    let movedTitles = 0;
+    if (options.bringTitles) {
+      const others = await tx.execute({
+        sql: "SELECT COUNT(*) AS n FROM users WHERE household_id = ? AND id <> ?",
+        args: [oldHouseholdId, user.id],
+      });
+      if (Number((others.rows[0] as any).n) === 0) {
+        const moved = await tx.execute({
+          sql: `UPDATE titles SET household_id = ?, updated_at = ?
+                WHERE household_id = ?
+                  AND NOT EXISTS (
+                    SELECT 1 FROM titles t2
+                    WHERE t2.household_id = ?
+                      AND ((t2.imdb_id IS NOT NULL AND t2.imdb_id = titles.imdb_id)
+                           OR lower(t2.title) = lower(titles.title))
+                  )`,
+          args: [invite.householdId, Date.now(), oldHouseholdId, invite.householdId],
+        });
+        movedTitles = moved.rowsAffected;
+      }
+    }
+    await tx.execute({
+      sql: "UPDATE users SET household_id = ?, role = 'member' WHERE id = ?",
+      args: [invite.householdId, user.id],
+    });
+    await tx.execute({
+      sql: "DELETE FROM invites WHERE id = ?",
+      args: [invite.id],
+    });
+    return { movedTitles };
+  }).then(async (result) => {
     await promoteOwnerIfNeeded(oldHouseholdId);
+    return result;
+  });
 }
 
 /* ----------------------------- settings ----------------------------- */
@@ -1025,13 +1143,25 @@ export async function setSetting(
   value: string,
   updatedBy: string | null,
 ): Promise<void> {
-  await dbReady();
-  await db.execute({
-    sql: `INSERT INTO app_settings (key, value, updated_at, updated_by)
-          VALUES (?, ?, ?, ?)
-          ON CONFLICT(key) DO UPDATE SET value = excluded.value,
-            updated_at = excluded.updated_at, updated_by = excluded.updated_by`,
-    args: [key, value, Date.now(), updatedBy],
+  await setSettings([[key, value]], updatedBy);
+}
+
+/** Several settings in one transaction — a provider never lands without its model. */
+export async function setSettings(
+  entries: [key: string, value: string][],
+  updatedBy: string | null,
+): Promise<void> {
+  await transaction(async (tx) => {
+    const now = Date.now();
+    for (const [key, value] of entries) {
+      await tx.execute({
+        sql: `INSERT INTO app_settings (key, value, updated_at, updated_by)
+              VALUES (?, ?, ?, ?)
+              ON CONFLICT(key) DO UPDATE SET value = excluded.value,
+                updated_at = excluded.updated_at, updated_by = excluded.updated_by`,
+        args: [key, value, now, updatedBy],
+      });
+    }
   });
 }
 

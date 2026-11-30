@@ -1,5 +1,6 @@
 import {
   getTitle,
+  getWatchSettings,
   syncSeasonStatuses,
   updateSeason,
   updateTitle,
@@ -47,13 +48,28 @@ export async function mutateTitle(
     );
   }
   let changedSeasons: number[] = [];
+  let rolledTo: number | null = null;
   if (isEpisodic(existing) && existing.seasons?.length) {
     let seasons = existing.seasons;
     const target = effectiveTargetSeason(existing.title, seasons);
     if (patch.status) {
-      const change = applyShowStatusToFrontier(seasons, patch.status, target);
+      const readyWhen =
+        existing.readyWhenOverride ??
+        (await getWatchSettings(householdId)).readyWhen;
+      const change = applyShowStatusToFrontier(
+        seasons,
+        patch.status,
+        target,
+        readyWhen,
+      );
       seasons = change.seasons;
       changedSeasons = change.changedSeasonNumbers;
+      rolledTo = change.rolledTo;
+      // The card follows its seasons; when that keeps it in the column it was
+      // already in, the sort position computed for the target column would
+      // only make it jump — leave its place alone.
+      if (change.showStatus === existing.status && patch.status !== existing.status)
+        delete patch.sortOrder;
       patch.status = change.showStatus;
     }
     const wantsRating =
@@ -87,10 +103,15 @@ export async function mutateTitle(
       await updateSeason(id, householdId, ratedSeason.seasonNumber, {
         rating: parsed.data.rating,
       });
-    return { title: (await getTitle(id, householdId))!, changedSeasons };
+    return {
+      title: (await getTitle(id, householdId))!,
+      changedSeasons,
+      rolledTo,
+    };
   }
   return {
     title: (await updateTitle(id, householdId, patch))!,
     changedSeasons,
+    rolledTo,
   };
 }

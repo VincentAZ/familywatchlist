@@ -4,6 +4,7 @@ import type { Title } from "@/lib/types";
 import type { TitleSeason } from "@/lib/seasons";
 const repo = vi.hoisted(() => ({
   getTitle: vi.fn(),
+  getWatchSettings: vi.fn(),
   updateTitle: vi.fn(),
   syncSeasonStatuses: vi.fn(),
   updateSeason: vi.fn(),
@@ -31,6 +32,7 @@ beforeEach(() => {
     ] as TitleSeason[],
   } as Title;
   repo.getTitle.mockImplementation(async () => state);
+  repo.getWatchSettings.mockResolvedValue({ autoMove: "all", readyWhen: "binge" });
   repo.updateTitle.mockImplementation(
     async (_id, _household, patch) => (state = { ...state, ...patch }),
   );
@@ -71,6 +73,70 @@ describe("shared HTTP/assistant title mutation", () => {
     expect(result.title.status).toBe("staging");
     expect(result.title.seasons![0].rating).toBe("loved");
     expect(result.title.rating).toBeNull();
+  });
+  it("finishing the watching season rolls on when the next one is out", async () => {
+    state.status = "watching";
+    state.seasons = [
+      { seasonNumber: 1, status: "finished", rating: null, statusSource: "user" },
+      {
+        seasonNumber: 2,
+        status: "watching",
+        rating: null,
+        statusSource: "user",
+        episodeCount: 10,
+        airedEpisodes: 10,
+      },
+      {
+        seasonNumber: 3,
+        status: "ready",
+        rating: null,
+        statusSource: "auto",
+        episodeCount: 8,
+        airedEpisodes: 8,
+      },
+      {
+        seasonNumber: 4,
+        status: "staging",
+        rating: null,
+        statusSource: "auto",
+        episodeCount: 8,
+        airedEpisodes: 0,
+      },
+    ] as TitleSeason[];
+    const result = await mutateTitle("show", "home", { status: "finished" });
+    expect(result.rolledTo).toBe(3);
+    expect(result.changedSeasons).toEqual([2, 3]);
+    expect(result.title.status).toBe("watching");
+    expect(result.title.seasons!.map((s) => s.status)).toEqual([
+      "finished",
+      "finished",
+      "watching",
+      "staging",
+    ]);
+  });
+  it("does not roll on when the next season is not out yet", async () => {
+    state.status = "watching";
+    state.seasons = [
+      {
+        seasonNumber: 1,
+        status: "watching",
+        rating: null,
+        statusSource: "user",
+        episodeCount: 10,
+        airedEpisodes: 10,
+      },
+      {
+        seasonNumber: 2,
+        status: "staging",
+        rating: null,
+        statusSource: "auto",
+        episodeCount: 8,
+        airedEpisodes: 3,
+      },
+    ] as TitleSeason[];
+    const result = await mutateTitle("show", "home", { status: "finished" });
+    expect(result.rolledTo).toBeNull();
+    expect(result.title.status).toBe("staging");
   });
   it("stopping the show stops the remaining seasons", async () => {
     const result = await mutateTitle("show", "home", { status: "dropped" });

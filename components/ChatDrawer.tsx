@@ -29,7 +29,8 @@ type Details = {
 type Preview =
   | { kind: "results"; results: SearchItem[] }
   | { kind: "details"; details: Details }
-  | { kind: "action"; text: string };
+  | { kind: "action"; text: string }
+  | { kind: "confirm_delete"; id: string; title: string };
 
 type UiMessage = {
   role: "user" | "assistant";
@@ -78,6 +79,8 @@ export default function ChatDrawer({
   }, []);
   const [messages, setMessages] = useState<UiMessage[]>([]);
   const [input, setInput] = useState("");
+  // Server-reported after each turn; the prop is only the page-load value.
+  const [trialLeft, setTrialLeft] = useState<number | null>(trialRemaining);
   const [streaming, setStreaming] = useState(false);
   // Server-derived paywall state; a 402 from the API re-locks mid-session
   // (e.g. a subscription that lapsed while the tab was open).
@@ -155,14 +158,21 @@ export default function ChatDrawer({
 
       if (!res.ok || !res.body) {
         const j = await res.json().catch(() => null);
-        // Both are 402s — check the credits case first.
+        // Both are 402s — check the credits case first. Neither produced a
+        // turn: drop the placeholder pair and hand the text back.
+        const unsend = () => {
+          setMessages(messages);
+          setInput(content);
+        };
         if (j?.code === "out_of_credits") {
+          unsend();
           setOutOfCredits(
             typeof j.topOffUrl === "string" ? j.topOffUrl : "/upgrade",
           );
           return;
         }
         if (res.status === 402 || j?.code === "upgrade_required") {
+          unsend();
           setIsLocked(true);
           return;
         }
@@ -260,6 +270,20 @@ export default function ChatDrawer({
           }));
         }
         break;
+      case "confirm":
+        if (ev.action === "delete" && typeof ev.id === "string")
+          patchLast((m) => ({
+            ...m,
+            previews: [
+              ...m.previews,
+              {
+                kind: "confirm_delete",
+                id: ev.id as string,
+                title: String(ev.title ?? "this title"),
+              },
+            ],
+          }));
+        break;
       case "action":
         if (ev.mutated) mutatedRef.current = true;
         if (ev.customized) customizedRef.current = true;
@@ -277,6 +301,10 @@ export default function ChatDrawer({
           busy: null,
           error: String(ev.message ?? "Error"),
         }));
+        break;
+      case "credits":
+        if (typeof ev.trialRemaining === "number")
+          setTrialLeft(ev.trialRemaining);
         break;
       case "done":
         patchLast((m) => ({ ...m, busy: null }));
@@ -303,9 +331,9 @@ export default function ChatDrawer({
                 ✨ Watch List Assistant
               </h2>
               <p className="text-xs text-wl-subtle">
-                {trialRemaining != null && !isLocked ? (
+                {trialLeft != null && !isLocked ? (
                   <>
-                    Free trial · {trialRemaining} credits left ·{" "}
+                    Free trial · {trialLeft} credits left ·{" "}
                     <Link
                       href="/upgrade"
                       className="text-gold hover:underline"
@@ -366,7 +394,7 @@ export default function ChatDrawer({
             <div className="flex flex-1 flex-col items-center justify-center gap-4 px-6 text-center">
               <span className="text-4xl">🔒</span>
               <h3 className="text-base font-semibold text-wl-strong">
-                {trialRemaining != null
+                {trialLeft != null
                   ? "Your free assistant trial is used up"
                   : "The assistant is a Premium feature"}
               </h3>
@@ -481,7 +509,74 @@ export default function ChatDrawer({
   );
 }
 
+/**
+ * The assistant can only *ask* to delete; this button is the consent. It
+ * calls the title API directly, so a model that was talked into deleting
+ * still can't do it on its own.
+ */
+function ConfirmDelete({ id, title }: { id: string; title: string }) {
+  const [state, setState] = useState<"pending" | "busy" | "deleted" | "kept" | "error">(
+    "pending",
+  );
+  async function remove() {
+    setState("busy");
+    try {
+      const res = await fetch(`/api/titles/${encodeURIComponent(id)}`, {
+        method: "DELETE",
+      });
+      if (!res.ok) throw new Error();
+      setState("deleted");
+      window.dispatchEvent(new Event("watchlist:refresh"));
+    } catch {
+      setState("error");
+    }
+  }
+  if (state === "deleted")
+    return (
+      <p className="mt-2 inline-flex items-center gap-1.5 rounded-lg border border-emerald-400/25 bg-emerald-500/10 px-3 py-1.5 text-xs text-wl-success">
+        ✓ Deleted “{title}”
+      </p>
+    );
+  if (state === "kept")
+    return (
+      <p className="mt-2 inline-flex items-center gap-1.5 rounded-lg border border-wl-line bg-wl-hover px-3 py-1.5 text-xs text-wl-muted">
+        Kept “{title}”
+      </p>
+    );
+  return (
+    <div className="mt-2 flex flex-wrap items-center gap-2 rounded-lg border border-rose-500/30 bg-rose-500/10 px-3 py-2 text-xs text-wl-text">
+      <span>
+        Delete <span className="font-semibold">“{title}”</span> from the list?
+      </span>
+      <span className="ml-auto flex gap-1.5">
+        <button
+          type="button"
+          className="btn btn-danger btn-sm"
+          disabled={state === "busy"}
+          onClick={remove}
+        >
+          {state === "busy" ? "Deleting…" : "Delete"}
+        </button>
+        <button
+          type="button"
+          className="btn btn-sm"
+          disabled={state === "busy"}
+          onClick={() => setState("kept")}
+        >
+          Keep
+        </button>
+      </span>
+      {state === "error" && (
+        <span className="w-full text-wl-danger">Couldn't delete it. Try again.</span>
+      )}
+    </div>
+  );
+}
+
 function PreviewBlock({ preview }: { preview: Preview }) {
+  if (preview.kind === "confirm_delete") {
+    return <ConfirmDelete id={preview.id} title={preview.title} />;
+  }
   if (preview.kind === "action") {
     return (
       <p className="mt-2 inline-flex items-center gap-1.5 rounded-lg border border-emerald-400/25 bg-emerald-500/10 px-3 py-1.5 text-xs text-wl-success">

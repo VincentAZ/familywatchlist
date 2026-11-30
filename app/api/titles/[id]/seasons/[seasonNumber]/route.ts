@@ -36,7 +36,7 @@ export async function PATCH(req: Request, { params }: Ctx) {
     }
   }
 
-  const { title, season } = await updateSeason(id, user.householdId, n, parsed.data);
+  const { title, season, rolledTo } = await updateSeason(id, user.householdId, n, parsed.data);
   if (!title || !season) return Response.json({ error: "Season not found" }, { status: 404 });
-  return Response.json({ title, season });
+  return Response.json({ title, season, rolledTo });
 }

@@ -16,6 +16,7 @@ import {
 } from "@/lib/types";
 import { useCustomization } from "@/components/CustomizationProvider";
 import type { OmdbDetails } from "@/lib/omdb";
+import { isEpisodic } from "@/lib/seasons";
 
 type FormState = {
   title: string;
@@ -80,6 +81,11 @@ export default function TitleDialog({
   }));
   const [busy, setBusy] = useState<"lookup" | "saving" | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [ratingTouched, setRatingTouched] = useState(false);
+  const episodic = isEpisodic({
+    type: form.type as Title["type"],
+    title: form.title,
+  });
 
   const [searchQ, setSearchQ] = useState("");
   const [results, setResults] = useState<TitleSearchItem[] | null>(null);
@@ -170,10 +176,15 @@ export default function TitleDialog({
         notes: form.notes,
       };
       if (mode === "edit") {
-        payload.rating =
-          form.status === "finished" || form.status === "dropped"
-            ? form.rating || null
-            : null;
+        // A series carries no title-level rating (its verdict is derived from
+        // season ratings), so sending the dialog's blank chip back would wipe
+        // the last finished season's rating. Only send what the user set.
+        if (!episodic || ratingTouched) {
+          payload.rating =
+            form.status === "finished" || form.status === "dropped"
+              ? form.rating || null
+              : null;
+        }
       }
       if (onSave) {
         await onSave(payload);
@@ -372,7 +383,10 @@ export default function TitleDialog({
                       ? "border-gold/50 bg-gold/20 text-gold"
                       : "border-wl-line bg-wl-hover text-wl-muted hover:bg-wl-hover"
                   }`}
-                  onClick={() => set("rating", form.rating === r ? "" : r)}
+                  onClick={() => {
+                    setRatingTouched(true);
+                    set("rating", form.rating === r ? "" : r);
+                  }}
                 >
                   {RATING_META[r].emoji} {RATING_META[r].label}
                 </button>

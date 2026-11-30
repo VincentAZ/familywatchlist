@@ -65,6 +65,34 @@ it("cannot cancel a replacement subscription via the old subscription's event", 
   expect(current.plan).toBe("premium");
   expect(current.stripeSubscriptionId).toBe("new");
 });
+it("past_due never extends the entitlement past the paid period", async () => {
+  const GRACE = 3 * 24 * 60 * 60 * 1000;
+  current.planExpiresAt = 1_900_000_000_000 + GRACE; // last paid period end + grace
+  const rolled = {
+    ...subscription("past_due"),
+    items: {
+      data: [
+        {
+          price: { id: "premium-price" },
+          current_period_start: 1_900_000_000,
+          current_period_end: 1_902_600_000,
+        },
+      ],
+    },
+  };
+  mocks.retrieve.mockResolvedValue(rolled);
+  mocks.synchronize.mockImplementation(async (_id, resolve) => {
+    const update = await resolve(current);
+    if (update) current = { ...current, plan: update.plan, planExpiresAt: update.expiresAt };
+  });
+  await syncSubscriptionToUser(rolled as never);
+  expect(current.plan).toBe("premium");
+  expect(current.planExpiresAt).toBe(1_900_000_000_000 + GRACE);
+  // A past-due sub we have never synced gets grace from the unpaid period's start.
+  current = { id: "fixture", stripeSubscriptionId: null, plan: "free", planExpiresAt: null };
+  await syncSubscriptionToUser(rolled as never);
+  expect(current.planExpiresAt).toBe(1_900_000_000_000 + GRACE);
+});
 it("rejects an entitled subscription without a bounded entitlement period", async () => {
   mocks.retrieve.mockResolvedValue({
     ...subscription("active"),

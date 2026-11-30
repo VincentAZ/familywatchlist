@@ -99,9 +99,16 @@ export function trialCredits(): number {
   return Number.isFinite(n) && n > 0 ? n : 0;
 }
 
-/** Free users with billing on run on the trial (Premium/admins never do). */
+/**
+ * Everyone below Premium runs on the trial when billing is on (Premium and
+ * admins never do). That includes the retired Plus tier: it bought ad
+ * removal, ads are gone, and a paying Plus member must never get less than
+ * a Free one.
+ */
 export function userOnTrial(user: DbUser & { isAdmin: boolean }): boolean {
-  return billingEnabled() && !user.isAdmin && effectivePlan(user) === "free";
+  return (
+    billingEnabled() && !user.isAdmin && effectivePlan(user) !== "premium"
+  );
 }
 
 /** Trial credits still unspent; 0 when the trial is off or used up. */
@@ -118,11 +125,11 @@ export function entitlements(
   user: DbUser & { isAdmin: boolean },
 ): Entitlements {
   const plan = effectivePlan(user);
-  // Ads need AdSense configured, and then show to non-paying users: free
-  // tier with billing on, or every non-admin with billing off.
-  // Admins/operators never see their own ads (also AdSense policy).
-  const showAds =
-    adsenseConfigured() && !user.isAdmin && (!billingEnabled() || plan === "free");
+  // Ads are the ad-supported mode's revenue: AdSense configured and no paid
+  // tier. With billing on the Free tier is ad-free (Plus, the ad-removal
+  // tier, was retired with the ads). Admins/operators never see their own
+  // ads (also AdSense policy).
+  const showAds = adsenseConfigured() && !user.isAdmin && !billingEnabled();
   const trial = userOnTrial(user) ? trialRemaining(user) : null;
   return {
     plan,
@@ -251,7 +258,21 @@ export async function syncSubscriptionToUser(
       throw new Error(
         "Subscription period is missing; refusing an unlimited entitlement.",
       );
-    return { plan, expiresAt: periodEnd + GRACE_MS, subscriptionId: fresh.id };
+    let expiresAt = periodEnd + GRACE_MS;
+    if (fresh.status === "past_due") {
+      // Stripe advances the period at rollover whether or not the renewal was
+      // paid, so a past-due period's end must never extend the entitlement.
+      // Keep whatever the last *paid* sync granted (period end + grace); a
+      // past-due sub we've never seen gets grace from the unpaid period's
+      // start, i.e. from when the payment failed.
+      const unpaidFrom = subscriptionPeriodStart(fresh) ?? periodEnd;
+      const paidUntil =
+        current.stripeSubscriptionId === fresh.id && current.planExpiresAt != null
+          ? current.planExpiresAt
+          : unpaidFrom + GRACE_MS;
+      expiresAt = Math.min(expiresAt, paidUntil);
+    }
+    return { plan, expiresAt, subscriptionId: fresh.id };
   });
 }
 

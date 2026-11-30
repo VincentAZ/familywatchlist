@@ -46,6 +46,8 @@ export class WatchlistStore {
     this.listeners.forEach((listener) => listener());
   }
   clearError = () => this.publish({ error: null });
+  /** Surface a client-side failure (e.g. a drop target that vanished). */
+  report = (error: string) => this.publish({ error });
   clearMoved = () => this.publish({ movedNames: [] });
   private async json(url: string, init?: RequestInit): Promise<any> {
     const response = await this.request(url, init);

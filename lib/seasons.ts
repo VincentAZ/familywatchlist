@@ -255,11 +255,18 @@ export function reconcileSeriesTitle(
 export function applyShowStatusToFrontier(
   seasons: TitleSeason[],
   status: Status,
-  targetSeason?: number | null
-): { seasons: TitleSeason[]; showStatus: Status; changedSeasonNumbers: number[] } {
+  targetSeason?: number | null,
+  readyWhen?: ReadyWhen
+): {
+  seasons: TitleSeason[];
+  showStatus: Status;
+  changedSeasonNumbers: number[];
+  rolledTo: number | null;
+} {
   const next = seasons.map((s) => ({ ...s }));
   const relevant = relevantSeasons(next, targetSeason);
   const changedSeasonNumbers: number[] = [];
+  let rolledTo: number | null = null;
 
   const pool =
     relevant.length > 0
@@ -273,8 +280,20 @@ export function applyShowStatusToFrontier(
       pool.find((s) => s.status !== "finished" && s.status !== "dropped") ??
       pool[pool.length - 1];
     if (target.status !== status) {
+      const wasWatching = target.status === "watching";
       target.status = status;
       changedSeasonNumbers.push(target.seasonNumber);
+      // "Finished" on a show the household is in the middle of means "finished
+      // this season" — keep the binge going when the next one is already out.
+      if (status === "finished" && wasWatching && readyWhen) {
+        const roll = rollWatchingForward(next, target.seasonNumber, readyWhen, targetSeason);
+        if (roll) {
+          const idx = next.findIndex((s) => s.seasonNumber === roll);
+          next[idx] = { ...next[idx], status: "watching" };
+          changedSeasonNumbers.push(roll);
+          rolledTo = roll;
+        }
+      }
     }
     if (status === "dropped") {
       for (const s of pool) {
@@ -290,7 +309,48 @@ export function applyShowStatusToFrontier(
     seasons: next,
     showStatus: deriveShowStatus(next, targetSeason) ?? status,
     changedSeasonNumbers,
+    rolledTo,
   };
+}
+
+/**
+ * Which season "watching" should roll on to after `finishedSeason` is wrapped
+ * up, or null to leave the show alone. The household already said it was in
+ * the middle of this show, and wrapping a season is a statement about that
+ * season, not the show — so when the next tracked season is already available
+ * under the ready-when rule, it becomes the new watching season and the card
+ * never leaves the Thicket. Seasons a user placed by hand are respected (a
+ * season parked on the Horizon on purpose stays there), as is a next season
+ * that isn't out yet: nothing to watch means the card honestly goes to Coming
+ * Soon. `seasons` is read with the finished season already marked finished.
+ */
+export function rollWatchingForward(
+  seasons: TitleSeason[],
+  finishedSeason: number,
+  readyWhen: ReadyWhen,
+  targetSeason?: number | null
+): number | null {
+  const relevant = relevantSeasons(seasons, targetSeason);
+  const finished = relevant.find((s) => s.seasonNumber === finishedSeason);
+  if (!finished || finished.status !== "finished") return null;
+  // Only the frontier rolls — backfilling an old season while S8 is on the go
+  // must not touch S8 (or anything else).
+  const earlierOpen = relevant.some(
+    (s) =>
+      s.seasonNumber < finishedSeason &&
+      s.status !== "finished" &&
+      s.status !== "dropped"
+  );
+  if (earlierOpen) return null;
+  // Likewise, if the household is already on some other season, this was a
+  // backfill — two watching seasons would be nonsense.
+  if (relevant.some((s) => s.status === "watching")) return null;
+  const next = frontierSeason(relevant, targetSeason);
+  if (!next || next.seasonNumber <= finishedSeason) return null;
+  if (next.status === "watching") return null;
+  if (next.statusSource === "user") return null;
+  if (!seasonIsAvailable(next, readyWhen)) return null;
+  return next.seasonNumber;
 }
 
 const RATING_SCORE: Record<Rating, number> = { not_for_me: 1, liked: 2, loved: 3 };

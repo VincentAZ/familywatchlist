@@ -177,6 +177,8 @@ const SCHEMA: string[] = [
     expires_at BIGINT,
     created_at BIGINT NOT NULL
   )`,
+  // When we expired the grant on Stripe ourselves (previous period's leftover).
+  `ALTER TABLE ai_credit_grants ADD COLUMN IF NOT EXISTS expired_at BIGINT`,
 ];
 
 type ExecuteArg = string | { sql: string; args?: unknown[] };

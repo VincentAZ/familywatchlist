@@ -53,11 +53,16 @@ it("keeps Premium and admins off the trial", () => {
   });
 });
 
-it("shows no ads unless AdSense is configured", () => {
+it("shows ads only in ad-supported mode (AdSense on, billing off)", () => {
   expect(entitlements(user()).showAds).toBe(false);
   vi.stubEnv("NEXT_PUBLIC_ADSENSE_CLIENT", "ca-pub-1");
-  expect(entitlements(user()).showAds).toBe(true);
+  // Billing on: the Free tier is ad-free.
+  expect(entitlements(user()).showAds).toBe(false);
   expect(entitlements(user({ plan: "premium" })).showAds).toBe(false);
+  vi.stubEnv("STRIPE_SECRET_KEY", "");
+  vi.stubEnv("STRIPE_PRICE_PREMIUM", "");
+  expect(entitlements(user()).showAds).toBe(true);
+  expect(entitlements(user({ isAdmin: true })).showAds).toBe(false);
 });
 
 it("meters only paying Premium subscribers", () => {

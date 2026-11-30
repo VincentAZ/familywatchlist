@@ -35,6 +35,7 @@ type Billing = {
   hasCustomer: boolean;
   prices: PlanPrice[];
   credits: Credits | null;
+  premiumCredits?: number | null;
   trial: { credits: number; remaining: number | null };
 };
 
@@ -273,9 +274,10 @@ export default function UpgradePanel() {
                         `Try the AI assistant: ${billing.trial.credits} free credits`,
                       ]
                     : []),
-                  ...(tier.id === "premium" && billing.credits
+                  ...(tier.id === "premium" &&
+                  (billing.credits?.monthlyIncluded ?? billing.premiumCredits)
                     ? [
-                        `${billing.credits.monthlyIncluded} AI credits of assistant usage / month`,
+                        `${billing.credits?.monthlyIncluded ?? billing.premiumCredits} AI credits of assistant usage / month`,
                       ]
                     : []),
                 ].map((f) => (

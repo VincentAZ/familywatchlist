@@ -3,7 +3,7 @@ import Credentials from "next-auth/providers/credentials";
 import Google from "next-auth/providers/google";
 import bcrypt from "bcryptjs";
 import { ensureOAuthUser, getUserByEmail } from "@/lib/repo";
-import { clearKey, hitCount, recordHit } from "@/lib/ratelimit";
+import { clearKey, clientIp, hitCount, recordHit } from "@/lib/ratelimit";
 
 export function googleEnabled(): boolean {
   return Boolean(
@@ -24,7 +24,11 @@ if (
   );
 }
 
+// Failures are counted per email *and* IP, so a stranger hammering someone's
+// address can't lock the owner out; a looser per-IP ceiling still stops one
+// client from spraying many addresses.
 const LOGIN_FAIL_LIMIT = 10;
+const LOGIN_FAIL_IP_LIMIT = 50;
 const LOGIN_FAIL_WINDOW_MS = 15 * 60_000;
 
 const providers = [
@@ -34,20 +38,27 @@ const providers = [
       email: { label: "Email", type: "email" },
       password: { label: "Password", type: "password" },
     },
-    authorize: async (credentials) => {
+    authorize: async (credentials, request) => {
       const email = String(credentials?.email ?? "")
         .trim()
         .toLowerCase();
       const password = String(credentials?.password ?? "");
       if (!email || !password) return null;
-      const failKey = `loginfail:${email}`;
-      if (hitCount(failKey) >= LOGIN_FAIL_LIMIT) return null;
+      const ip = clientIp(request);
+      const failKey = `loginfail:${email}:${ip}`;
+      const ipKey = `loginfail-ip:${ip}`;
+      if (
+        hitCount(failKey) >= LOGIN_FAIL_LIMIT ||
+        hitCount(ipKey) >= LOGIN_FAIL_IP_LIMIT
+      )
+        return null;
       const user = await getUserByEmail(email);
       const ok = user?.passwordHash
         ? await bcrypt.compare(password, user.passwordHash)
         : false;
       if (!ok || !user) {
         recordHit(failKey, LOGIN_FAIL_WINDOW_MS);
+        recordHit(ipKey, LOGIN_FAIL_WINDOW_MS);
         return null;
       }
       clearKey(failKey);

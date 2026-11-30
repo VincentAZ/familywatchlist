@@ -43,15 +43,12 @@ export async function POST(req: Request) {
     householdName: user.householdName,
   });
 
+  // Same reply whether or not the address has an account: this endpoint
+  // must not double as a "does this email use the app?" oracle.
+  void emailed;
   return Response.json({
     ok: true,
-    pendingAccount: !existing,
-    emailed,
-    message: existing
-      ? "Invite sent — they'll see it next time they open the app."
-      : emailed
-        ? "Invite emailed — they can verify this email and accept the invite after signing in."
-        : "Invite saved — they can verify this email and accept the invite after signing in.",
+    message: `Invite sent to ${email} — they'll find it in the app once they sign in with that email (verified).`,
   });
 }
 

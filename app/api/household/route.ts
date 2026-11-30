@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { getSessionUser, unauthorized } from "@/lib/session";
 import {
+  countTitles,
   getWatchSettings,
   listInvitesForEmail,
   listInvitesForHousehold,
@@ -14,13 +15,14 @@ export async function GET() {
   const user = await getSessionUser();
   if (!user) return unauthorized();
 
-  const [members, invitesSent, myInvites, watch] = await Promise.all([
+  const [members, invitesSent, myInvites, watch, titleCount] = await Promise.all([
     listMembers(user.householdId),
     listInvitesForHousehold(user.householdId),
     user.emailVerifiedAt
       ? listInvitesForEmail(user.email)
       : Promise.resolve([]),
     getWatchSettings(user.householdId),
+    countTitles(user.householdId),
   ]);
 
   return Response.json({
@@ -33,6 +35,9 @@ export async function GET() {
       emailVerified: Boolean(user.emailVerifiedAt),
     },
     members: members.map((m) => ({ ...m, isMe: m.id === user.id })),
+    // What accepting an invite leaves behind: the current list stays with the
+    // current household, and if nobody else is in it, nobody can reach it.
+    leavingBehind: { titles: titleCount, alone: members.length <= 1 },
     invitesSent: invitesSent.map((i) => ({ id: i.id, email: i.email })),
     myInvites: myInvites
       .filter((i) => i.householdId !== user.householdId)

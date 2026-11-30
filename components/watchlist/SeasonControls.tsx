@@ -75,9 +75,12 @@ export function SeasonChip({
 
 export function SeasonPanel({
   season,
+  roll = null,
   onUpdate,
 }: {
   season: TitleSeason;
+  /** Watching just rolled on from this season to `to` — offer the exits. */
+  roll?: { to: number; onPark: () => void; onStop: () => void } | null;
   onUpdate: (patch: { status?: Status; rating?: Rating | null }) => void;
 }) {
   const custom = useCustomization();
@@ -160,6 +163,35 @@ export function SeasonPanel({
               : ""}
         </span>
       </div>
+      {roll && (
+        <div
+          role="status"
+          className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 border-t border-wl-line pt-2 text-[11px] text-wl-subtle"
+        >
+          <span>
+            ↪ Rolled on to S{roll.to} · still in{" "}
+            {custom.columns.watching.label}
+          </span>
+          <span className="flex flex-wrap gap-1">
+            <button
+              type="button"
+              className="rounded-md border border-wl-line bg-wl-hover px-2 py-0.5 text-[11px] text-wl-muted hover:text-wl-text pointer-coarse:px-3 pointer-coarse:py-1.5"
+              onClick={roll.onPark}
+              title={`Not bingeing right now — park S${roll.to} in ${custom.columns.ready.label}`}
+            >
+              Park in {custom.columns.ready.label}
+            </button>
+            <button
+              type="button"
+              className="rounded-md border border-wl-line bg-wl-hover px-2 py-0.5 text-[11px] text-wl-muted hover:text-wl-text pointer-coarse:px-3 pointer-coarse:py-1.5"
+              onClick={roll.onStop}
+              title={`Done with the show — S${roll.to} onward go to ${custom.columns.dropped.label}`}
+            >
+              Stop here
+            </button>
+          </span>
+        </div>
+      )}
     </div>
   );
 }

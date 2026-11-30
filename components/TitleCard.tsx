@@ -32,6 +32,7 @@ export default function TitleCard({
   onMoveDown,
   onRate,
   onSeasonUpdate,
+  seasonRoll = null,
   onEdit,
   onDelete,
   onReadyWhen,
@@ -54,6 +55,8 @@ export default function TitleCard({
     seasonNumber: number,
     patch: { status?: Status; rating?: Rating | null },
   ) => void;
+  /** Set while the selected season was just wrapped up and watching rolled on. */
+  seasonRoll?: { to: number; onPark: () => void; onStop: () => void } | null;
   onEdit: () => void;
   onDelete: () => void;
   onReadyWhen: (value: string) => void;
@@ -473,6 +476,7 @@ export default function TitleCard({
                   return (
                     <SeasonPanel
                       season={season}
+                      roll={seasonRoll}
                       onUpdate={(patch) =>
                         onSeasonUpdate(selectedSeason, patch)
                       }

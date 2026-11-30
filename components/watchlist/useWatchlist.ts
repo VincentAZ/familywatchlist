@@ -4,6 +4,8 @@ import { WatchlistStore } from "@/lib/watchlist-store";
 import { orderFor, ordered, type OrderAnchor } from "@/lib/watchlist-order";
 import { missingMeta, type Title, type Status, type Rating } from "@/lib/types";
 import {
+  DEFAULT_WATCH_SETTINGS,
+  applyShowStatusToFrontier,
   effectiveTargetSeason,
   frontierSeason,
   isEpisodic,
@@ -57,6 +59,13 @@ export function useWatchlist() {
   } | null>(null);
   const [fetchNote, setFetchNote] = useState<string | null>(null);
   const [seasonNote, setSeasonNote] = useState<string | null>(null);
+  // The most recent "wrapped up S<n>, rolled on to S<m>" — the season panel
+  // offers the exits (park it / stop here) while it's current.
+  const [seasonRoll, setSeasonRoll] = useState<{
+    titleId: string;
+    from: number;
+    to: number;
+  } | null>(null);
   useEffect(() => {
     void store.load();
     const refresh = () => {
@@ -94,24 +103,70 @@ export function useWatchlist() {
   const run = (action: Promise<unknown>) => {
     void action.catch(() => {});
   };
+  const rememberRoll = (title: Title, from: number, rolledTo: unknown) => {
+    if (typeof rolledTo === "number")
+      setSeasonRoll({ titleId: title.id, from, to: rolledTo });
+    else
+      setSeasonRoll((prev) => (prev?.titleId === title.id ? null : prev));
+  };
   async function moveAction(
     title: Title,
     status: Status,
     anchor: OrderAnchor = "first",
+    options: { ratePrompt?: boolean } = {},
   ) {
-    const sortOrder = orderFor(
-      store.getSnapshot().titles ?? [],
-      title.id,
-      status,
-      anchor,
-    );
+    let sortOrder: number;
+    try {
+      sortOrder = orderFor(
+        store.getSnapshot().titles ?? [],
+        title.id,
+        status,
+        anchor,
+      );
+    } catch (e) {
+      // The anchor card is gone (deleted/refreshed between dragover and
+      // drop): say so instead of silently doing nothing.
+      store.report(
+        e instanceof Error ? e.message : "The destination changed. Try again.",
+      );
+      throw e;
+    }
+    // Predict where a series will actually land: the card follows its
+    // seasons, so a drop on Finished may wrap a season and stay in Watching.
+    // Using the same rule as the server avoids a flash into the wrong column.
+    const predicted =
+      title.status !== status && isEpisodic(title) && title.seasons?.length
+        ? applyShowStatusToFrontier(
+            title.seasons,
+            status,
+            effectiveTargetSeason(title.title, title.seasons),
+            title.readyWhenOverride ??
+              store.getSnapshot().watch?.readyWhen ??
+              DEFAULT_WATCH_SETTINGS.readyWhen,
+          ).showStatus
+        : status;
     const j = await store.mutate(
       title.id,
       title.status === status ? { sortOrder } : { status, sortOrder },
-      { optimistic: { status, sortOrder } },
+      {
+        optimistic:
+          predicted === title.status
+            ? {}
+            : { status: predicted, sortOrder },
+      },
     );
     const updated = j.title!;
     const changedSeasons = j.changedSeasons ?? [];
+    const rolledTo = typeof j.rolledTo === "number" ? j.rolledTo : null;
+    const wrapped = changedSeasons.filter((n) => n !== rolledTo);
+    rememberRoll(updated, wrapped[0] ?? -1, rolledTo);
+    // Open the wrapped season's panel so the park/stop exits are in view —
+    // the card didn't go where it was dragged, and this is where it says why.
+    if (rolledTo != null && wrapped.length)
+      setCardState((prev) => ({
+        ...prev,
+        [updated.id]: { expanded: true, season: wrapped[0] },
+      }));
     if (
       title.status !== status &&
       isEpisodic(updated) &&
@@ -123,14 +178,17 @@ export function useWatchlist() {
       );
       const next = frontierSeason(updated.seasons ?? [], target);
       setSeasonNote(
-        changedSeasons.length
-          ? `Marked S${changedSeasons.join(", S")} of “${updated.title}” as ${custom.columns[status].label} — the show is now in ${custom.columns[updated.status].label}${next ? ` (next up S${next.seasonNumber})` : ""}.`
-          : `“${updated.title}” follows its seasons — it stays in ${custom.columns[updated.status].label}${target ? ` while waiting on S${target}` : ""}.`,
+        rolledTo != null
+          ? `Wrapped up S${wrapped.join(", S")} of “${updated.title}” — rolled on to S${rolledTo}, so it stays in ${custom.columns[updated.status].label}.`
+          : changedSeasons.length
+            ? `Marked S${changedSeasons.join(", S")} of “${updated.title}” as ${custom.columns[status].label} — the show is now in ${custom.columns[updated.status].label}${next ? ` (next up S${next.seasonNumber})` : ""}.`
+            : `“${updated.title}” follows its seasons — it stays in ${custom.columns[updated.status].label}${target ? ` while waiting on S${target}` : ""}.`,
       );
     }
     if (
       title.status !== status &&
-      (status === "finished" || status === "dropped")
+      (status === "finished" || status === "dropped") &&
+      options.ratePrompt !== false
     ) {
       const season = updated.seasons?.find(
         (s) =>
@@ -154,6 +212,9 @@ export function useWatchlist() {
     const result = await store.mutate(title.id, patch, {
       season: seasonNumber,
     });
+    // A rating alone doesn't change where the show stands; keep any strip.
+    if (patch.status !== undefined)
+      rememberRoll(title, seasonNumber, result.rolledTo);
     if (
       (patch.status === "finished" || patch.status === "dropped") &&
       !patch.rating &&
@@ -239,6 +300,26 @@ export function useWatchlist() {
       setDetailId(title.id);
     }
   }
+  /** Not bingeing after all: the rolled-on season waits in Ready instead. */
+  async function parkRolledSeason(title: Title, seasonNumber: number) {
+    setSeasonRoll(null);
+    await store.mutate(
+      title.id,
+      { status: "ready" },
+      { season: seasonNumber },
+    );
+    setSeasonNote(
+      `Parked “${title.title}” in ${custom.columns.ready.label} — S${seasonNumber} is there when you are.`,
+    );
+  }
+  /** Done with the show: this and every later season go to Stopped. */
+  async function stopShowHere(title: Title, afterSeason: number) {
+    setSeasonRoll(null);
+    await moveAction(title, "dropped", "first", { ratePrompt: false });
+    setSeasonNote(
+      `Stopped “${title.title}” after S${afterSeason} — it's in ${custom.columns.dropped.label}.`,
+    );
+  }
   function cardProps(
     t: Title,
     items = ordered(filtered ?? [], t.status),
@@ -246,6 +327,14 @@ export function useWatchlist() {
   ) {
     const index = items.findIndex((item) => item.id === t.id);
     const saved = cardState[t.id] ?? { expanded: false, season: null };
+    const roll =
+      seasonRoll?.titleId === t.id && seasonRoll.from === saved.season
+        ? {
+            to: seasonRoll.to,
+            onPark: () => run(parkRolledSeason(t, seasonRoll.to)),
+            onStop: () => run(stopShowHere(t, seasonRoll.from)),
+          }
+        : null;
     return {
       title: t,
       watchSettings: snapshot.watch,
@@ -280,6 +369,7 @@ export function useWatchlist() {
         number: number,
         patch: { status?: Status; rating?: Rating | null },
       ) => run(updateSeason(t, number, patch)),
+      seasonRoll: roll,
       onReadyWhen: (value: string) =>
         run(store.mutate(t.id, { readyWhenOverride: value || null })),
       onEdit: () => setEditing(t),

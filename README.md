@@ -28,6 +28,13 @@ adds shows straight from IMDb.
   **🐾 Go fetch** button on the board sweeps the whole list on demand — filling gaps, upgrading
   low-res posters and replacing poster links that have died. Only gaps are touched; anything
   you typed in yourself is never overwritten.
+- **Season tracking for series** — each series carries a chip per season; the card's column
+  follows the first season you haven't finished or stopped. Wrapping up the season you're
+  watching rolls **Watching** on to the next one when it's already out, so a binge never
+  bounces the card out of Watching; the season panel then offers *Park in Ready to Watch*
+  (not bingeing right now) or *Stop here* (done with the show). If the next season isn't out
+  yet, the card waits in Coming Soon and moves to Ready when it drops (per the household's
+  "Series ready when" setting or a per-title override).
 - **Personal ratings** — once a title hits Finished or Stopped, rate it **Not for me / Liked / Loved!!**
   (a prompt pops up right when you move it). Ratings are blocked for titles you haven't finished.
 - **Shared households** — invite anyone by email. Existing users get a banner to accept; new users
@@ -87,7 +94,7 @@ is created and migrated automatically at boot, no migration step needed.
 | Variable | Required | What it does |
 |---|---|---|
 | `AUTH_SECRET` | **prod** | Session signing secret — `openssl rand -base64 32`. The app refuses to serve auth in production without it. |
-| `AUTH_URL` | behind a proxy | Public URL of the app (e.g. `https://watchlist.example.com`) when served behind a domain/reverse proxy. |
+| `AUTH_URL` | Docker / any non-localhost host | The URL people open (e.g. `https://watchlist.example.com`). Sign-in pages redirect every other host to it, so a wrong value (like a leftover `localhost`) breaks login for everyone else. |
 | `GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET` | no | Enables the "Continue with Google" button. Redirect URI: `<origin>/api/auth/callback/google` |
 | `OPENROUTER_API_KEY` | no | Enables the AI assistant (chat drawer) through OpenRouter, the default provider. Without the active provider's key the drawer explains how to turn it on. Get one at [openrouter.ai/keys](https://openrouter.ai/keys). |
 | `DEEPSEEK_API_KEY` / `ANTHROPIC_API_KEY` / `OPENAI_API_KEY` / `XAI_API_KEY` / `QWEN_API_KEY` | no | Each one unlocks that provider as a direct alternative in the admin picker. Base URLs can be overridden with `<PROVIDER>_BASE_URL` (e.g. `QWEN_BASE_URL` for a non-international DashScope region). |
@@ -101,7 +108,7 @@ is created and migrated automatically at boot, no migration step needed.
 | `STRIPE_PRICE_CREDIT_PACKS` | no | Comma-separated one-time Stripe price ids for credit top-off packs; each price carries a `credits` metadata key. Without it, metering works but users can't top off mid-month. |
 | `AI_CREDITS_TRIAL` | no | One-time free AI credits every Free account gets to try the assistant (default `100`; `0` turns the trial off). Needs Stripe billing on. |
 | `AI_CREDIT_MARGIN` | no | Multiplier from the provider's raw cost to retail credits (default `1.5`). |
-| `NEXT_PUBLIC_ADSENSE_CLIENT` / `NEXT_PUBLIC_ADSENSE_SLOT` | no | Google AdSense (off in production). Setting the client id loads the ad script **only on content pages** — the public landing + guides (logged-out visitors and ad-eligible users) and the in-app shell for free-tier users — never on the login, signup, legal or error screens (AdSense policy). Also auto-serves `/ads.txt`. Adding a slot id renders the banner unit under the nav. With billing **off**, setting the client id runs the app ad-supported (every non-admin sees ads). `NEXT_PUBLIC_*` are build-time — redeploy after changing. |
+| `NEXT_PUBLIC_ADSENSE_CLIENT` / `NEXT_PUBLIC_ADSENSE_SLOT` | no | Google AdSense (off in production). Setting the client id loads the ad script **only on content pages** — the public landing + guides for logged-out visitors, and the in-app shell only in ad-supported mode — never on the login, signup, legal or error screens (AdSense policy). Also auto-serves `/ads.txt`. Adding a slot id renders the banner unit under the nav. Ad-supported mode is billing **off** + client id set (every non-admin sees ads); with billing **on** nobody sees in-app ads — the Free tier is ad-free. `NEXT_PUBLIC_*` are build-time — redeploy after changing. |
 | `NEXT_PUBLIC_ADSENSE_SLOT_GUIDES` | no | Optional separate slot id for the ad units on the public guide articles (so content-page performance reports separately). Falls back to `NEXT_PUBLIC_ADSENSE_SLOT`. |
 | `DATABASE_URL` | **yes** | Postgres connection string (e.g. the Supabase pooler URL). The schema is created idempotently at boot. |
 
@@ -147,7 +154,7 @@ How it behaves:
 - Free users get `AI_CREDITS_TRIAL` credits once (tracked locally in `users.ai_trial_used`,
   costed exactly like metered usage); when they're spent the assistant locks with an upgrade
   prompt.
-- Ads only appear when AdSense is configured, and then only to free users.
+- Ads only appear in ad-supported mode (AdSense configured, billing off); with a paid tier nobody sees in-app ads.
 
 ## Metered AI credits (Stripe)
 
