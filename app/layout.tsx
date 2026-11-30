@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import packageInfo from "@/package.json";
 import { appOrigin } from "@/lib/origin";
 import "./globals.css";
 import "@fontsource-variable/dm-sans";
@@ -6,6 +7,7 @@ import "@fontsource-variable/manrope";
 import "@fontsource-variable/plus-jakarta-sans";
 import "./reference-layouts.css";
 
+const revision = process.env.VERCEL_GIT_COMMIT_SHA?.slice(0, 7);
 const ADSENSE_CLIENT = process.env.NEXT_PUBLIC_ADSENSE_CLIENT;
 
 export const metadata: Metadata = {
@@ -49,7 +51,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           ·{" "}
           <a href="/privacy" className="hover:text-slate-400">
             Privacy
-          </a>
+          </a>{" · "}
+          <span>v{packageInfo.version}{revision && ` (${revision})`}</span>
         </footer>
       </body>
     </html>
